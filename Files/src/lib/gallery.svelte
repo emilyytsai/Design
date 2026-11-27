@@ -290,6 +290,18 @@
       </div>
     </div>
 
+    <div class="fade-in mt-8 flex justify-center px-4">
+      <a
+        href="https://www.emiroll.dev/gallery"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-sharp-outline cta-rounded"
+      >
+        See more on emiroll
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
     <!-- seam into the dark contact section below -->
     <svg class="-mb-px mt-10 block h-[60px] w-full text-[#3e3140]" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
       <path fill="currentColor" d="M0 60 L1440 60 L1440 0 C1140 45 720 55 0 10 Z"></path>

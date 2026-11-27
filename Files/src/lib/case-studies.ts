@@ -1,7 +1,4 @@
 // Case study content for the project showcase.
-// Copy is written from the project details already in this repo (readme blurbs,
-// tech stacks, hackathon results, roles). Swap in real research artifacts and
-// metrics as they become available.
 
 export interface CaseStudyLink {
 	label: string;
@@ -95,6 +92,37 @@ export const caseStudies: CaseStudy[] = [
 			'FinLife, an app that helps users understand their financial health and explore how major life decisions impact their future. Users can test “what if” scenarios, compare projected financial outcomes, and generate a shareable advisor brief, all in one accessible platform.',
 		impact: [
 			'Owned the entire frontend and product design on a team of four at LPL Financial\'s University Hackathon, from the 3D point-cloud scene to the time-travel slider.'
+		]
+	},
+	{
+		id: 'emiroll',
+		title: 'emiroll',
+		tagline: 'An interactive, digicam-inspired camera roll showcasing my some of my favorite memories',
+		image: '/project-5.png',
+		tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Motion'],
+		size: 'standard',
+		accent: '#b8bdf5',
+		links: [
+			{ label: 'Demo', href: 'https://www.emiroll.dev/' },
+			{ label: 'GitHub', href: 'https://github.com/emilyytsai/emiroll' }
+		],
+		problem:
+			'Photo galleries usually show pictures as a flat grid of thumbnails, which feels impersonal for everyday memories with friends. I wanted a space for little moments from my camera roll that feels playful and interactive in a digicam form',
+		research: [
+			'Standard grid galleries make every photo look the same weight and lose the feeling of flipping through a camera after a day out.',
+			'I wanted the experience to feel simple so that users can browse one moment at a time, with an easy way to jump to the full gallery.'
+		],
+		iteration: [
+			'Designed a hand-drawn pastel camera as the main interface, with the photo shown on its screen and a short caption underneath.',
+			'Turned the camera controls into real navigation, like how the D-pad arrows navigate through photos, and stickers and a charm strap to add to the aesthetic',
+			'Used Motion to animate transitions between photos so browsing feels like clicking through a real camera.'
+		],
+		solution:
+			'emiroll, a Next.js site that presents my photos through an illustrated digital camera, with captioned moments, camera-button navigation and a full gallery view.',
+		impact:	[
+			'Reimagined the traditional photo gallery as a playful digital camera, combining custom illustration, interactive navigation, and motion design.',
+  			'Brought the concept to life through end-to-end design and development.',
+			'Live at emiroll.dev'
 		]
 	},
 	{

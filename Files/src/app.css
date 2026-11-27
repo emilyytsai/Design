@@ -335,6 +335,61 @@ transform: scale(0.95);
   box-shadow: 2px 2px 0 0 #c9cdf0;
 }
 
+/* rounded variant whose offset shadow has its own outline. a box-shadow can't take a border,
+   so the face and the shadow are drawn as two layers behind the label */
+.cta-sharp-outline.cta-rounded {
+  position: relative;
+  isolation: isolate;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: #ffffff;
+}
+
+.cta-sharp-outline.cta-rounded::before,
+.cta-sharp-outline.cta-rounded::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid #3a2e40;
+  border-radius: 9999px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+/* outlined shadow */
+.cta-sharp-outline.cta-rounded::before {
+  z-index: -2;
+  background: #c9cdf0;
+  transform: translate(5px, 5px);
+}
+
+/* button face */
+.cta-sharp-outline.cta-rounded::after {
+  z-index: -1;
+  background: #3a2e40;
+}
+
+.cta-sharp-outline.cta-rounded:hover {
+  box-shadow: none;
+  background: transparent;
+}
+
+.cta-sharp-outline.cta-rounded:hover::before {
+  transform: translate(8px, 8px);
+}
+
+.cta-sharp-outline.cta-rounded:hover::after {
+  background: #514159;
+}
+
+.cta-sharp-outline.cta-rounded:active {
+  box-shadow: none;
+}
+
+.cta-sharp-outline.cta-rounded:active::before {
+  transform: translate(2px, 2px);
+}
+
 /* animated gradient text for the hero name, matching the photo border gradient */
 .name-gradient {
   /* italic glyphs overhang their box; pad so background-clip: text still paints the overhang */
