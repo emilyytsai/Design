@@ -39,7 +39,7 @@
   <div class="mx-auto flex w-full max-w-6xl flex-col-reverse items-center gap-10 px-4 pt-[7.5rem] pb-14 sm:pt-36 sm:pb-20 lg:flex-row lg:justify-center lg:gap-10 lg:pt-40 xl:gap-16">
 
     <!-- copy -->
-    <div class="flex w-full flex-col items-center gap-6 text-center lg:w-auto lg:max-w-[34rem] lg:items-start lg:text-left xl:w-3/5 xl:max-w-none">
+    <div class="hero-pulse hero-pulse-delay-1 flex w-full flex-col items-center gap-6 text-center lg:w-auto lg:max-w-[34rem] lg:items-start lg:text-left xl:w-3/5 xl:max-w-none">
 
       <span class="role-badge font-outfit text-base sm:text-lg font-semibold tracking-wide text-[#3a2e40]">
         <span class="role-badge-label">Product Designer & UI/UX Designer</span>
@@ -103,7 +103,7 @@
 
     <!-- portrait -->
     <!-- lg: px-12 matches the blob's -inset-12 overhang so it's counted in the layout and isn't pushed off screen -->
-    <div class="relative flex w-full shrink-0 items-center justify-center lg:w-auto lg:px-12 xl:w-2/5 xl:px-0">
+    <div class="hero-pulse hero-pulse-delay-2 relative flex w-full shrink-0 items-center justify-center lg:w-auto lg:px-12 xl:w-2/5 xl:px-0">
       <div
         class="portrait group relative aspect-square w-72 sm:w-96 md:w-[26rem] lg:w-[22rem] xl:w-[26rem]"
         role="presentation"

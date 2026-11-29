@@ -1242,3 +1242,31 @@ transform: scale(0.95);
   background-clip: text;
   color: transparent;
 }
+
+/* hero entrance: navbar, copy and portrait pulse in on load, zooming in past full size, back out a
+   touch, then settling. they land one after another: navbar, then copy, then portrait. backwards
+   fill keeps them hidden during the delay so nothing flashes at full size first */
+.hero-pulse {
+  animation: hero-pulse-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.hero-pulse-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.hero-pulse-delay-2 {
+  animation-delay: 0.2s;
+}
+
+@keyframes hero-pulse-in {
+  0% { opacity: 0; scale: 0.9; }
+  45% { opacity: 1; scale: 1.04; }
+  70% { scale: 0.985; }
+  100% { opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pulse {
+    animation: none;
+  }
+}

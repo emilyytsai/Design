@@ -181,7 +181,7 @@
 
 <!-- navbar (desktop) -->
 <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-5xl">
-  <div class="flex items-center justify-between px-6 py-3 rounded-full
+  <div class="hero-pulse flex items-center justify-between px-6 py-3 rounded-full
               bg-[#3e3140]/90 border-2 border-[#f4ebf2]/30 backdrop-blur-md shadow-lg text-[#f4ebf2]">
 
     <!-- name -->
