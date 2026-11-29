@@ -1,4 +1,82 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import SlideLink from './slide-link.svelte';
+
+  // bio, as runs of plain and bold text. split into words below for the reading guide
+  const bioSegments = [
+    { text: 'Currently a ', bold: false },
+    { text: 'Computer Science', bold: true },
+    { text: ' major with minors in ', bold: false },
+    { text: 'Data Science', bold: true },
+    { text: ' and ', bold: false },
+    { text: 'Communication Studies', bold: true },
+    {
+      text: ' at CSU Fullerton, where I am President of VGDC, Co-Team Lead for ACM Node Buds, and an Officer for ACM Open Source. I am also an ',
+      bold: false
+    },
+    { text: 'Event Specialist Campus Launcher', bold: true },
+    { text: ' at ', bold: false },
+    { text: 'DoorDash', bold: true },
+    { text: '! ♡', bold: false }
+  ];
+
+  // each word remembers whether a space follows it, so "DoorDash" + "!" stay joined
+  const bioWords: { text: string; bold: boolean; spaceAfter: boolean }[] = [];
+  for (const { text, bold } of bioSegments) {
+    for (const part of text.split(/(\s+)/)) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) {
+        if (bioWords.length) bioWords[bioWords.length - 1].spaceAfter = true;
+      } else {
+        bioWords.push({ text: part, bold, spaceAfter: false });
+      }
+    }
+  }
+
+  // idle reading guide: a periwinkle highlight steps through the bio word by word at a relaxed
+  // reading pace; each word fades back as the next lights up, leaving a soft trail (app.css).
+  // pauses at the end before looping and only runs while the hero is on screen. it plays for
+  // reduced motion too: it only changes color, nothing moves
+  const WORD_MS = 230;
+  const LOOP_PAUSE_MS = 2600;
+  const START_DELAY_MS = 1600; // let the hero's entrance animation finish first
+
+  let bioEl: HTMLParagraphElement;
+  let readingIndex = -1;
+
+  onMount(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    let visible = true;
+
+    const step = () => {
+      if (!visible) return; // resumed by the observer
+      readingIndex += 1;
+      if (readingIndex >= bioWords.length) {
+        readingIndex = -1;
+        timer = setTimeout(step, LOOP_PAUSE_MS);
+      } else {
+        timer = setTimeout(step, WORD_MS);
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      const wasVisible = visible;
+      visible = entry.isIntersecting;
+      if (visible && !wasVisible) {
+        clearTimeout(timer);
+        timer = setTimeout(step, WORD_MS);
+      }
+    });
+    observer.observe(bioEl);
+
+    timer = setTimeout(step, START_DELAY_MS);
+
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  });
+
   // portrait bob: floats up and down while hovered. done with the Web Animations API rather than a
   // CSS :hover animation so hover-out can glide back down from wherever the bob is instead of snapping
   let bobLayer: HTMLDivElement;
@@ -74,30 +152,34 @@
         </span>
       </h1>
 
-      <p class="max-w-xl px-2 py-4 font-outfit text-base leading-relaxed text-[#3a2e40]/60 sm:text-lg">
-        Currently a <b class="text-[#3a2e40]">Computer Science</b> major with minors in
-        <b class="text-[#3a2e40]">Data Science</b> and
-        <b class="text-[#3a2e40]">Communication Studies</b>
-        at CSU Fullerton, where I am President of VGDC, Co-Team Lead for ACM Node Buds, and an
-        Officer for ACM Open Source. I am also an
-        <b class="text-[#3a2e40]">Event Specialist Campus Launcher</b>
-        at <b class="text-[#3a2e40]">DoorDash</b>! ♡
+      <!-- bio: each word is its own span so the idle reading guide can light it up (see script) -->
+      <p
+        class="max-w-xl px-2 py-4 font-outfit text-base leading-relaxed text-[#3a2e40]/60 sm:text-lg"
+        bind:this={bioEl}
+      >
+        {#each bioWords as word, i}{#if word.bold}<b
+              class="bio-word text-[#3a2e40]"
+              class:is-reading={i === readingIndex}>{word.text}</b
+            >{:else}<span class="bio-word" class:is-reading={i === readingIndex}>{word.text}</span
+            >{/if}{word.spaceAfter ? ' ' : ''}{/each}
       </p>
 
       <div class="mt-2 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
-        <a href="#projects" class="cta-sharp">
+        <!-- slide hover: View My Work fills white, Resume fills plum -->
+        <SlideLink href="#projects" class="cta-sharp" fill="#ffffff" onFill="#3a2e40">
           View My Work
-          <span aria-hidden="true">&rarr;</span>
-        </a>
+        </SlideLink>
 
-        <a
+        <SlideLink
           href="/Emily_Tsai_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           class="cta-sharp-outline"
+          fill="#3a2e40"
+          onFill="#ecdde9"
         >
           Resume
-        </a>
+        </SlideLink>
       </div>
     </div>
 

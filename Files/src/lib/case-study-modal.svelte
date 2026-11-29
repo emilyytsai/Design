@@ -3,9 +3,26 @@
 <script lang="ts">
   import { onMount, onDestroy, createEventDispatcher, tick } from 'svelte';
   import type { CaseStudy } from './case-studies';
+  import SlideLink from './slide-link.svelte';
   import { EASE_OUT, SPRING, POP, GLIDE, prefersReducedMotion, rectStyle, frame, viewportBox, stop, settle, squish } from './expand-motion';
 
   export let cs: CaseStudy;
+
+  // link buttons fill with the project's accent on hover; pick dark or light text so the label
+  // stays readable on it (accents range from pale cream to deep blue)
+  function inkOn(hex: string) {
+    const n = parseInt(hex.replace('#', ''), 16);
+    const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
+      const v = c / 255;
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    // whichever of white or near-black plum (luminance ~0.013) has the higher contrast ratio
+    const onWhite = 1.05 / (luminance + 0.05);
+    const onDark = (luminance + 0.05) / (0.013 + 0.05);
+    return onDark > onWhite ? '#241c28' : '#ffffff';
+  }
+
   // the bento card this opened from: where the expansion starts and where closing lands
   export let sourceEl: HTMLElement;
 
@@ -234,9 +251,17 @@
       {#if cs.links.length}
         <div data-body class="cs-reveal btn-row !justify-start pt-2">
           {#each cs.links as link}
-            <a href={link.href} target="_blank" rel="noopener noreferrer" class="pill-btn" style="color: var(--cs-ink); border-color: {cs.accent}99;">
+            <SlideLink
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pill-btn cs-link"
+              style="border-color: {cs.accent}99;"
+              fill={cs.accent}
+              onFill={inkOn(cs.accent)}
+            >
               {link.label}
-            </a>
+            </SlideLink>
           {/each}
         </div>
       {/if}

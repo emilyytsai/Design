@@ -2,6 +2,7 @@
   <script lang="ts">
     import { onMount, tick } from 'svelte';
     import PhotoModal from './photo-modal.svelte';
+    import SlideLink from './slide-link.svelte';
 
     const galleryImages = [
       36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19,
@@ -291,15 +292,16 @@
     </div>
 
     <div class="fade-in mt-8 flex justify-center px-4">
-      <a
+      <SlideLink
         href="https://www.emiroll.dev/gallery"
         target="_blank"
         rel="noopener noreferrer"
         class="cta-sharp-outline cta-rounded"
+        fill="#b5c1ff"
+        onFill="#3a2e40"
       >
         See more on emiroll
-        <span aria-hidden="true">&rarr;</span>
-      </a>
+      </SlideLink>
     </div>
 
     <!-- seam into the dark contact section below -->

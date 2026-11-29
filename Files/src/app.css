@@ -335,15 +335,14 @@ transform: scale(0.95);
   box-shadow: 2px 2px 0 0 #c9cdf0;
 }
 
-/* rounded variant whose offset shadow has its own outline. a box-shadow can't take a border,
-   so the face and the shadow are drawn as two layers behind the label */
+/* rounded variant. the face and the offset shadow are drawn as two pill layers behind the label */
 .cta-sharp-outline.cta-rounded {
   position: relative;
   isolation: isolate;
   border: none;
   background: transparent;
   box-shadow: none;
-  color: #ffffff;
+  color: #3a2e40;
 }
 
 .cta-sharp-outline.cta-rounded::before,
@@ -356,17 +355,18 @@ transform: scale(0.95);
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
-/* outlined shadow */
+/* offset shadow: a plain dark plum pill, no outline */
 .cta-sharp-outline.cta-rounded::before {
   z-index: -2;
-  background: #c9cdf0;
+  border-color: transparent;
+  background: #3a2e40;
   transform: translate(5px, 5px);
 }
 
-/* button face */
+/* button face: light periwinkle (same as the hero role badge) with the plum outline */
 .cta-sharp-outline.cta-rounded::after {
   z-index: -1;
-  background: #3a2e40;
+  background: #dde1fb;
 }
 
 .cta-sharp-outline.cta-rounded:hover {
@@ -379,7 +379,7 @@ transform: scale(0.95);
 }
 
 .cta-sharp-outline.cta-rounded:hover::after {
-  background: #514159;
+  background: #d0d6fa;
 }
 
 .cta-sharp-outline.cta-rounded:active {
@@ -1470,5 +1470,155 @@ transform: scale(0.95);
 @media (min-width: 1280px) {
   .hero-clear-nav {
     padding-left: max(1rem, calc(11.75rem - (100vw - 72rem) / 2));
+  }
+}
+
+/* hero bio reading guide: hero.svelte steps .is-reading through the words. the lit word snaps to
+   periwinkle and, once the guide moves on, fades slowly back to its usual color, leaving a soft
+   trail behind the current word */
+.bio-word {
+  transition: color 1.4s ease;
+}
+
+.bio-word.is-reading {
+  color: #8091f0;
+  transition: color 0.12s ease;
+}
+
+/* slide button (slide-link.svelte): layered on top of a button class (.cta-sharp, .pill-btn, ...),
+   which keeps its own look at rest. on hover a circle grows from the center to fill it with
+   --btn-fill, the text and arrows flip to --btn-on-fill, the right arrow slides out while a second
+   slides in from the left, and the label shifts across into the space it leaves.
+   the fill is clipped by its own layer rather than overflow: hidden on the button, so offset
+   shadows (including the rounded button's shadow layer) aren't cut off; the arrows fade as
+   they slide so they don't need clipping either */
+.slide-btn {
+  --btn-fill: #3a2e40;
+  --btn-on-fill: #ffffff;
+  --slide-pad: 1.5rem;
+  --slide-shift: 1.4em;
+  --slide-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  isolation: isolate;
+  padding-left: var(--slide-pad);
+  padding-right: calc(var(--slide-pad) + var(--slide-shift));
+}
+
+.slide-text {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.6s var(--slide-ease);
+}
+
+.slide-arr {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 1.05em;
+  height: 1.05em;
+  margin-top: -0.525em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.6s var(--slide-ease), opacity 0.35s ease;
+}
+
+.slide-arr-1 {
+  right: calc(var(--slide-pad) * 0.75);
+}
+
+.slide-arr-2 {
+  left: calc(var(--slide-pad) * 0.75);
+  opacity: 0;
+  transform: translateX(-1em);
+}
+
+.slide-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 120% wide is past the diagonal of any of these buttons, so the grown circle covers the corners */
+.slide-circle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--btn-fill);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.08);
+  transition: transform 0.7s var(--slide-ease), opacity 0.5s ease;
+}
+
+/* doubled class so these beat each button class's own rules. the buttons' lift/shadow transitions
+   are kept and the text color fades both ways */
+.slide-btn.slide-btn {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.3s ease;
+}
+
+.slide-btn.slide-btn:hover,
+.slide-btn.slide-btn:focus-visible {
+  color: var(--btn-on-fill);
+}
+
+.slide-btn:hover .slide-circle,
+.slide-btn:focus-visible .slide-circle {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.slide-btn:hover .slide-text,
+.slide-btn:focus-visible .slide-text {
+  transform: translateX(var(--slide-shift));
+}
+
+.slide-btn:hover .slide-arr-1,
+.slide-btn:focus-visible .slide-arr-1 {
+  opacity: 0;
+  transform: translateX(1em);
+}
+
+.slide-btn:hover .slide-arr-2,
+.slide-btn:focus-visible .slide-arr-2 {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* the rounded CTA draws its face and border as a ::after layer, so keep the fill inside that border.
+   it tucks slightly under the 2.5px border so no sliver of the face shows at the antialiased edge */
+.cta-rounded.slide-btn .slide-fill {
+  inset: 1.5px;
+  border-radius: 9999px;
+}
+
+/* small pill buttons (case study links). their rest color comes from a class rather than an inline
+   style, since an inline color would beat the hover flip */
+.cs-link {
+  color: var(--cs-ink);
+}
+
+.pill-btn.slide-btn {
+  --slide-pad: 1rem;
+  --slide-shift: 1.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-text,
+  .slide-arr,
+  .slide-circle {
+    transition: none;
   }
 }
