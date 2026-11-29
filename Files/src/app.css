@@ -1270,3 +1270,205 @@ transform: scale(0.95);
     animation: none;
   }
 }
+
+/* side nav: plain text pinned to the top-left, styled like the site's section labels (small uppercase
+   Outfit, wide tracking) under the hero name's gradient serif. its ink flips with the section behind
+   it (.on-dark, set from +page.svelte). each link has a short line; the current section's line grows
+   and takes the periwinkle-pink gradient, and its label takes the section-label gradient.
+   once scrolled (.is-collapsed) the name fades and the labels tuck in, leaving just the lines;
+   hovering or tabbing in brings them back */
+.side-nav {
+  --nav-ink: #3a2e40;
+  --nav-soft: #d6cdd9;
+  --nav-accent: linear-gradient(90deg, #6476d4 0%, #7a7fd0 55%, #b98aac 100%);
+  --nav-line: linear-gradient(90deg, #98aafa, #e3b3d3);
+  position: fixed;
+  top: 2rem;
+  left: 2rem;
+  z-index: 40;
+  padding: 0.5rem 1.25rem 0.75rem 0.5rem;
+  color: var(--nav-ink);
+  transition: color 0.3s ease;
+}
+
+.side-nav.on-dark {
+  --nav-ink: #f4ebf2;
+  --nav-soft: #6f6075;
+  --nav-accent: linear-gradient(135deg, #b5c1ff 0%, #e3b3d3 50%, #b5c1ff 100%);
+  --nav-line: linear-gradient(90deg, #b5c1ff, #e3b3d3);
+}
+
+/* name: the hero name's flowing periwinkle-pink gradient in the same italic serif. on hover it
+   bumps right once while the hero's hand-drawn underline curve (the one under "design &
+   code", in a light greyed plum) draws in beneath it, left to right, and retracts on the way
+   out. it only fades when collapsed (keeping its space) so expanding never shifts the links under
+   the cursor */
+.side-nav-name {
+  position: relative;
+  display: inline-flex;
+  margin-bottom: 1.25rem;
+  white-space: nowrap;
+  transition: opacity 0.25s ease, translate 0.35s ease;
+}
+
+.side-nav-name-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  /* italic glyphs overhang their box; pad so background-clip: text still paints the overhang */
+  display: inline-block;
+  padding: 0 0.15em 0.1em 0.05em;
+  background: linear-gradient(135deg, #98aafa 0%, #f8cfe1 50%, #98aafa 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: name-gradient-shift 6s ease-in-out infinite;
+}
+
+.side-nav-swoosh {
+  position: absolute;
+  left: 0.15rem;
+  bottom: -0.1rem;
+  /* an svg keeps its intrinsic width under left/right, so size it explicitly to the word */
+  width: calc(100% - 0.5rem);
+  height: 10px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.side-nav-swoosh path {
+  fill: none;
+  /* soft greyed plum (--nav-soft) so it sits quietly under the pastel name */
+  stroke: var(--nav-soft);
+  stroke-width: 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  /* pathLength="1" in the markup, so a dash of 1 is the whole curve. the gap is longer than the
+     curve so no sliver of the next dash (a round-cap dot) shows at rest */
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+    stroke 0.3s ease;
+}
+
+.side-nav-name:hover .side-nav-swoosh path,
+.side-nav-name:focus-visible .side-nav-swoosh path {
+  stroke-dashoffset: 0;
+}
+
+/* one small bump to the right as the underline draws in left to right, then it eases back.
+   runs once per hover. the gradient flow is listed first so it keeps running instead of restarting */
+.side-nav-name:hover .side-nav-name-text,
+.side-nav-name:focus-visible .side-nav-name-text {
+  animation:
+    name-gradient-shift 6s ease-in-out infinite,
+    side-nav-name-bump 0.5s cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+@keyframes side-nav-name-bump {
+  0%, 100% { translate: 0; }
+  35% { translate: 4px 0; }
+}
+
+.side-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.side-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.side-nav-link:hover,
+.side-nav-link:focus-visible,
+.side-nav-link.is-active {
+  opacity: 1;
+}
+
+.side-nav-dash {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: width 0.3s ease;
+}
+
+.side-nav-link:hover .side-nav-dash {
+  width: 1.75rem;
+}
+
+.side-nav-link.is-active .side-nav-dash {
+  width: 2.25rem;
+  height: 3px;
+  background: var(--nav-line);
+}
+
+.side-nav-label {
+  display: inline-block;
+  max-width: 9rem;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.35s ease, opacity 0.25s ease, translate 0.35s ease;
+}
+
+.side-nav-link.is-active .side-nav-label {
+  background: var(--nav-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.side-nav.is-collapsed:not(:hover):not(:focus-within) .side-nav-name {
+  opacity: 0;
+  translate: 0 -0.25rem;
+  pointer-events: none;
+}
+
+.side-nav.is-collapsed:not(:hover):not(:focus-within) .side-nav-label {
+  max-width: 0;
+  opacity: 0;
+  translate: -0.5rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-nav,
+  .side-nav-name,
+  .side-nav-link,
+  .side-nav-dash,
+  .side-nav-label {
+    transition: none;
+  }
+
+  .side-nav-swoosh path {
+    transition: none;
+  }
+
+  .side-nav-name-text,
+  .side-nav-name:hover .side-nav-name-text,
+  .side-nav-name:focus-visible .side-nav-name-text {
+    animation: none;
+  }
+}
+
+/* the side nav is fixed in the top-left at xl+; nudge the hero's content right only as far as it
+   needs to clear the expanded nav (~11.75rem). on wide screens the centering margin already does */
+@media (min-width: 1280px) {
+  .hero-clear-nav {
+    padding-left: max(1rem, calc(11.75rem - (100vw - 72rem) / 2));
+  }
+}

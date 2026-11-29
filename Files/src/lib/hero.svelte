@@ -36,7 +36,7 @@
 >
   <!-- lg: columns size to their content and the pair is centered so they sit closer together;
        xl+: back to the 3/5 + 2/5 split -->
-  <div class="mx-auto flex w-full max-w-6xl flex-col-reverse items-center gap-10 px-4 pt-[7.5rem] pb-14 sm:pt-36 sm:pb-20 lg:flex-row lg:justify-center lg:gap-10 lg:pt-40 xl:gap-16">
+  <div class="hero-clear-nav mx-auto flex w-full max-w-6xl flex-col-reverse items-center gap-10 px-4 pt-20 pb-14 sm:pt-24 sm:pb-20 lg:flex-row lg:justify-center lg:gap-10 lg:pt-28 xl:gap-16">
 
     <!-- copy -->
     <div class="hero-pulse hero-pulse-delay-1 flex w-full flex-col items-center gap-6 text-center lg:w-auto lg:max-w-[34rem] lg:items-start lg:text-left xl:w-3/5 xl:max-w-none">

@@ -138,6 +138,57 @@
     earlyObserver.disconnect();
   };
 });
+
+  // side nav: collapses to dashes once scrolled, marks the section in view, and flips its text color
+  // to stay readable over the white (hero, gallery) and plum (projects, contact) sections
+  const navLinks = [
+    { id: 'home', label: 'Home' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'gallery', label: 'Gallery' },
+    { id: 'contact', label: 'Contact' }
+  ];
+  const lightSections = ['home', 'gallery'];
+
+  let navCollapsed = false;
+  let navOnDark = false;
+  let activeSection = 'home';
+
+  function updateNav() {
+    navCollapsed = window.scrollY > 40;
+
+    // tone is read at the height the nav sits, near the top of the viewport
+    const probe = 80;
+    navOnDark = !lightSections.some((id) => {
+      const r = document.getElementById(id)?.getBoundingClientRect();
+      return r && r.top <= probe && r.bottom > probe;
+    });
+
+    // active: the last section whose top has passed 40% down the viewport; contact once at the bottom
+    const line = window.innerHeight * 0.4;
+    let current = 'home';
+    for (const { id } of navLinks) {
+      const r = document.getElementById(id)?.getBoundingClientRect();
+      if (r && r.top <= line) current = id;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
+    activeSection = current;
+  }
+
+  onMount(() => {
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateNav);
+    };
+    updateNav();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  });
 </script>
 
 <svelte:head>
@@ -180,42 +231,53 @@
 >
 
 <!-- navbar (desktop) -->
-<nav class="fixed top-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-5xl">
-  <div class="hero-pulse flex items-center justify-between px-6 py-3 rounded-full
-              bg-[#3e3140]/90 border-2 border-[#f4ebf2]/30 backdrop-blur-md shadow-lg text-[#f4ebf2]">
+<!-- side nav (xl+): plain text, no background. collapses to its markers once scrolled; hover expands it -->
+<nav
+  class="side-nav hero-pulse hidden xl:block font-outfit"
+  class:is-collapsed={navCollapsed}
+  class:on-dark={navOnDark}
+  aria-label="Primary"
+>
+  <!-- name: on hover the hero's hand-drawn underline curve draws in beneath it -->
+  <a href="#home" class="side-nav-name">
+    <span class="side-nav-name-text">Emi</span>
+    <svg class="side-nav-swoosh" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2 7 C 50 2, 150 2, 198 7" pathLength="1" />
+    </svg>
+  </a>
+  <ul class="side-nav-links">
+    {#each navLinks as link}
+      <li>
+        <a
+          href="#{link.id}"
+          class="side-nav-link"
+          class:is-active={activeSection === link.id}
+          aria-current={activeSection === link.id ? 'true' : undefined}
+        >
+          <span class="side-nav-dash" aria-hidden="true"></span>
+          <span class="side-nav-label">{link.label}</span>
+        </a>
+      </li>
+    {/each}
+  </ul>
+</nav>
 
-    <!-- name -->
-    <a href="#home" class="flex items-center shrink-0">
-      <div class="underline-center hover:text-[#b5c1ff] font-outfit text-3xl font-semibold whitespace-nowrap" data-text="Emily Tsai">Emily Tsai</div>
-    </a>
-
-    <!-- links -->
-    <ul class="hidden md:flex items-center gap-8 text-[1.25rem] font-outfit text-[#f4ebf2]">
-      <li><a href="#home" class="nav-link">Home</a></li>
-      <li><a href="#projects" class="nav-link">Projects</a></li>
-      <li><a href="#gallery" class="nav-link">Gallery</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
-    </ul>
-
-    <!-- smile pill -->
-    <div class="smile-pill hidden md:grid place-items-center shrink-0 font-outfit text-base text-[#f4ebf2]">
-      <span class="smile-pill-face">(˶˃ ᵕ ˂˶)</span>
-      <span class="smile-pill-hi">Hii !</span>
-    </div>
-
-    <!-- side menu button (mobile) -->
+<!-- menu button (below xl): no background, same tone switching as the side nav -->
+<nav class="fixed top-6 right-6 z-50 xl:hidden" aria-label="Primary">
+  <div class="hero-pulse transition-colors duration-300 {navOnDark ? 'text-[#f4ebf2]' : 'text-[#3a2e40]'}">
     <button
-      class="md:hidden relative w-7 h-7 shrink-0"
+      class="relative w-7 h-7 shrink-0 block"
       on:click={toggleMenu}
       aria-label="Toggle menu"
+      aria-expanded={mobileMenuOpen}
     >
-      <span class={`absolute left-0 w-7 h-0.5 bg-[#f4ebf2] transition-all duration-300
+      <span class={`absolute left-0 w-7 h-0.5 rounded-full bg-current transition-all duration-300
         ${mobileMenuOpen ? 'rotate-45 top-3' : 'top-1'}`}></span>
 
-      <span class={`absolute left-0 w-7 h-0.5 bg-[#f4ebf2] transition-all duration-300
+      <span class={`absolute left-0 w-7 h-0.5 rounded-full bg-current transition-all duration-300
         ${mobileMenuOpen ? 'opacity-0 top-3' : 'top-3'}`}></span>
 
-      <span class={`absolute left-0 w-7 h-0.5 bg-[#f4ebf2] transition-all duration-300
+      <span class={`absolute left-0 w-7 h-0.5 rounded-full bg-current transition-all duration-300
         ${mobileMenuOpen ? '-rotate-45 top-3' : 'top-5'}`}></span>
     </button>
   </div>
@@ -223,10 +285,10 @@
 
 <!-- mobile dropdown -->
 {#if mobileMenuOpen}
-  <div class="md:hidden fixed top-[80px] left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-5xl z-40 overflow-hidden">
+  <div class="xl:hidden fixed top-[80px] left-4 right-4 sm:left-auto sm:w-72 z-40 overflow-hidden">
     <div
       class="bg-[#3e3140]/90 text-[#f4ebf2] backdrop-blur-md flex flex-col items-center
-             py-8 space-y-6 text-xl font-outfit rounded-2xl border-2 border-[#f4ebf2]/30 shadow-lg"
+             py-8 space-y-6 text-xl font-fredoka font-medium rounded-3xl border-2 border-[#f4ebf2]/30 shadow-lg"
       in:slide={{ duration: 200 }}
       out:slide={{ duration: 200 }}
     >
