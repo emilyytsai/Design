@@ -15,6 +15,56 @@
   //   showIntro = false;
   // }, 2000);
 
+  // in-page links (#home, #projects, ...: the side nav, mobile menu, "Emi", View My Work) glide to
+  // their section with a quick eased scroll instead of jumping. it takes longer for longer trips but
+  // stays snappy (0.45s to 0.9s); for reduced motion they still jump straight there
+  onMount(() => {
+    let frame = 0;
+    const cancel = () => cancelAnimationFrame(frame);
+
+    const glideTo = (targetY: number) => {
+      cancel();
+      const startY = window.scrollY;
+      const distance = targetY - startY;
+      const duration = Math.min(900, Math.max(450, Math.abs(distance) * 0.25));
+      const startTime = performance.now();
+      const ease = (t: number) => 1 - Math.pow(1 - t, 4);
+      const step = (now: number) => {
+        const t = Math.min(1, (now - startTime) / duration);
+        window.scrollTo(0, startY + distance * ease(t));
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      const id = link?.getAttribute('href')?.slice(1);
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      e.preventDefault();
+      history.pushState(null, '', `#${id}`);
+      const y = id === 'home' ? 0 : target.getBoundingClientRect().top + window.scrollY;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) window.scrollTo(0, y);
+      else glideTo(y);
+    };
+
+    // a wheel/touch/key from the person stops the glide so it never fights them
+    const interrupt = () => cancel();
+    document.addEventListener('click', onClick);
+    window.addEventListener('wheel', interrupt, { passive: true });
+    window.addEventListener('touchstart', interrupt, { passive: true });
+    window.addEventListener('keydown', interrupt);
+    return () => {
+      cancel();
+      document.removeEventListener('click', onClick);
+      window.removeEventListener('wheel', interrupt);
+      window.removeEventListener('touchstart', interrupt);
+      window.removeEventListener('keydown', interrupt);
+    };
+  });
+
   function toggleMenu() {
     mobileMenuOpen = !mobileMenuOpen;
   }
