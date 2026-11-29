@@ -1723,3 +1723,58 @@ transform: scale(0.95);
 .dark-panel.panel-plum {
   background-color: #efeff2;
 }
+
+/* scroll-assembled section headings (scroll-assemble.ts): letters start a little spaced out and
+   slide together as the heading scrolls up the screen. words stay unbroken so the heading wraps the
+   same as plain text */
+.assemble-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.assemble-letter {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* scroll pulse-in (pulse-in.ts): hidden until it scrolls into view, then the hero's entrance pulse
+   (fade in from smaller, overshoot, settle). the animation only fills backwards, so after it ends the
+   element's own styles (hover lifts, expand states) take over again */
+.pulse-in:not(.is-pulsed) {
+  opacity: 0;
+}
+
+.pulse-in.is-pulsed {
+  animation: hero-pulse-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--pulse-delay, 0ms) backwards;
+}
+
+/* big things (full-width panels): smaller start, smaller overshoot */
+.pulse-in-soft.is-pulsed {
+  animation-name: soft-pulse-in;
+}
+
+@keyframes soft-pulse-in {
+  0% { opacity: 0; scale: 0.96; }
+  45% { opacity: 1; scale: 1.012; }
+  70% { scale: 0.997; }
+  100% { opacity: 1; scale: 1; }
+}
+
+/* gallery wave-in (waveIn in pulse-in.ts): the photo columns rise in left to right, each lifting past
+   its spot, dipping back and settling, so a wave rolls across the photos. uses the translate
+   property so it doesn't touch the columns' own transforms, and only fills
+   backwards so the columns are back to normal once it ends */
+.wave-in:not(.is-waved) .masonry-column {
+  opacity: 0;
+}
+
+.wave-in.is-waved .masonry-column {
+  animation: gallery-wave 1.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--c, 0) * 160ms) backwards;
+}
+
+@keyframes gallery-wave {
+  0% { opacity: 0; translate: 0 80px; }
+  45% { opacity: 1; translate: 0 -14px; }
+  72% { translate: 0 5px; }
+  100% { opacity: 1; translate: 0 0; }
+}

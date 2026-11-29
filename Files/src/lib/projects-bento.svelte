@@ -3,6 +3,8 @@
   import { caseStudies, type CaseStudy } from './case-studies';
   import { tick } from 'svelte';
   import CaseStudyModal from './case-study-modal.svelte';
+  import { scrollAssemble } from './scroll-assemble';
+  import { pulseIn } from './pulse-in';
 
   let active: CaseStudy | null = null;
   let activeEl: HTMLElement | null = null;
@@ -110,7 +112,7 @@
 
     <div class="fade-in mx-auto max-w-2xl text-center">
       <span class="label-gradient-center font-outfit text-sm sm:text-base font-bold uppercase tracking-[0.2em]">Projects</span>
-      <h4 class="mt-3 font-fredoka text-3xl font-semibold text-[#f4ebf2] sm:text-4xl md:text-5xl">
+      <h4 use:scrollAssemble class="mt-3 font-fredoka text-3xl font-semibold text-[#f4ebf2] sm:text-4xl md:text-5xl">
         Product design, end to end
       </h4>
       <p class="mt-3 font-outfit text-base text-[#f4ebf2]/60 sm:text-lg">
@@ -124,6 +126,7 @@
         <button
           type="button"
           on:click={(e) => open(cs, e)}
+          use:pulseIn={{ delay: (i % 2) * 90 }}
           class:is-source={active?.id === cs.id}
           class="bento-card group aspect-[4/3] text-left sm:aspect-[16/10] lg:aspect-auto {cs.size === 'featured' ? 'sm:col-span-2 lg:col-span-2 lg:row-span-2' : isOrphan(cs) ? 'sm:col-span-2 lg:col-span-4 lg:row-span-1' : 'lg:col-span-2 lg:row-span-1'}"
           style={`--pq-accent: ${cs.accent}; --i: ${i}`}

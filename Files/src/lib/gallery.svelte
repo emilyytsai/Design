@@ -3,6 +3,8 @@
     import { onMount, tick } from 'svelte';
     import PhotoModal from './photo-modal.svelte';
     import SlideLink from './slide-link.svelte';
+    import { scrollAssemble } from './scroll-assemble';
+    import { waveIn } from './pulse-in';
 
     const galleryImages = [
       36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19,
@@ -239,7 +241,7 @@
 
     <div class="fade-in font-outfit mx-auto w-full max-w-2xl px-4 py-10 sm:space-y-3 lg:max-w-5xl lg:space-y-5">
       <span class="label-pink block w-fit mx-auto text-center font-outfit text-sm sm:text-base font-bold uppercase tracking-[0.2em]">Gallery</span>
-      <h4 class="mt-3 text-center font-fredoka text-3xl font-semibold text-[#1f1f1f] sm:text-4xl md:text-5xl">
+      <h4 use:scrollAssemble class="mt-3 text-center font-fredoka text-3xl font-semibold text-[#1f1f1f] sm:text-4xl md:text-5xl">
         Snapshots of my life
       </h4>
 
@@ -248,7 +250,7 @@
       </p>
     </div>
 
-    <div class:is-expanded={expanded} class:is-returning={returning} class="masonry-viewport fade-in mx-auto mt-4 h-[28rem] w-full max-w-[110rem] px-4 sm:h-[34rem] sm:px-6 lg:h-[38rem] lg:px-10">
+    <div use:waveIn class:is-expanded={expanded} class:is-returning={returning} class="masonry-viewport fade-in mx-auto mt-4 h-[28rem] w-full max-w-[110rem] px-4 sm:h-[34rem] sm:px-6 lg:h-[38rem] lg:px-10">
       <div class="flex h-full gap-3 sm:gap-4">
         {#each columns as column, c (`${columnCount}-${c}`)}
           <div
