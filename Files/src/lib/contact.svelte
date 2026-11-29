@@ -1,6 +1,6 @@
 <script>
   import { scrollAssemble } from './scroll-assemble';
-  import { pulseIn } from './pulse-in';
+  import { gatherIn } from './pulse-in';
   const links = [
     { href: 'mailto:emilymaytsai@gmail.com', src: '/email.png', alt: 'email', target: null },
     { href: 'https://www.linkedin.com/in/emi-tsai/', src: '/linkedin.png', alt: 'linkedin', target: '_blank' },
@@ -20,9 +20,10 @@
     Feel free to reach out, I would love to connect!
   </p>
 
-  <div class="flex flex-wrap justify-center gap-4 pt-4 sm:gap-5 lg:gap-6 z-20">
-    {#each links as link, i}
-      <a use:pulseIn={{ delay: i * 70 }} href={link.href} target={link.target} rel="noopener noreferrer" class="sticker-tile aspect-square h-[75px] sm:h-[80px] lg:h-[90px] w-auto">
+  <!-- icons roll in from the panel's edges into this row as you scroll (gatherIn) -->
+  <div use:gatherIn class="flex flex-wrap justify-center gap-4 pt-4 sm:gap-5 lg:gap-6 z-20">
+    {#each links as link}
+      <a href={link.href} target={link.target} rel="noopener noreferrer" class="sticker-tile aspect-square h-[75px] sm:h-[80px] lg:h-[90px] w-auto">
         <!-- the icon's shape is used as a mask so it can be tinted any color -->
         <span
           role="img"

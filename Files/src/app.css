@@ -784,6 +784,12 @@ transform: scale(0.95);
   animation: cs-backdrop-in 0.5s ease;
 }
 
+/* once the case study is fully open, the backdrop catches clicks/taps outside it to close it */
+.cs-backdrop.is-clickable {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
 @keyframes cs-backdrop-in {
   from {
     opacity: 0;
@@ -1769,7 +1775,7 @@ transform: scale(0.95);
 }
 
 .wave-in.is-waved .masonry-column {
-  animation: gallery-wave 1.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--c, 0) * 160ms) backwards;
+  animation: gallery-wave 1.85s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--c, 0) * 200ms) backwards;
 }
 
 @keyframes gallery-wave {
@@ -1777,4 +1783,39 @@ transform: scale(0.95);
   45% { opacity: 1; translate: 0 -14px; }
   72% { translate: 0 5px; }
   100% { opacity: 1; translate: 0 0; }
+}
+
+/* case study title linking to the demo (or GitHub): looks like the title, with an underline that grows
+   in on hover */
+.cs-title-link {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 3px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+}
+
+.cs-title-link:hover,
+.cs-title-link:focus-visible {
+  background-size: 100% 3px;
+}
+
+/* contact icons rolling in (gatherIn in pulse-in.ts): each waits just outside the panel's edge (the
+   panel clips it), then rolls in like a wheel, turning by the distance it travels, overshoots a touch
+   and settles. the per-icon distances, turns and delays come from the script */
+.roll-in:not(.is-rolled) > * {
+  translate: var(--roll-from, 0) 0;
+  rotate: var(--roll-turn, 0deg);
+}
+
+.roll-in.is-rolled > * {
+  animation: icon-roll-in 1.45s cubic-bezier(0.35, 0.6, 0.35, 1) var(--roll-delay, 0ms) backwards;
+}
+
+@keyframes icon-roll-in {
+  0% { translate: var(--roll-from) 0; rotate: var(--roll-turn); }
+  78% { translate: var(--roll-over) 0; rotate: var(--roll-over-turn); }
+  100% { translate: 0 0; rotate: 0deg; }
 }

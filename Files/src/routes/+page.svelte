@@ -7,7 +7,6 @@
   import ProjectsBento from '$lib/projects-bento.svelte';
   import Contact from '$lib/contact.svelte';
   import Gallery from '$lib/gallery.svelte';
-  import { pulseIn } from '$lib/pulse-in';
 
   // let showIntro = true;
   let mobileMenuOpen = false;
@@ -380,7 +379,7 @@
 
 <!-- contact + footer: a floating light grey panel, inset from the bottom edge too. it's light, so
      it isn't marked data-nav-dark and the side nav keeps its dark ink over it -->
-<div use:pulseIn={{ soft: true }} class="dark-panel panel-plum mb-[var(--panel-gap)] pt-10 sm:pt-14">
+<div class="dark-panel panel-plum mb-[var(--panel-gap)] pt-10 sm:pt-14">
 <!-- contact -->
     <Contact />
 

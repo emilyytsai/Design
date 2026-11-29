@@ -8,6 +8,12 @@
 
   export let cs: CaseStudy;
 
+  // the title links to the live demo (a 'Demo' or 'Demo Video' link) when there is one, otherwise to
+  // the GitHub repo; projects with neither keep a plain title
+  $: titleLink =
+    cs.links.find((l) => l.label.toLowerCase().startsWith('demo')) ??
+    cs.links.find((l) => l.label.toLowerCase() === 'github');
+
   // link buttons fill with the project's accent on hover; pick dark or light text so the label
   // stays readable on it (accents range from pale cream to deep blue)
   function inkOn(hex: string) {
@@ -179,7 +185,15 @@
   ];
 </script>
 
-<div class="cs-backdrop" class:is-visible={backdropOn} aria-hidden="true"></div>
+<!-- clicking/tapping the dimmed area around the open case study closes it (keyboard users have Esc
+     and the close button, so the backdrop itself stays out of the tab order) -->
+<div
+  class="cs-backdrop"
+  class:is-visible={backdropOn}
+  class:is-clickable={phase === 'open'}
+  aria-hidden="true"
+  on:click={() => phase === 'open' && close()}
+></div>
 
 <div
   bind:this={shell}
@@ -213,7 +227,15 @@
       <div class="absolute inset-x-0 bottom-0">
         <div class="mx-auto w-full max-w-3xl px-5 pb-8 sm:px-8 sm:pb-12">
           <p data-hero-text class="cs-reveal font-outfit text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--cs-ink);">Case study</p>
-          <p data-hero-text class="cs-reveal mt-2 font-fredoka text-3xl font-bold text-[#f4ebf2] sm:text-5xl">{cs.title}</p>
+          <p data-hero-text class="cs-reveal mt-2 font-fredoka text-3xl font-bold text-[#f4ebf2] sm:text-5xl">
+            {#if titleLink}
+              <a href={titleLink.href} target="_blank" rel="noopener noreferrer" class="cs-title-link" title="Open {titleLink.label}">
+                {cs.title}
+              </a>
+            {:else}
+              {cs.title}
+            {/if}
+          </p>
           <p data-hero-text class="cs-reveal mt-2 font-outfit text-base text-[#f4ebf2]/75 sm:text-lg">{cs.tagline}</p>
         </div>
       </div>
