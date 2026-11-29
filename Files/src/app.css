@@ -291,7 +291,8 @@ transform: scale(0.95);
   font-size: 1rem;
   border-radius: 0;
   background: #1f1f1f;
-  color: #ecdde9;
+  /* the contact panel's light grey */
+  color: #efeff2;
   border: 2.5px solid #1f1f1f;
   box-shadow: 5px 5px 0 0 #c9cdf0;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
@@ -1221,7 +1222,7 @@ transform: scale(0.95);
 
 /* section labels: periwinkle with a subtle dusty-pink finish */
 .label-gradient {
-  background: linear-gradient(90deg, #6476d4 0%, #7a7fd0 55%, #b98aac 100%);
+  background: linear-gradient(90deg, #8a9aee 0%, #a3a6ea 55%, #d4a6c6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1233,6 +1234,16 @@ transform: scale(0.95);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* solid section titles: gallery in the site's brighter pink (the one in the projects title), contact
+   in the periwinkle (the side nav keeps its own gradients) */
+.label-pink {
+  color: #e3b3d3;
+}
+
+.label-periwinkle {
+  color: #8a9aee;
 }
 
 /* projects: periwinkle on both ends with the dusty pink in the middle */
@@ -1280,8 +1291,9 @@ transform: scale(0.95);
 .side-nav {
   --nav-ink: #1f1f1f;
   --nav-soft: #d6cdd9;
-  --nav-accent: linear-gradient(90deg, #6476d4 0%, #7a7fd0 55%, #b98aac 100%);
-  --nav-line: linear-gradient(90deg, #98aafa, #e3b3d3);
+  /* same colors as the section titles on white (.label-gradient, e.g. GALLERY) */
+  --nav-accent: linear-gradient(90deg, #8a9aee 0%, #a3a6ea 55%, #d4a6c6 100%);
+  --nav-line: linear-gradient(90deg, #8a9aee, #d4a6c6);
   position: fixed;
   top: 2rem;
   left: 2rem;
@@ -1291,11 +1303,34 @@ transform: scale(0.95);
   transition: color 0.3s ease;
 }
 
+/* the light copy of the side nav (+page.svelte): stacked on the real one and clipped to where a
+   dark panel is behind it. it never takes the pointer, so hovers land on the real nav */
+.side-nav.side-nav-light {
+  z-index: 41;
+  pointer-events: none;
+}
+
 .side-nav.on-dark {
-  --nav-ink: #f4ebf2;
+  /* bright white over the dark panel so the nav reads clearly there */
+  --nav-ink: #ffffff;
   --nav-soft: #5e5e5e;
+  /* same colors as the section title on dark (.label-gradient-center, PROJECTS) */
   --nav-accent: linear-gradient(135deg, #b5c1ff 0%, #e3b3d3 50%, #b5c1ff 100%);
   --nav-line: linear-gradient(90deg, #b5c1ff, #e3b3d3);
+}
+
+/* the highlight follows the section in view, not just the background behind the nav: on projects
+   it uses the projects title's light pastel gradient (.label-gradient-center) even before the dark
+   panel reaches the nav */
+.side-nav.at-projects {
+  --nav-accent: linear-gradient(135deg, #b5c1ff 0%, #e3b3d3 50%, #b5c1ff 100%);
+  --nav-line: linear-gradient(90deg, #b5c1ff, #e3b3d3);
+}
+
+/* on contact, the gallery colors run the other way, starting with the dusty pink */
+.side-nav.at-contact {
+  --nav-accent: linear-gradient(270deg, #8a9aee 0%, #a3a6ea 55%, #d4a6c6 100%);
+  --nav-line: linear-gradient(90deg, #d4a6c6, #8a9aee);
 }
 
 /* name: the hero name's flowing periwinkle-pink gradient in the same italic serif. on hover it
@@ -1356,6 +1391,7 @@ transform: scale(0.95);
 }
 
 .side-nav-name:hover .side-nav-swoosh path,
+.side-nav-name.is-hover .side-nav-swoosh path,
 .side-nav-name:focus-visible .side-nav-swoosh path {
   stroke-dashoffset: 0;
 }
@@ -1363,6 +1399,7 @@ transform: scale(0.95);
 /* one small bump to the right as the underline draws in left to right, then it eases back.
    runs once per hover. the gradient flow is listed first so it keeps running instead of restarting */
 .side-nav-name:hover .side-nav-name-text,
+.side-nav-name.is-hover .side-nav-name-text,
 .side-nav-name:focus-visible .side-nav-name-text {
   animation:
     name-gradient-shift 6s ease-in-out infinite,
@@ -1394,8 +1431,21 @@ transform: scale(0.95);
 }
 
 .side-nav-link:hover,
+.side-nav-link.is-hover,
 .side-nav-link:focus-visible,
 .side-nav-link.is-active {
+  opacity: 1;
+}
+
+/* over the dark panels (projects) the faded links read too dim, so they sit brighter there */
+.side-nav.on-dark .side-nav-link {
+  opacity: 0.92;
+}
+
+.side-nav.on-dark .side-nav-link:hover,
+.side-nav.on-dark .side-nav-link.is-hover,
+.side-nav.on-dark .side-nav-link:focus-visible,
+.side-nav.on-dark .side-nav-link.is-active {
   opacity: 1;
 }
 
@@ -1408,7 +1458,8 @@ transform: scale(0.95);
   transition: width 0.3s ease;
 }
 
-.side-nav-link:hover .side-nav-dash {
+.side-nav-link:hover .side-nav-dash,
+.side-nav-link.is-hover .side-nav-dash {
   width: 1.75rem;
 }
 
@@ -1433,13 +1484,13 @@ transform: scale(0.95);
   color: transparent;
 }
 
-.side-nav.is-collapsed:not(:hover):not(:focus-within) .side-nav-name {
+.side-nav.is-collapsed:not(.is-open) .side-nav-name {
   opacity: 0;
   translate: 0 -0.25rem;
   pointer-events: none;
 }
 
-.side-nav.is-collapsed:not(:hover):not(:focus-within) .side-nav-label {
+.side-nav.is-collapsed:not(.is-open) .side-nav-label {
   max-width: 0;
   opacity: 0;
   translate: -0.5rem 0;
@@ -1460,6 +1511,7 @@ transform: scale(0.95);
 
   .side-nav-name-text,
   .side-nav-name:hover .side-nav-name-text,
+  .side-nav-name.is-hover .side-nav-name-text,
   .side-nav-name:focus-visible .side-nav-name-text {
     animation: none;
   }
@@ -1621,4 +1673,53 @@ transform: scale(0.95);
   .slide-circle {
     transition: none;
   }
+}
+
+/* dark sections (projects, contact + footer) as floating rounded panels inset from the page edges,
+   with the white page showing around them. +page.svelte reads [data-nav-dark] to flip the nav's ink
+   when one is actually behind it */
+/* the panels line up with the gallery photos' edges: the same side padding (px-4 / sm:px-6 / lg:px-10)
+   inside the same 110rem max width (gallery.svelte's .masonry-viewport) */
+:root {
+  --panel-gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --panel-gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --panel-gap: 2.5rem;
+  }
+}
+
+.dark-panel {
+  width: calc(min(100%, 110rem) - 2 * var(--panel-gap));
+  margin-inline: auto;
+  border-radius: 1.75rem;
+  background-color: #1f1f1f;
+  /* keep content that reaches the edges (the swipeable project row on phones) inside the rounded
+     panel. clip doesn't make a scroll container, and the fixed case study page isn't affected */
+  overflow: clip;
+}
+
+@media (min-width: 640px) {
+  .dark-panel {
+    border-radius: 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dark-panel {
+    border-radius: 2.75rem;
+  }
+}
+
+/* the contact + footer panel: same floating shape in the site's light grey (the gallery photo
+   placeholder shade) */
+.dark-panel.panel-plum {
+  background-color: #efeff2;
 }

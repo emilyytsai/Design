@@ -140,28 +140,59 @@
 });
 
   // side nav: collapses to dashes once scrolled, marks the section in view, and flips its text color
-  // to stay readable over the white (hero, gallery) and dark (projects, contact) sections
+  // to stay readable over the white page and the floating dark panels (projects, contact)
   const navLinks = [
     { id: 'home', label: 'Home' },
     { id: 'projects', label: 'Projects' },
     { id: 'gallery', label: 'Gallery' },
     { id: 'contact', label: 'Contact' }
   ];
-  const lightSections = ['home', 'gallery'];
 
   let navCollapsed = false;
   let navOnDark = false;
   let activeSection = 'home';
 
+  // side nav hover/open state, mirrored onto its light copy (which ignores the pointer)
+  let sideNavEl: HTMLElement;
+  let navOpen = false;
+  let hoveredLink: string | null = null;
+  let nameHover = false;
+  // clips the light copy to the part of the nav a dark panel is behind; hidden entirely by default
+  let lightClip = 'inset(100%)';
+
+  function updateLightClip() {
+    if (!sideNavEl || window.innerWidth < 1280) return;
+    const n = sideNavEl.getBoundingClientRect();
+    let clip = 'inset(100%)';
+    for (const panel of Array.from(document.querySelectorAll<HTMLElement>('[data-nav-dark]'))) {
+      const p = panel.getBoundingClientRect();
+      if (p.bottom <= n.top || p.top >= n.bottom || p.right <= n.left || p.left >= n.right) continue;
+      const top = Math.max(0, p.top - n.top);
+      const left = Math.max(0, p.left - n.left);
+      const bottom = Math.max(0, n.bottom - p.bottom);
+      const right = Math.max(0, n.right - p.right);
+      // round only the clip corners that are the panel's own rounded corners
+      const r = parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 0;
+      const tl = top > 0 && left > 0 ? r : 0;
+      const bl = bottom > 0 && left > 0 ? r : 0;
+      clip = `inset(${top}px ${right}px ${bottom}px ${left}px round ${tl}px 0 0 ${bl}px)`;
+      break;
+    }
+    lightClip = clip;
+  }
+
   function updateNav() {
     navCollapsed = window.scrollY > 40;
 
-    // tone is read at the height the nav sits, near the top of the viewport
-    const probe = 80;
-    navOnDark = !lightSections.some((id) => {
-      const r = document.getElementById(id)?.getBoundingClientRect();
-      return r && r.top <= probe && r.bottom > probe;
+    // menu button (below xl): light while it's over a dark panel (projects). the side nav (xl+)
+    // doesn't use this; its light copy is clipped to the panel instead (updateLightClip)
+    const probeY = 80;
+    const probeX = window.innerWidth - 38;
+    navOnDark = Array.from(document.querySelectorAll('[data-nav-dark]')).some((panel) => {
+      const r = panel.getBoundingClientRect();
+      return r.top <= probeY && r.bottom > probeY && r.left <= probeX && r.right > probeX;
     });
+    updateLightClip();
 
     // active: the last section whose top has passed 40% down the viewport; contact once at the bottom
     const line = window.innerHeight * 0.4;
@@ -231,15 +262,19 @@
 >
 
 <!-- navbar (desktop) -->
-<!-- side nav (xl+): plain text, no background. collapses to its markers once scrolled; hover expands it -->
-<nav
-  class="side-nav hero-pulse hidden xl:block font-outfit"
-  class:is-collapsed={navCollapsed}
-  class:on-dark={navOnDark}
-  aria-label="Primary"
->
+<!-- side nav (xl+): plain text, no background. collapses to its markers once scrolled; hover expands it.
+     it's drawn twice: the real, dark-ink nav, and a light copy on top that's clipped to wherever a dark
+     panel is behind the nav, so the nav is dark over white and light over the panel, split at the
+     panel's edge. hover/open state is tracked in script so the copy (which ignores the pointer) mirrors it -->
+{#snippet sideNavContent()}
   <!-- name: on hover the hero's hand-drawn underline curve draws in beneath it -->
-  <a href="#home" class="side-nav-name">
+  <a
+    href="#home"
+    class="side-nav-name"
+    class:is-hover={nameHover}
+    on:mouseenter={() => (nameHover = true)}
+    on:mouseleave={() => (nameHover = false)}
+  >
     <span class="side-nav-name-text">Emi</span>
     <svg class="side-nav-swoosh" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
       <path d="M2 7 C 50 2, 150 2, 198 7" pathLength="1" />
@@ -252,7 +287,10 @@
           href="#{link.id}"
           class="side-nav-link"
           class:is-active={activeSection === link.id}
+          class:is-hover={hoveredLink === link.id}
           aria-current={activeSection === link.id ? 'true' : undefined}
+          on:mouseenter={() => (hoveredLink = link.id)}
+          on:mouseleave={() => (hoveredLink = null)}
         >
           <span class="side-nav-dash" aria-hidden="true"></span>
           <span class="side-nav-label">{link.label}</span>
@@ -260,7 +298,37 @@
       </li>
     {/each}
   </ul>
+{/snippet}
+
+<nav
+  bind:this={sideNavEl}
+  class="side-nav hero-pulse hidden xl:block font-outfit"
+  class:is-collapsed={navCollapsed}
+  class:is-open={navOpen}
+  class:at-projects={activeSection === 'projects'}
+  class:at-contact={activeSection === 'contact'}
+  aria-label="Primary"
+  on:mouseenter={() => (navOpen = true)}
+  on:mouseleave={() => (navOpen = false)}
+  on:focusin={() => (navOpen = true)}
+  on:focusout={() => (navOpen = false)}
+>
+  {@render sideNavContent()}
 </nav>
+
+<!-- the light copy: same layout, never interactive, only visible where a dark panel is behind it -->
+<div
+  class="side-nav side-nav-light on-dark hero-pulse hidden xl:block font-outfit"
+  class:is-collapsed={navCollapsed}
+  class:is-open={navOpen}
+  class:at-projects={activeSection === 'projects'}
+  class:at-contact={activeSection === 'contact'}
+  style="clip-path: {lightClip};"
+  aria-hidden="true"
+  inert
+>
+  {@render sideNavContent()}
+</div>
 
 <!-- menu button (below xl): no background, same tone switching as the side nav -->
 <nav class="fixed top-6 right-6 z-50 xl:hidden" aria-label="Primary">
@@ -309,8 +377,9 @@
 <!-- gallery (light surface, matches the hero) -->
 <Gallery />
 
-<!-- contact + footer live on the blush surface -->
-<div class="w-full" style="background-color: #1f1f1f;">
+<!-- contact + footer: a floating light grey panel, inset from the bottom edge too. it's light, so
+     it isn't marked data-nav-dark and the side nav keeps its dark ink over it -->
+<div class="dark-panel panel-plum mb-[var(--panel-gap)] pt-10 sm:pt-14">
 <!-- contact -->
     <Contact />
 
@@ -321,10 +390,10 @@
       src="/signature.png" 
       alt="Emily Tsai signature" 
       class="w-24 sm:w-30 md:w-36"
-      style="opacity: 0.85;"
+      style="opacity: 0.8; filter: brightness(0);"
     />
   </div>
-    <footer class="font-outfit relative z-20 text-center text-[#f4ebf2]/50 text-sm py-6">
+    <footer class="font-outfit relative z-20 text-center text-[#1f1f1f]/50 text-sm py-6">
       <p>© 2026 Emily Tsai</p>
     </footer>
   </div>
