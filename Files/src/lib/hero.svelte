@@ -119,12 +119,12 @@
     <!-- copy -->
     <div class="hero-pulse hero-pulse-delay-1 flex w-full flex-col items-center gap-6 text-center lg:w-auto lg:max-w-[34rem] lg:items-start lg:text-left xl:w-3/5 xl:max-w-none">
 
-      <span class="role-badge font-outfit text-base sm:text-lg font-semibold tracking-wide text-[#3a2e40]">
+      <span class="role-badge font-outfit text-base sm:text-lg font-semibold tracking-wide text-[#1f1f1f]">
         <span class="role-badge-label">Product Designer & UI/UX Designer</span>
         <span class="role-badge-heart" aria-hidden="true">(˶ᵔ ᵕ ᵔ˶) ♡</span>
       </span>
 
-      <h1 class="font-fredoka text-4xl font-bold leading-[1.05] text-[#3a2e40] sm:text-5xl md:text-6xl">
+      <h1 class="font-fredoka text-4xl font-bold leading-[1.05] text-[#1f1f1f] sm:text-5xl md:text-6xl">
         <span class="name-gradient font-playfair italic text-6xl sm:text-7xl md:text-8xl">
           Emily Tsai
         </span>
@@ -154,19 +154,19 @@
 
       <!-- bio: each word is its own span so the idle reading guide can light it up (see script) -->
       <p
-        class="max-w-xl px-2 py-4 font-outfit text-base leading-relaxed text-[#3a2e40]/60 sm:text-lg"
+        class="max-w-xl px-2 py-4 font-outfit text-base leading-relaxed text-[#1f1f1f]/60 sm:text-lg"
         bind:this={bioEl}
       >
         {#each bioWords as word, i}{#if word.bold}<b
-              class="bio-word text-[#3a2e40]"
+              class="bio-word text-[#1f1f1f]"
               class:is-reading={i === readingIndex}>{word.text}</b
             >{:else}<span class="bio-word" class:is-reading={i === readingIndex}>{word.text}</span
             >{/if}{word.spaceAfter ? ' ' : ''}{/each}
       </p>
 
       <div class="mt-2 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
-        <!-- slide hover: View My Work fills white, Resume fills plum -->
-        <SlideLink href="#projects" class="cta-sharp" fill="#ffffff" onFill="#3a2e40">
+        <!-- slide hover: View My Work fills white, Resume fills dark -->
+        <SlideLink href="#projects" class="cta-sharp" fill="#ffffff" onFill="#1f1f1f">
           View My Work
         </SlideLink>
 
@@ -175,7 +175,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="cta-sharp-outline"
-          fill="#3a2e40"
+          fill="#1f1f1f"
           onFill="#ecdde9"
         >
           Resume
@@ -307,7 +307,7 @@
               Z
             "
             fill="none"
-            stroke="#3a2e40"
+            stroke="#1f1f1f"
             class="stroke-[2.25] sm:stroke-[2.5]"
             vector-effect="non-scaling-stroke"
           />
@@ -320,7 +320,7 @@
 
   <!-- soft seam into the dark section below -->
   <svg
-    class="-mb-px block h-[60px] w-full text-[#3e3140]"
+    class="-mb-px block h-[60px] w-full text-[#1f1f1f]"
     viewBox="0 0 1440 60"
     preserveAspectRatio="none"
     aria-hidden="true"

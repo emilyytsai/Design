@@ -17,10 +17,10 @@
       return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
     });
     const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    // whichever of white or near-black plum (luminance ~0.013) has the higher contrast ratio
+    // whichever of white or near-black #1f1f1f (luminance ~0.014) has the higher contrast ratio
     const onWhite = 1.05 / (luminance + 0.05);
-    const onDark = (luminance + 0.05) / (0.013 + 0.05);
-    return onDark > onWhite ? '#241c28' : '#ffffff';
+    const onDark = (luminance + 0.05) / (0.014 + 0.05);
+    return onDark > onWhite ? '#1f1f1f' : '#ffffff';
   }
 
   // the bento card this opened from: where the expansion starts and where closing lands
@@ -273,7 +273,7 @@
     type="button"
     on:click={close}
     aria-label="Close case study"
-    class="cs-close absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-[#f4ebf2]/20 bg-[#3e3140]/70 text-xl text-[#f4ebf2] backdrop-blur-md transition hover:border-[#f4ebf2]/50 sm:right-6 sm:top-6"
+    class="cs-close absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-[#f4ebf2]/20 bg-[#1f1f1f]/70 text-xl text-[#f4ebf2] backdrop-blur-md transition hover:border-[#f4ebf2]/50 sm:right-6 sm:top-6"
     class:is-visible={showClose && phase !== 'closing'}
   >
     <!-- drawn x instead of the &times; glyph, which sits low in the circle because of the font -->

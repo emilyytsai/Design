@@ -25,7 +25,7 @@
         <span
           role="img"
           aria-label={link.alt}
-          class="block h-full w-full bg-[#3a2e40]"
+          class="block h-full w-full bg-[#1f1f1f]"
           style={`-webkit-mask: url(${link.src}) center / contain no-repeat; mask: url(${link.src}) center / contain no-repeat;`}
         ></span>
       </a>

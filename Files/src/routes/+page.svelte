@@ -140,7 +140,7 @@
 });
 
   // side nav: collapses to dashes once scrolled, marks the section in view, and flips its text color
-  // to stay readable over the white (hero, gallery) and plum (projects, contact) sections
+  // to stay readable over the white (hero, gallery) and dark (projects, contact) sections
   const navLinks = [
     { id: 'home', label: 'Home' },
     { id: 'projects', label: 'Projects' },
@@ -264,7 +264,7 @@
 
 <!-- menu button (below xl): no background, same tone switching as the side nav -->
 <nav class="fixed top-6 right-6 z-50 xl:hidden" aria-label="Primary">
-  <div class="hero-pulse transition-colors duration-300 {navOnDark ? 'text-[#f4ebf2]' : 'text-[#3a2e40]'}">
+  <div class="hero-pulse transition-colors duration-300 {navOnDark ? 'text-[#f4ebf2]' : 'text-[#1f1f1f]'}">
     <button
       class="relative w-7 h-7 shrink-0 block"
       on:click={toggleMenu}
@@ -287,7 +287,7 @@
 {#if mobileMenuOpen}
   <div class="xl:hidden fixed top-[80px] left-4 right-4 sm:left-auto sm:w-72 z-40 overflow-hidden">
     <div
-      class="bg-[#3e3140]/90 text-[#f4ebf2] backdrop-blur-md flex flex-col items-center
+      class="bg-[#1f1f1f]/90 text-[#f4ebf2] backdrop-blur-md flex flex-col items-center
              py-8 space-y-6 text-xl font-fredoka font-medium rounded-3xl border-2 border-[#f4ebf2]/30 shadow-lg"
       in:slide={{ duration: 200 }}
       out:slide={{ duration: 200 }}
@@ -310,7 +310,7 @@
 <Gallery />
 
 <!-- contact + footer live on the blush surface -->
-<div class="w-full" style="background-color: #3e3140;">
+<div class="w-full" style="background-color: #1f1f1f;">
 <!-- contact -->
     <Contact />
 

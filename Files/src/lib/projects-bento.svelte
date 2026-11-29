@@ -105,7 +105,7 @@
   }
 </script>
 
-<section id="projects" class="relative z-20 w-full pb-24 pt-4 sm:pb-32" style="background-color: #3e3140;">
+<section id="projects" class="relative z-20 w-full pb-24 pt-4 sm:pb-32" style="background-color: #1f1f1f;">
   <div class="mx-auto w-full max-w-6xl px-4">
 
     <div class="fade-in mx-auto max-w-2xl text-center">

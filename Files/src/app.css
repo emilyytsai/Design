@@ -290,9 +290,9 @@ transform: scale(0.95);
   font-weight: 700;
   font-size: 1rem;
   border-radius: 0;
-  background: #3a2e40;
+  background: #1f1f1f;
   color: #ecdde9;
-  border: 2.5px solid #3a2e40;
+  border: 2.5px solid #1f1f1f;
   box-shadow: 5px 5px 0 0 #c9cdf0;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
@@ -300,7 +300,7 @@ transform: scale(0.95);
 .cta-sharp:hover {
   transform: translate(-3px, -3px);
   box-shadow: 8px 8px 0 0 #c9cdf0;
-  background: #4b3d52;
+  background: #2c2c2c;
 }
 
 .cta-sharp:active {
@@ -318,8 +318,8 @@ transform: scale(0.95);
   font-size: 1rem;
   border-radius: 0;
   background: #ffffff;
-  color: #3a2e40;
-  border: 2.5px solid #3a2e40;
+  color: #1f1f1f;
+  border: 2.5px solid #1f1f1f;
   box-shadow: 5px 5px 0 0 #c9cdf0;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
@@ -342,7 +342,7 @@ transform: scale(0.95);
   border: none;
   background: transparent;
   box-shadow: none;
-  color: #3a2e40;
+  color: #1f1f1f;
 }
 
 .cta-sharp-outline.cta-rounded::before,
@@ -350,20 +350,20 @@ transform: scale(0.95);
   content: '';
   position: absolute;
   inset: 0;
-  border: 2.5px solid #3a2e40;
+  border: 2.5px solid #1f1f1f;
   border-radius: 9999px;
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
-/* offset shadow: a plain dark plum pill, no outline */
+/* offset shadow: a plain dark pill, no outline */
 .cta-sharp-outline.cta-rounded::before {
   z-index: -2;
   border-color: transparent;
-  background: #3a2e40;
+  background: #1f1f1f;
   transform: translate(5px, 5px);
 }
 
-/* button face: light periwinkle (same as the hero role badge) with the plum outline */
+/* button face: light periwinkle (same as the hero role badge) with the dark outline */
 .cta-sharp-outline.cta-rounded::after {
   z-index: -1;
   background: #dde1fb;
@@ -431,7 +431,7 @@ transform: scale(0.95);
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  border: 2px solid #3a2e40;
+  border: 2px solid #1f1f1f;
   border-radius: 9999px;
   background: #dde1fb;
   transition:
@@ -682,7 +682,7 @@ transform: scale(0.95);
 /* project cards use a light scrim with dark text; the case study header keeps the dark one */
 .bento-card-scrim-light {
   inset: -1px;
-  background: linear-gradient(to top, rgba(62, 49, 64, 0.92) 5%, rgba(62, 49, 64, 0.55) 55%, rgba(62, 49, 64, 0) 100%);
+  background: linear-gradient(to top, rgba(31, 31, 31, 0.92) 5%, rgba(31, 31, 31, 0.55) 55%, rgba(31, 31, 31, 0) 100%);
 }
 
 .bento-card .tech-tag,
@@ -771,7 +771,7 @@ transform: scale(0.95);
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(58, 46, 64, 0.35);
+  background: rgba(31, 31, 31, 0.35);
   backdrop-filter: blur(3px);
   opacity: 0;
   transition: opacity 0.5s ease;
@@ -793,9 +793,9 @@ transform: scale(0.95);
   position: fixed;
   z-index: 61;
   overflow: hidden;
-  background: #3e3140;
+  background: #1f1f1f;
   border: 1px solid rgba(244, 235, 242, 0.12);
-  box-shadow: 0 40px 100px -20px rgba(58, 46, 64, 0.45);
+  box-shadow: 0 40px 100px -20px rgba(31, 31, 31, 0.45);
   /* keep the rounded corners clipped cleanly while the size animates */
   -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
@@ -922,7 +922,7 @@ transform: scale(0.95);
   padding: 1.1rem;
   border-radius: 999px;
   background: #ffffff;
-  border: 2.5px solid #3a2e40;
+  border: 2.5px solid #1f1f1f;
   box-shadow: 4px 4px 0 0 #b8c3f8;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -1278,7 +1278,7 @@ transform: scale(0.95);
    once scrolled (.is-collapsed) the name fades and the labels tuck in, leaving just the lines;
    hovering or tabbing in brings them back */
 .side-nav {
-  --nav-ink: #3a2e40;
+  --nav-ink: #1f1f1f;
   --nav-soft: #d6cdd9;
   --nav-accent: linear-gradient(90deg, #6476d4 0%, #7a7fd0 55%, #b98aac 100%);
   --nav-line: linear-gradient(90deg, #98aafa, #e3b3d3);
@@ -1293,7 +1293,7 @@ transform: scale(0.95);
 
 .side-nav.on-dark {
   --nav-ink: #f4ebf2;
-  --nav-soft: #6f6075;
+  --nav-soft: #5e5e5e;
   --nav-accent: linear-gradient(135deg, #b5c1ff 0%, #e3b3d3 50%, #b5c1ff 100%);
   --nav-line: linear-gradient(90deg, #b5c1ff, #e3b3d3);
 }
@@ -1493,7 +1493,7 @@ transform: scale(0.95);
    shadows (including the rounded button's shadow layer) aren't cut off; the arrows fade as
    they slide so they don't need clipping either */
 .slide-btn {
-  --btn-fill: #3a2e40;
+  --btn-fill: #1f1f1f;
   --btn-on-fill: #ffffff;
   --slide-pad: 1.5rem;
   --slide-shift: 1.4em;
