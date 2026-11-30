@@ -11,10 +11,12 @@
     { text: ' and ', bold: false },
     { text: 'Communication Studies', bold: true },
     {
-      text: ' at CSU Fullerton, where I am President of VGDC, Co-Team Lead for ACM Node Buds, and an Officer for ACM Open Source. I am also an ',
-      bold: false
-    },
-    { text: 'Event Specialist Campus Launcher', bold: true },
+      text: ' at CSU Fullerton. I am the', bold:false },
+    { text: ' President', bold:true},
+    { text: ' of', bold:false}, 
+    { text: ' VGDC', bold:true },
+    { text: ' (Video Game Development Club) and also an', bold: false},
+    { text: ' Event Specialist Campus Launcher', bold: true },
     { text: ' at ', bold: false },
     { text: 'DoorDash', bold: true },
     { text: '! ♡', bold: false }
