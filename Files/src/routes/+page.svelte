@@ -275,7 +275,7 @@
 <svelte:head>
   <title>Emily Tsai's Portfolio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&family=Pinyon+Script&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&family=Pinyon+Script&display=swap" rel="stylesheet"/>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet"/>
 
   <link
@@ -297,7 +297,7 @@
 
   <!-- animate.css -->
     <!-- the face swaps while the flash is fully dimmed, so its last flash in reveals the new one -->
-    <!-- <h1 class="intro-faces font-outfit text-6xl font-medium text-white relative z-20 animate__animated animate__flash" use:matchFaces>
+    <!-- <h1 class="intro-faces font-body text-6xl font-medium text-white relative z-20 animate__animated animate__flash" use:matchFaces>
       <span class="intro-face-first">(˶ᵔ ᵕ ᵔ˶)</span>
       <span class="intro-face-last"><span class="intro-paren">(</span><span class="intro-face-inner">˶<span class="intro-eye intro-eye-left">˃</span> ᵕ <span class="intro-eye intro-eye-right">˂</span>˶</span><span class="intro-paren">)</span></span>
     </h1>
@@ -349,7 +349,7 @@
 
 <nav
   bind:this={sideNavEl}
-  class="side-nav hero-pulse hidden xl:block font-outfit"
+  class="side-nav hero-pulse hidden xl:block font-body"
   class:is-collapsed={navCollapsed}
   class:is-open={navOpen}
   class:at-projects={activeSection === 'projects'}
@@ -365,7 +365,7 @@
 
 <!-- the light copy: same layout, never interactive, only visible where a dark panel is behind it -->
 <div
-  class="side-nav side-nav-light on-dark hero-pulse hidden xl:block font-outfit"
+  class="side-nav side-nav-light on-dark hero-pulse hidden xl:block font-body"
   class:is-collapsed={navCollapsed}
   class:is-open={navOpen}
   class:at-projects={activeSection === 'projects'}
@@ -403,7 +403,7 @@
   <div class="xl:hidden fixed top-[80px] left-4 right-4 sm:left-auto sm:w-72 z-40 overflow-hidden">
     <div
       class="bg-[#1f1f1f]/90 text-[#f4ebf2] backdrop-blur-md flex flex-col items-center
-             py-8 space-y-6 text-xl font-fredoka font-medium rounded-3xl border-2 border-[#f4ebf2]/30 shadow-lg"
+             py-8 space-y-6 text-xl font-display font-medium rounded-3xl border-2 border-[#f4ebf2]/30 shadow-lg"
       in:slide={{ duration: 200 }}
       out:slide={{ duration: 200 }}
     >
@@ -440,7 +440,7 @@
       style="opacity: 0.8; filter: brightness(0);"
     />
   </div>
-    <footer class="font-outfit relative z-20 text-center text-[#1f1f1f]/50 text-sm py-6">
+    <footer class="font-body relative z-20 text-center text-[#1f1f1f]/50 text-sm py-6">
       <p>© 2026 Emily Tsai</p>
     </footer>
   </div>
@@ -451,14 +451,14 @@
 <!-- disabled for now, uncomment along with the script blocks to bring it back
 {#if catUp}
   <div
-    class="peek-cat from-{catSide} font-outfit text-2xl text-white"
+    class="peek-cat from-{catSide} font-body text-2xl text-white"
     style={catSide === 'bottom' ? `left: clamp(1rem, ${catOffset}%, calc(100% - 10rem))` : `top: clamp(5rem, ${catOffset}%, calc(100% - 12rem))`}
     aria-hidden="true"
     on:pointerenter={startleCat}
     in:peek={{ side: catSide, duration: 600, easing: backOut }}
     out:peek={{ side: catSide, duration: 450, easing: cubicIn }}
   >
-    {#if catStartled}<span class="peek-cat-alert font-fredoka">!!!</span>{/if}
+    {#if catStartled}<span class="peek-cat-alert font-display">!!!</span>{/if}
     <span class="peek-cat-face" use:turnSideways={catSide}><span class="peek-cat-glyphs">ฅ₍^. .^₎ฅ</span></span>
   </div>
 {/if}

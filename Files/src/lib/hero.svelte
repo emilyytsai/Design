@@ -121,21 +121,21 @@
     <!-- copy -->
     <div class="hero-pulse hero-pulse-delay-1 flex w-full flex-col items-center gap-6 text-center lg:w-auto lg:max-w-[34rem] lg:items-start lg:text-left xl:w-3/5 xl:max-w-none">
 
-      <span class="role-badge font-outfit text-base sm:text-lg font-semibold tracking-wide text-[#1f1f1f]">
+      <span class="role-badge font-body text-base sm:text-lg font-semibold tracking-wide text-[#1f1f1f]">
         <span class="role-badge-label">Product Designer & UI/UX Designer</span>
         <span class="role-badge-heart" aria-hidden="true">(˶ᵔ ᵕ ᵔ˶) ♡</span>
       </span>
 
-      <h1 class="font-fredoka text-4xl font-bold leading-[1.05] text-[#1f1f1f] sm:text-5xl md:text-6xl">
+      <h1 class="font-display text-4xl font-bold leading-[1.05] text-[#1f1f1f] sm:text-5xl md:text-6xl">
         <!-- mixed lettering: script capitals (and the "a"), rounded lowercase -->
         <span class="name-gradient text-[4.25rem] sm:text-[5rem] md:text-[6.75rem]" aria-label="Emily Tsai">
           <span class="name-script">E</span><span class="name-round">mily</span>
           <span class="name-tsai"><span class="name-script">T</span><span class="name-round">s</span><span class="name-script">a</span><span class="name-round">i</span></span>
         </span>
-        <span class="mt-4 block font-outfit font-normal text-[1.375rem] leading-snug sm:text-[1.75rem] md:text-[2rem]">
+        <span class="mt-4 block font-body font-normal text-[1.375rem] leading-snug sm:text-[1.75rem] md:text-[2rem]">
           <span class="text-[#1f1f1f]/60">Turning ideas into reality with</span>
           <br />
-          <span class="relative inline-block whitespace-nowrap font-fredoka font-semibold">
+          <span class="relative inline-block whitespace-nowrap font-display font-semibold">
             design & code
             <svg
               class="absolute -bottom-1 left-0 w-full"
@@ -152,13 +152,13 @@
                 stroke-linecap="round"
               />
             </svg>
-          </span><span class="font-fredoka font-semibold">!</span>
+          </span><span class="font-display font-semibold">!</span>
         </span>
       </h1>
 
       <!-- bio: each word is its own span so the idle reading guide can light it up (see script) -->
       <p
-        class="max-w-xl px-2 py-4 font-outfit text-base leading-relaxed text-[#1f1f1f]/60 sm:text-lg"
+        class="max-w-xl px-2 py-4 font-body text-base leading-relaxed text-[#1f1f1f]/60 sm:text-lg"
         bind:this={bioEl}
       >
         {#each bioWords as word, i}{#if word.bold}<b

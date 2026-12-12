@@ -3,8 +3,28 @@
 @import 'tailwindcss/utilities';
 
 /* no horizontal scrolling*/
+/* site text face: Alte Haas Grotesk, self-hosted from static/fonts (regular + bold only, so
+   medium/semibold resolve to the nearest of the two) */
+@font-face {
+  font-family: 'Alte Haas Grotesk';
+  src: url('/fonts/AlteHaasGroteskRegular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alte Haas Grotesk';
+  src: url('/fonts/AlteHaasGroteskBold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 html, body {
   overflow-x: hidden;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
   /* light by default: the hero owns this color; dark sections paint their own background */
   background-color: #ffffff;
 }
@@ -414,7 +434,7 @@ transform: scale(0.95);
 }
 
 /* mixed-font name lettering ("Emi" in the side nav, "Emily Tsai" in the hero).
-   De Fonte Reduced isn't on Google Fonts, so it's self-hosted from static/fonts (Fredoka as the
+   De Fonte Reduced isn't on Google Fonts, so it's self-hosted from static/fonts (Alte Haas Grotesk as the
    fallback). both faces ship a single weight, so no faux bold/italic */
 @font-face {
   font-family: 'De Fonte Reduced';
@@ -448,7 +468,7 @@ transform: scale(0.95);
 }
 
 .name-round {
-  font-family: 'De Fonte Reduced', 'Fredoka', sans-serif;
+  font-family: 'De Fonte Reduced', sans-serif;
   font-size: 0.72em;
 }
 
@@ -958,7 +978,7 @@ transform: scale(0.95);
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: 'Fredoka', sans-serif;
+  font-family: 'De Fonte Reduced', sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1334,7 +1354,7 @@ transform: scale(0.95);
 }
 
 /* side nav: plain text pinned to the top-left, styled like the site's section labels (small uppercase
-   Outfit, wide tracking) under the hero name's gradient serif. its ink flips with the section behind
+   Alte Haas Grotesk, wide tracking) under the hero name's gradient serif. its ink flips with the section behind
    it (.on-dark, set from +page.svelte). each link has a short line; the current section's line grows
    and takes the periwinkle-pink gradient, and its label takes the section-label gradient.
    once scrolled (.is-collapsed) the name fades and the labels tuck in, leaving just the lines;

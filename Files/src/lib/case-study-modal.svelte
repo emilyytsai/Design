@@ -217,17 +217,17 @@
             <span class="tech-tag !text-[0.68rem]">{tag}</span>
           {/each}
         </div>
-        <p class="font-fredoka text-xl font-bold text-[#f4ebf2] sm:text-2xl">{cs.title}</p>
-        <p class="font-outfit text-sm text-[#f4ebf2]/75 sm:text-base">{cs.tagline}</p>
-        <span class="mt-2 inline-flex w-fit items-center gap-1 font-outfit text-sm font-semibold text-[#f4ebf2]">
+        <p class="font-display text-xl font-bold text-[#f4ebf2] sm:text-2xl">{cs.title}</p>
+        <p class="font-body text-sm text-[#f4ebf2]/75 sm:text-base">{cs.tagline}</p>
+        <span class="mt-2 inline-flex w-fit items-center gap-1 font-body text-sm font-semibold text-[#f4ebf2]">
           View case study <span aria-hidden="true">&rarr;</span>
         </span>
       </div>
 
       <div class="absolute inset-x-0 bottom-0">
         <div class="mx-auto w-full max-w-3xl px-5 pb-8 sm:px-8 sm:pb-12">
-          <p data-hero-text class="cs-reveal font-outfit text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--cs-ink);">Case study</p>
-          <p data-hero-text class="cs-reveal mt-2 font-fredoka text-3xl font-bold text-[#f4ebf2] sm:text-5xl">
+          <p data-hero-text class="cs-reveal font-body text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--cs-ink);">Case study</p>
+          <p data-hero-text class="cs-reveal mt-2 font-display text-3xl font-bold text-[#f4ebf2] sm:text-5xl">
             {#if titleLink}
               <a href={titleLink.href} target="_blank" rel="noopener noreferrer" class="cs-title-link" title="Open {titleLink.label}">
                 {cs.title}
@@ -236,7 +236,7 @@
               {cs.title}
             {/if}
           </p>
-          <p data-hero-text class="cs-reveal mt-2 font-outfit text-base text-[#f4ebf2]/75 sm:text-lg">{cs.tagline}</p>
+          <p data-hero-text class="cs-reveal mt-2 font-body text-base text-[#f4ebf2]/75 sm:text-lg">{cs.tagline}</p>
         </div>
       </div>
     </div>
@@ -254,12 +254,12 @@
           <div class="flex-1 space-y-2">
             <p class="case-section-label">{section.label.slice(5)}</p>
             {#if section.body}
-              <p class="font-outfit text-sm leading-relaxed text-[#f4ebf2]/80 sm:text-base">{section.body}</p>
+              <p class="font-body text-sm leading-relaxed text-[#f4ebf2]/80 sm:text-base">{section.body}</p>
             {/if}
             {#if section.list?.length}
               <ul class="space-y-1.5">
                 {#each section.list as item}
-                  <li class="flex gap-2 font-outfit text-sm leading-relaxed text-[#f4ebf2]/80 sm:text-base">
+                  <li class="flex gap-2 font-body text-sm leading-relaxed text-[#f4ebf2]/80 sm:text-base">
                     <span class="mt-2 h-1 w-1 shrink-0 rounded-full" style="background: var(--cs-accent);"></span>
                     {item}
                   </li>
