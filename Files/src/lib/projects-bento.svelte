@@ -121,12 +121,12 @@
     </div>
 
     <!-- phones: two rows that swipe sideways instead of a long stack, columns sized so the next pair peeks in from the edge -->
-    <div use:dragScroll class:is-expanded={expanded} class:is-returning={returning} class="bento-scroller fade-in mt-12 grid gap-5 max-sm:-mx-4 max-sm:auto-cols-[82%] max-sm:grid-flow-col max-sm:grid-rows-2 max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-4 sm:grid-flow-row-dense sm:grid-cols-2 lg:auto-rows-[240px] lg:grid-cols-4">
+    <div use:dragScroll class:is-expanded={expanded} class:is-returning={returning} class="bento-scroller fade-in mt-12 grid gap-5 max-sm:-mx-4 max-sm:auto-cols-[82%] max-sm:grid-flow-col max-sm:grid-rows-2 max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-3 max-sm:mt-9 max-sm:-mb-3 sm:grid-flow-row-dense sm:grid-cols-2 lg:auto-rows-[240px] lg:grid-cols-4">
       {#each caseStudies as cs, i (cs.id)}
         <button
           type="button"
           on:click={(e) => open(cs, e)}
-          use:pulseIn={{ delay: (i % 2) * 90 }}
+          use:pulseIn={{ delay: (i % 2) * 90, soft: true }}
           class:is-source={active?.id === cs.id}
           class="bento-card group aspect-[4/3] text-left sm:aspect-[16/10] lg:aspect-auto {cs.size === 'featured' ? 'sm:col-span-2 lg:col-span-2 lg:row-span-2' : isOrphan(cs) ? 'sm:col-span-2 lg:col-span-4 lg:row-span-1' : 'lg:col-span-2 lg:row-span-1'}"
           style={`--pq-accent: ${cs.accent}; --i: ${i}`}

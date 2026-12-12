@@ -1773,6 +1773,21 @@ transform: scale(0.95);
   100% { opacity: 1; scale: 1; }
 }
 
+/* project cards: soft on phones (the swipe row clips anything that pokes out), a bit more pop on
+   wider screens, where the overshoot still stays inside the gaps between cards */
+@media (min-width: 640px) {
+  .bento-card.pulse-in-soft.is-pulsed {
+    animation-name: bento-pulse-in;
+  }
+}
+
+@keyframes bento-pulse-in {
+  0% { opacity: 0; scale: 0.92; }
+  45% { opacity: 1; scale: 1.025; }
+  70% { scale: 0.992; }
+  100% { opacity: 1; scale: 1; }
+}
+
 /* gallery wave-in (waveIn in pulse-in.ts): the photo columns rise in left to right, each lifting past
    its spot, dipping back and settling, so a wave rolls across the photos. uses the translate
    property so it doesn't touch the columns' own transforms, and only fills
