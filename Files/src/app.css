@@ -1861,3 +1861,29 @@ transform: scale(0.95);
   78% { translate: var(--roll-over) 0; rotate: var(--roll-over-turn); }
   100% { translate: 0 0; rotate: 0deg; }
 }
+
+/* hero star: sits tilted on the portrait's top-left edge, then does one quick spin every 5s
+   (the spin takes the first ~0.9s of each cycle, the rest is a pause) */
+.hero-star {
+  rotate: var(--star-tilt, 12deg);
+  animation: hero-star-spin 5s cubic-bezier(0.65, 0, 0.35, 1) 1.5s infinite;
+}
+
+@keyframes hero-star-spin {
+  0% { rotate: var(--star-tilt, 12deg); }
+  18%, 100% { rotate: calc(var(--star-tilt, 12deg) + 360deg); }
+}
+
+/* first star leans a little further clockwise than the second at rest */
+.hero-star-1 {
+  --star-tilt: 18deg;
+}
+
+/* second star: same 5s loop, starting 0.25s after the first */
+.hero-star-2 {
+  animation-delay: 1.75s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-star { animation: none; }
+}
