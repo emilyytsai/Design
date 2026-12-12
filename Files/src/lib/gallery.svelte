@@ -240,7 +240,7 @@
   <section id="gallery" class="relative z-20 w-full pt-10 pb-16 sm:pt-14 sm:pb-20" style="background-color: #ffffff;">
 
     <div class="fade-in font-body mx-auto w-full max-w-2xl px-4 py-10 sm:space-y-3 lg:max-w-5xl lg:space-y-5">
-      <span class="label-pink block w-fit mx-auto text-center font-body text-sm sm:text-base font-bold uppercase tracking-[0.2em]">Gallery</span>
+      <span class="label-pink label-script block w-fit mx-auto text-center text-[2.5rem] sm:text-[3rem]">Gallery</span>
       <h4 use:scrollAssemble class="mt-3 text-center font-display text-3xl font-semibold text-[#1f1f1f] sm:text-4xl md:text-5xl">
         Snapshots of my life
       </h4>

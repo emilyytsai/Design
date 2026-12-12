@@ -23,12 +23,8 @@ export default {
       },
     },
 	    fontFamily: {
-			domine: ['Domine', 'serif'],
-			raleway: ['Raleway', 'sans-serif'],
-			dmsans: ['DM Sans', 'sans-serif'],
 			body: ['Montserrat', 'sans-serif'],
 				display: ['De Fonte Reduced', 'Montserrat', 'sans-serif'],
-				playfair: ['Playfair Display', 'serif'],
 		},
   },
 },

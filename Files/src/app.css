@@ -3,24 +3,6 @@
 @import 'tailwindcss/utilities';
 
 /* no horizontal scrolling*/
-/* site text face: Alte Haas Grotesk, self-hosted from static/fonts (regular + bold only, so
-   medium/semibold resolve to the nearest of the two) */
-@font-face {
-  font-family: 'Alte Haas Grotesk';
-  src: url('/fonts/AlteHaasGroteskRegular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Alte Haas Grotesk';
-  src: url('/fonts/AlteHaasGroteskBold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 html, body {
   overflow-x: hidden;
   font-family: 'Montserrat', sans-serif;
@@ -434,7 +416,7 @@ transform: scale(0.95);
 }
 
 /* mixed-font name lettering ("Emi" in the side nav, "Emily Tsai" in the hero).
-   De Fonte Reduced isn't on Google Fonts, so it's self-hosted from static/fonts (Alte Haas Grotesk as the
+   De Fonte Reduced isn't on Google Fonts, so it's self-hosted from static/fonts (Montserrat as the
    fallback). both faces ship a single weight, so no faux bold/italic */
 @font-face {
   font-family: 'De Fonte Reduced';
@@ -1354,7 +1336,7 @@ transform: scale(0.95);
 }
 
 /* side nav: plain text pinned to the top-left, styled like the site's section labels (small uppercase
-   Alte Haas Grotesk, wide tracking) under the hero name's gradient serif. its ink flips with the section behind
+   Montserrat, wide tracking) under the hero name's gradient serif. its ink flips with the section behind
    it (.on-dark, set from +page.svelte). each link has a short line; the current section's line grows
    and takes the periwinkle-pink gradient, and its label takes the section-label gradient.
    once scrolled (.is-collapsed) the name fades and the labels tuck in, leaving just the lines;
@@ -2006,4 +1988,19 @@ transform: scale(0.95);
   font-size: 0.7em;
   line-height: 1.9;
   color: #e3b3d3;
+}
+
+/* script section labels (projects, gallery, contact): Pinyon Script, first letter capitalized, in the label's
+   color or gradient. script letters run small, so they're set larger than the old bold caps; no
+   tracking or bold, which would break up or smear the joined letters. the small side padding keeps
+   the script's overhanging strokes inside the box, so gradient-filled labels don't clip them */
+.label-script {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+  line-height: 1.2;
+  padding-inline: 0.12em;
+  /* pulls the heading below up closer: the script's tall line box leaves extra room under it */
+  margin-bottom: -0.35em;
 }
