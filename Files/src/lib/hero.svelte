@@ -325,14 +325,14 @@
             src="/star.png"
             alt=""
             aria-hidden="true"
-            class="hero-star hero-star-1 absolute left-[-6.75%] top-[0%] w-[26%] select-none"
+            class="hero-star hero-star-1 absolute left-[-8%] top-[0%] w-[28%] select-none"
           />
           <!-- smaller filled star tucked just below and left of it; same spin, 0.25s behind -->
           <img
             src="/star2.png"
             alt=""
             aria-hidden="true"
-            class="hero-star hero-star-2 absolute left-[-9.5%] top-[30%] w-[12%] opacity-50 select-none"
+            class="hero-star hero-star-2 absolute left-[-11%] top-[30%] w-[14%] opacity-50 select-none"
           />
         </div>
 
