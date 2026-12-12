@@ -1874,15 +1874,14 @@ transform: scale(0.95);
   18%, 100% { rotate: calc(var(--star-tilt, 12deg) + 360deg); }
 }
 
-/* first star*/
+/* first star leans a little further clockwise than the second at rest */
 .hero-star-1 {
-  --star-tilt: 24deg;
+  --star-tilt: 18deg;
 }
 
-/* second star*/
+/* second star: same 5s loop, starting 0.25s after the first */
 .hero-star-2 {
   animation-delay: 1.75s;
-  --star-tilt: 18deg;
 }
 
 @media (prefers-reduced-motion: reduce) {
