@@ -322,10 +322,10 @@
         <div class="pointer-events-none absolute inset-0 transition duration-500 ease-out group-hover:scale-[1.03]">
           <!-- doodle star perched on the blob's top-left edge; spins once every 5s -->
           <img
-            src="/star.png"
+            src="/star3.png"
             alt=""
             aria-hidden="true"
-            class="hero-star hero-star-1 absolute left-[-8.65%] top-[0%] w-[28%] select-none"
+            class="hero-star hero-star-1 absolute left-[-8%] top-[0%] w-[28%] select-none"
           />
           <!-- smaller filled star tucked just below and left of it; same spin, 0.25s behind -->
           <img
