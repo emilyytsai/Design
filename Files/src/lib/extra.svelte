@@ -83,21 +83,22 @@
           {#if card.songs}
             {#each card.songs as song (song.name)}
               {@const id = trackId(song.spotify)}
-              <!-- phones: the whole player is scaled down to 85% (Spotify's player cuts off if it's made
-                   shorter than 80px, so it's zoomed rather than squashed) -->
-              <li class="text-[0.859375rem] leading-snug text-[#1f1f1f]/75 max-sm:[zoom:0.85] sm:text-[1.09375rem]">
+              <li class="text-[0.859375rem] leading-snug text-[#1f1f1f]/75 sm:text-[1.09375rem]">
                 {#if id}
-                  <iframe
-                    title={`${song.name} on Spotify`}
-                    src={`https://open.spotify.com/embed/track/${id}`}
-                    width="100%"
-                    height={playerHeight}
-                    style="border-radius: 12px"
-                    frameborder="0"
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    loading="lazy"
-                    class="block w-full"
-                  ></iframe>
+                  <!-- on phones .spotify-frame scales the whole player down to 85% (see app.css) -->
+                  <div class="spotify-frame">
+                    <iframe
+                      title={`${song.name} on Spotify`}
+                      src={`https://open.spotify.com/embed/track/${id}`}
+                      width="100%"
+                      height={playerHeight}
+                      style="border-radius: 12px"
+                      frameborder="0"
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                      loading="lazy"
+                      class="block w-full"
+                    ></iframe>
+                  </div>
                 {:else}
                   <span class="flex gap-1.5 sm:gap-2.5">
                     <span class="extra-bullet" aria-hidden="true">★</span>

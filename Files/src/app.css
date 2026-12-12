@@ -1856,9 +1856,8 @@ transform: scale(0.95);
   18%, 100% { rotate: calc(var(--star-tilt, 12deg) + 360deg); }
 }
 
-/* first star leans a little further clockwise than the second at rest */
 .hero-star-1 {
-  --star-tilt: 18deg;
+  --star-tilt: 16deg;
 }
 
 /* second star: same 5s loop, starting 0.25s after the first */
@@ -2003,4 +2002,25 @@ transform: scale(0.95);
   padding-inline: 0.12em;
   /* pulls the heading below up closer: the script's tall line box leaves extra room under it */
   margin-bottom: -0.35em;
+}
+
+/* spotify players (extra.svelte): on phones the whole player is shrunk to 85%. Spotify's player cuts
+   off if it's made shorter than 80px, so it's scaled instead. a transform scales the frame and its
+   contents together in every browser (css zoom left a white strip on the right in iOS Safari): the
+   player is laid out 1/0.85 as wide, scaled down from its top-left corner, and the wrapper is set to
+   the scaled height so nothing is left empty below it */
+@media (max-width: 639px) {
+  .spotify-frame {
+    height: calc(80px * 0.85);
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .spotify-frame iframe {
+    width: calc(100% / 0.85);
+    max-width: none;
+    height: 80px;
+    transform: scale(0.85);
+    transform-origin: 0 0;
+  }
 }

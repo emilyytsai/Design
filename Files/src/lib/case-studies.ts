@@ -107,13 +107,13 @@ export const caseStudies: CaseStudy[] = [
 			{ label: 'GitHub', href: 'https://github.com/emilyytsai/emiroll' }
 		],
 		problem:
-			'Photo galleries usually show pictures as a flat grid of thumbnails, which feels impersonal for everyday memories with friends. I wanted a space for little moments from my camera roll that feels playful and interactive in a digicam form',
+			'Photo galleries usually show pictures as a flat grid of thumbnails, which feels impersonal for everyday memories with friends. I wanted a space for moments from my camera roll that feels playful and interactive in a digicam form',
 		research: [
 			'Standard grid galleries make every photo look the same weight and lose the feeling of flipping through a camera after a day out.',
 			'I wanted the experience to feel simple so that users can browse one moment at a time, with an easy way to jump to the full gallery.'
 		],
 		iteration: [
-			'Designed a hand-drawn pastel camera as the main interface, with the photo shown on its screen and a short caption underneath.',
+			'Designed and hand drew a pastel camera as the main interface, with the photo shown on its screen and a short caption underneath.',
 			'Turned the camera controls into real navigation, like how the D-pad arrows navigate through photos, and stickers and a charm strap to add to the aesthetic',
 			'Used Motion to animate transitions between photos so browsing feels like clicking through a real camera.'
 		],
