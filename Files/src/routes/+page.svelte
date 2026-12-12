@@ -277,7 +277,7 @@
 
   // shown in search results and link previews (svelte:head below)
   const description =
-    'Product Designer & UI/UX Designer turning ideas into reality with design & code!';
+    'Product Designer & UI/UX Designer';
 </script>
 
 <svelte:head>
@@ -292,7 +292,7 @@
   <meta property="og:image" content="{$page.url.origin}/preview.png" />
   <meta property="og:image:width" content="1760" />
   <meta property="og:image:height" content="861" />
-  <meta property="og:image:alt" content="The extra section of Emily Tsai's portfolio: video games, favorite songs, anime picks and side quests" />
+  <meta property="og:image:alt" content="Emily Tsai's portfolio preview" />
   <!-- large card: shows the image wide, above the title -->
   <meta name="twitter:card" content="summary_large_image" />
 
