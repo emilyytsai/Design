@@ -277,7 +277,7 @@
 
   // shown in search results and link previews (svelte:head below)
   const description =
-    'Product Designer & UI/UX Designer';
+    'Product Designer & UI/UX Designer ★';
 </script>
 
 <svelte:head>
