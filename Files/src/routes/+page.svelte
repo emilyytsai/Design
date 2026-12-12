@@ -6,6 +6,8 @@
   import Hero from '$lib/hero.svelte';
   import ProjectsBento from '$lib/projects-bento.svelte';
   import Contact from '$lib/contact.svelte';
+  import Extra from '$lib/extra.svelte';
+  import Marquee from '$lib/marquee.svelte';
   import Gallery from '$lib/gallery.svelte';
 
   // let showIntro = true;
@@ -195,7 +197,8 @@
     { id: 'home', label: 'Home' },
     { id: 'projects', label: 'Projects' },
     { id: 'gallery', label: 'Gallery' },
-    { id: 'contact', label: 'Contact' }
+    { id: 'contact', label: 'Contact' },
+    { id: 'extra', label: 'Extra' }
   ];
 
   let navCollapsed = false;
@@ -244,14 +247,14 @@
     });
     updateLightClip();
 
-    // active: the last section whose top has passed 40% down the viewport; contact once at the bottom
+    // active: the last section whose top has passed 40% down the viewport; extra (the last one) once at the bottom
     const line = window.innerHeight * 0.4;
     let current = 'home';
     for (const { id } of navLinks) {
       const r = document.getElementById(id)?.getBoundingClientRect();
       if (r && r.top <= line) current = id;
     }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'extra';
     activeSection = current;
   }
 
@@ -354,6 +357,7 @@
   class:is-open={navOpen}
   class:at-projects={activeSection === 'projects'}
   class:at-contact={activeSection === 'contact'}
+  class:at-extra={activeSection === 'extra'}
   aria-label="Primary"
   on:mouseenter={() => (navOpen = true)}
   on:mouseleave={() => (navOpen = false)}
@@ -370,6 +374,7 @@
   class:is-open={navOpen}
   class:at-projects={activeSection === 'projects'}
   class:at-contact={activeSection === 'contact'}
+  class:at-extra={activeSection === 'extra'}
   style="clip-path: {lightClip};"
   aria-hidden="true"
   inert
@@ -411,6 +416,7 @@
       <a href="#projects" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Projects</a>
       <a href="#gallery" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Gallery</a>
       <a href="#contact" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Contact</a>
+      <a href="#extra" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Extra</a>
     </div>
   </div>
 {/if}
@@ -424,15 +430,23 @@
 <!-- gallery (light surface, matches the hero) -->
 <Gallery />
 
-<!-- contact + footer: a floating light grey panel, inset from the bottom edge too. it's light, so
-     it isn't marked data-nav-dark and the side nav keeps its dark ink over it -->
-<div class="dark-panel panel-plum mb-[var(--panel-gap)] pt-10 sm:pt-14">
-<!-- contact -->
+<!-- contact: a floating light grey panel. it's light, so it isn't marked data-nav-dark and the side
+     nav keeps its dark ink over it -->
+<div class="dark-panel panel-plum pt-10 pb-8 sm:pt-14 sm:pb-12">
     <Contact />
+</div>
+
+<!-- divider between contact and extra: the "EXTRA ★" marquee bar, on the white page below the contact panel -->
+<div class="section-divider mt-12 mb-5 sm:mt-14 sm:mb-7 lg:mt-16 lg:mb-8">
+  <Marquee />
+</div>
+
+<!-- extra: four standalone panels straight on the white page (no wrapper panel) -->
+<Extra />
 
 <!-- footer -->
   <!-- signature -->
-  <div class="relative z-20 mt-8 flex justify-center">
+  <div class="relative z-20 mt-12 flex justify-center sm:mt-16">
     <img 
       src="/signature.png" 
       alt="Emily Tsai signature" 
@@ -440,10 +454,9 @@
       style="opacity: 0.8; filter: brightness(0);"
     />
   </div>
-    <footer class="font-body relative z-20 text-center text-[#1f1f1f]/50 text-sm py-6">
+    <footer class="font-body relative z-20 text-center text-[#1f1f1f]/50 text-sm pt-6 pb-[calc(1.5rem+var(--panel-gap))]">
       <p>© 2026 Emily Tsai</p>
     </footer>
-  </div>
 
   </main>
 

@@ -1887,3 +1887,123 @@ transform: scale(0.95);
 @media (prefers-reduced-motion: reduce) {
   .hero-star { animation: none; }
 }
+
+/* extra section: the side nav highlight uses the gallery colors run the other way, like contact */
+.side-nav.at-extra {
+  --nav-accent: linear-gradient(270deg, #8a9aee 0%, #a3a6ea 55%, #d4a6c6 100%);
+  --nav-line: linear-gradient(90deg, #d4a6c6, #8a9aee);
+}
+
+/* panel-width row (the marquee divider and the extra cards): lined up with the panels' edges */
+.section-divider {
+  width: calc(min(100%, 110rem) - 2 * var(--panel-gap));
+  margin-inline: auto;
+}
+
+/* marquee (marquee.svelte): black "extra ★" text straight on the page (no bar behind it), sliding
+   left forever, including while hovered */
+.extra-marquee {
+  --marquee-gap: 1.75rem;
+  overflow: hidden;
+  color: #1f1f1f;
+}
+
+/* the text fades out toward both ends instead of being cut off at the edges */
+.extra-marquee-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+@media (min-width: 640px) {
+  .extra-marquee {
+    --marquee-gap: 2.5rem;
+  }
+}
+
+.extra-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: extra-marquee 40s linear infinite;
+}
+
+/* the same gap between every word and star, and again after the last star of each half, so the
+   star sits exactly midway between its two words everywhere, the loop seam included */
+.extra-marquee-half {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
+  padding-block: 0.8rem;
+}
+
+@media (min-width: 640px) {
+  .extra-marquee-half {
+    padding-block: 0.95rem;
+  }
+}
+
+.extra-marquee-word,
+.extra-marquee-sep {
+  display: block;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* "extra" in Pinyon Script, all lowercase. script letters run small (low x-height), so they are set
+   bigger than the old bold caps were. no letter-spacing, since that would break up the joined script */
+.extra-marquee-word {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-synthesis: none;
+  text-transform: lowercase;
+  font-size: 2rem;
+  /* the script's tall loops need more room than line-height 1 gives */
+  line-height: 1.25;
+}
+
+.extra-marquee-sep {
+  font-size: 1rem;
+}
+
+@media (min-width: 640px) {
+  .extra-marquee-word { font-size: 2.4rem; }
+  .extra-marquee-sep { font-size: 1.2rem; }
+}
+
+@media (min-width: 1024px) {
+  .extra-marquee-word { font-size: 2.8rem; }
+  .extra-marquee-sep { font-size: 1.4rem; }
+}
+
+/* one half's width, so the second half lands exactly where the first started */
+@keyframes extra-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .extra-marquee-track { animation: none; }
+}
+
+/* the four extra panels: flat, in the project cards' pink with the same corners as .bento-card,
+   no border or shadow. on mouse hover they lift slightly */
+.extra-card {
+  background: #efe6ec;
+  border-radius: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .extra-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* small ★ in place of the list dots, in the site's pink (the gallery label, .label-pink) */
+.extra-bullet {
+  flex-shrink: 0;
+  font-size: 0.7em;
+  line-height: 1.9;
+  color: #e3b3d3;
+}
