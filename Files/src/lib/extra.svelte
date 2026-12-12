@@ -23,7 +23,15 @@
   const cards = [
     {
       title: 'video games in rotation:',
-      items: ['valorant', 'overwatch', 'clash royale', 'slay the spire 2']
+      items: ['valorant', 'overwatch', 'clash royale', 'slay the spire 2'],
+      // phones only: its short list sits beside the taller songs card, so a bigger size fills the gap
+      itemSize: 'text-[0.96875rem]',
+      image: {
+        src: '/videogames.jpg',
+        width: 2880,
+        height: 2160,
+        alt: 'a chibi Valorant figure held up in front of a pixel-art desktop and a gaming keyboard'
+      }
     },
     {
       title: 'current fav songs:',
@@ -36,11 +44,23 @@
         'My Dress Up Darling',
         'Spy x Family',
         'Firefly Wedding (current watch)'
-      ]
+      ],
+      image: {
+        src: '/anime.jpg',
+        width: 1290,
+        height: 967,
+        alt: 'a selfie with purple hair, next to an anime character with matching purple hair'
+      }
     },
     {
       title: 'my other side quests:',
-      items: ['guitar', 'badminton (and any racket sport)', '2D art', 'magic the gathering']
+      items: ['guitar', 'badminton (and any racket sport)', '2D art', 'magic the gathering'],
+      image: {
+        src: '/sidequests.jpg',
+        width: 1015,
+        height: 677,
+        alt: 'playing a white electric guitar'
+      }
     }
   ];
 </script>
@@ -52,13 +72,20 @@
        middle and unfold to their spots as the grid scrolls up (scrollUnfold) -->
   <div use:scrollUnfold class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
     {#each cards as card (card.title)}
-      <div class="extra-card px-4 py-6 sm:px-5 sm:py-8">
+      <!-- flex column so the photo can sit at the bottom and fill the space left under shorter lists -->
+      <div class="extra-card flex flex-col px-4 py-5 sm:px-5 sm:py-7">
         <p class="font-display text-lg leading-tight text-[#1f1f1f] sm:text-2xl lg:text-[1.625rem]">{card.title}</p>
-        <ul class="mt-3 space-y-2 sm:mt-4 sm:space-y-2.5">
+        <!-- desktop only: the songs list fills its card and spreads the players out evenly, so the
+             last one lines up with the bottom of the photos in the cards beside it -->
+        <ul class={card.songs
+          ? 'mt-3 space-y-2 sm:mt-4 sm:space-y-2.5 lg:flex lg:flex-1 lg:flex-col lg:justify-between lg:space-y-0'
+          : 'mt-3 space-y-2 sm:mt-4 sm:space-y-2.5'}>
           {#if card.songs}
             {#each card.songs as song (song.name)}
               {@const id = trackId(song.spotify)}
-              <li class="text-sm leading-snug text-[#1f1f1f]/75 sm:text-lg">
+              <!-- phones: the whole player is scaled down to 85% (Spotify's player cuts off if it's made
+                   shorter than 80px, so it's zoomed rather than squashed) -->
+              <li class="text-[0.859375rem] leading-snug text-[#1f1f1f]/75 max-sm:[zoom:0.85] sm:text-[1.09375rem]">
                 {#if id}
                   <iframe
                     title={`${song.name} on Spotify`}
@@ -81,13 +108,28 @@
             {/each}
           {:else}
             {#each card.items ?? [] as item}
-              <li class="flex gap-1.5 text-sm leading-snug text-[#1f1f1f]/75 sm:gap-2.5 sm:text-lg">
+              <li class="flex gap-1.5 {card.itemSize ?? 'text-[0.859375rem]'} leading-snug text-[#1f1f1f]/75 sm:gap-2.5 sm:text-[1.09375rem]">
                 <span class="extra-bullet" aria-hidden="true">★</span>
                 <span>{item}</span>
               </li>
             {/each}
           {/if}
         </ul>
+        {#if card.image}
+          <!-- the photo as cropped (landscape), never re-cropped: 92% of the card width, centered, at its own height.
+               mt-auto pushes it to the bottom of the card -->
+          <div class="mt-auto pt-3 sm:pt-5">
+            <img
+              src={card.image.src}
+              alt={card.image.alt}
+              width={card.image.width}
+              height={card.image.height}
+              loading="lazy"
+              decoding="async"
+              class="mx-auto block h-auto w-[92%] rounded-xl sm:rounded-2xl"
+            />
+          </div>
+        {/if}
       </div>
     {/each}
   </div>
