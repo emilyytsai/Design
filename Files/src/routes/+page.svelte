@@ -290,11 +290,11 @@
   <meta property="og:description" content={description} />
   <meta property="og:url" content="{$page.url.origin}/" />
   <meta property="og:image" content="{$page.url.origin}/preview.png" />
-  <meta property="og:image:width" content="708" />
-  <meta property="og:image:height" content="760" />
-  <meta property="og:image:alt" content="Emily Tsai, Product Designer & UI/UX Designer" />
-  <!-- "summary" crops to a square -->
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image:width" content="1760" />
+  <meta property="og:image:height" content="861" />
+  <meta property="og:image:alt" content="The extra section of Emily Tsai's portfolio: video games, favorite songs, anime picks and side quests" />
+  <!-- large card: shows the image wide, above the title -->
+  <meta name="twitter:card" content="summary_large_image" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet"/>
