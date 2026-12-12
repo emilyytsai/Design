@@ -275,7 +275,7 @@
 <svelte:head>
   <title>Emily Tsai's Portfolio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&family=Pinyon+Script&display=swap" rel="stylesheet"/>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet"/>
 
   <link
@@ -317,7 +317,7 @@
      panel is behind the nav, so the nav is dark over white and light over the panel, split at the
      panel's edge. hover/open state is tracked in script so the copy (which ignores the pointer) mirrors it -->
 {#snippet sideNavContent()}
-  <!-- name: on hover the hero's hand-drawn underline curve draws in beneath it -->
+  <!-- name: on hover it bumps right and its gradient fades in -->
   <a
     href="#home"
     class="side-nav-name"
@@ -325,10 +325,7 @@
     on:mouseenter={() => (nameHover = true)}
     on:mouseleave={() => (nameHover = false)}
   >
-    <span class="side-nav-name-text">Emi</span>
-    <svg class="side-nav-swoosh" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2 7 C 50 2, 150 2, 198 7" pathLength="1" />
-    </svg>
+    <span class="side-nav-name-text" aria-label="Emi"><span class="name-script">E</span><span class="name-round">mi</span></span>
   </a>
   <ul class="side-nav-links">
     {#each navLinks as link}

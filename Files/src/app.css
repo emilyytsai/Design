@@ -403,8 +403,53 @@ transform: scale(0.95);
   background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  /* solid ink until hovered, then the ink fades out to reveal the gradient clipped behind it */
+  color: #1f1f1f;
+  transition: color 0.4s ease;
   animation: name-gradient-shift 6s ease-in-out infinite;
+}
+
+.name-gradient:hover {
+  color: transparent;
+}
+
+/* mixed-font name lettering ("Emi" in the side nav, "Emily Tsai" in the hero).
+   De Fonte Reduced isn't on Google Fonts, so it's self-hosted from static/fonts (Fredoka as the
+   fallback). both faces ship a single weight, so no faux bold/italic */
+@font-face {
+  font-family: 'De Fonte Reduced';
+  src:
+    local('De Fonte Reduced Normale'),
+    local('DeFonteReduced-Normale'),
+    url('/fonts/DeFonteReduced-Normale.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.name-script,
+.name-round {
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+}
+
+.name-script {
+  font-family: 'Pinyon Script', cursive;
+  /* script capitals have a small x-height, so bump them up to stand over the rounded letters */
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+/* "Tsai": its letters spread out a touch, and it tucks in a little closer to "Emily" */
+.name-tsai {
+  letter-spacing: 0.04em;
+  margin-left: -0.14em;
+}
+
+.name-round {
+  font-family: 'De Fonte Reduced', 'Fredoka', sans-serif;
+  font-size: 0.72em;
 }
 
 @keyframes name-gradient-shift {
@@ -1339,10 +1384,8 @@ transform: scale(0.95);
   --nav-line: linear-gradient(90deg, #d4a6c6, #8a9aee);
 }
 
-/* name: the hero name's flowing periwinkle-pink gradient in the same italic serif. on hover it
-   bumps right once while the hero's hand-drawn underline curve (the one under "design &
-   code", in a light greyed plum) draws in beneath it, left to right, and retracts on the way
-   out. it only fades when collapsed (keeping its space) so expanding never shifts the links under
+/* name: the hero name's mixed lettering in the nav's ink. on hover it bumps right once and the
+   periwinkle-pink gradient fades in. it only fades when collapsed (keeping its space) so expanding never shifts the links under
    the cursor */
 .side-nav-name {
   position: relative;
@@ -1353,9 +1396,7 @@ transform: scale(0.95);
 }
 
 .side-nav-name-text {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-weight: 700;
+  font-weight: 400;
   font-size: 2.5rem;
   line-height: 1.1;
   /* italic glyphs overhang their box; pad so background-clip: text still paints the overhang */
@@ -1365,48 +1406,18 @@ transform: scale(0.95);
   background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  /* the nav's ink (dark over white, white over the dark panels) until hovered, then the gradient */
+  color: var(--nav-ink);
+  transition: color 0.4s ease;
   animation: name-gradient-shift 6s ease-in-out infinite;
 }
 
-.side-nav-swoosh {
-  position: absolute;
-  left: 0.15rem;
-  bottom: -0.1rem;
-  /* an svg keeps its intrinsic width under left/right, so size it explicitly to the word */
-  width: calc(100% - 0.5rem);
-  height: 10px;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.side-nav-swoosh path {
-  fill: none;
-  /* soft greyed plum (--nav-soft) so it sits quietly under the pastel name */
-  stroke: var(--nav-soft);
-  stroke-width: 5;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  /* pathLength="1" in the markup, so a dash of 1 is the whole curve. the gap is longer than the
-     curve so no sliver of the next dash (a round-cap dot) shows at rest */
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 1;
-  transition:
-    stroke-dashoffset 0.45s cubic-bezier(0.65, 0, 0.35, 1),
-    stroke 0.3s ease;
-}
-
-.side-nav-name:hover .side-nav-swoosh path,
-.side-nav-name.is-hover .side-nav-swoosh path,
-.side-nav-name:focus-visible .side-nav-swoosh path {
-  stroke-dashoffset: 0;
-}
-
-/* one small bump to the right as the underline draws in left to right, then it eases back.
+/* one small bump to the right on hover, then it eases back.
    runs once per hover. the gradient flow is listed first so it keeps running instead of restarting */
 .side-nav-name:hover .side-nav-name-text,
 .side-nav-name.is-hover .side-nav-name-text,
 .side-nav-name:focus-visible .side-nav-name-text {
+  color: transparent;
   animation:
     name-gradient-shift 6s ease-in-out infinite,
     side-nav-name-bump 0.5s cubic-bezier(0.33, 0, 0.2, 1);
@@ -1508,10 +1519,6 @@ transform: scale(0.95);
   .side-nav-link,
   .side-nav-dash,
   .side-nav-label {
-    transition: none;
-  }
-
-  .side-nav-swoosh path {
     transition: none;
   }
 

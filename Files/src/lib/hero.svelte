@@ -127,11 +127,13 @@
       </span>
 
       <h1 class="font-fredoka text-4xl font-bold leading-[1.05] text-[#1f1f1f] sm:text-5xl md:text-6xl">
-        <span class="name-gradient font-playfair italic text-6xl sm:text-7xl md:text-8xl">
-          Emily Tsai
+        <!-- mixed lettering: script capitals (and the "a"), rounded lowercase -->
+        <span class="name-gradient text-[4.25rem] sm:text-[5rem] md:text-[6.75rem]" aria-label="Emily Tsai">
+          <span class="name-script">E</span><span class="name-round">mily</span>
+          <span class="name-tsai"><span class="name-script">T</span><span class="name-round">s</span><span class="name-script">a</span><span class="name-round">i</span></span>
         </span>
         <span class="mt-4 block font-outfit font-normal text-[1.375rem] leading-snug sm:text-[1.75rem] md:text-[2rem]">
-          Turning ideas into reality with
+          <span class="text-[#1f1f1f]/60">Turning ideas into reality with</span>
           <br />
           <span class="relative inline-block whitespace-nowrap font-fredoka font-semibold">
             design & code
