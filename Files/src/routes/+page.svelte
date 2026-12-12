@@ -4,6 +4,7 @@
   import { fade } from 'svelte/transition';
   // import { backOut, cubicIn } from 'svelte/easing'; // peeking cat (disabled)
   import Hero from '$lib/hero.svelte';
+  import { page } from '$app/stores';
   import ProjectsBento from '$lib/projects-bento.svelte';
   import Contact from '$lib/contact.svelte';
   import Extra from '$lib/extra.svelte';
@@ -273,10 +274,28 @@
       window.removeEventListener('resize', onScroll);
     };
   });
+
+  // shown in search results and link previews (svelte:head below)
+  const description =
+    'Product Designer & UI/UX Designer turning ideas into reality with design & code!';
 </script>
 
 <svelte:head>
   <title>Emily Tsai's Portfolio</title>
+  <meta name="description" content={description} />
+
+  <!-- link previews the image needs a full URL, so it's built from whatever domain the page is on -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Emily Tsai's Portfolio" />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content="{$page.url.origin}/" />
+  <meta property="og:image" content="{$page.url.origin}/preview.png" />
+  <meta property="og:image:width" content="708" />
+  <meta property="og:image:height" content="760" />
+  <meta property="og:image:alt" content="Emily Tsai, Product Designer & UI/UX Designer" />
+  <!-- "summary" crops to a square -->
+  <meta name="twitter:card" content="summary" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet"/>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet"/>
