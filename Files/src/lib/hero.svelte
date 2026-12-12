@@ -138,7 +138,7 @@
           <span class="relative inline-block whitespace-nowrap font-display font-semibold">
             design & code
             <svg
-              class="absolute -bottom-1 left-0 w-full"
+              class="absolute -bottom-1 left-0 w-full overflow-visible"
               height="10"
               viewBox="0 0 200 10"
               preserveAspectRatio="none"
@@ -150,6 +150,7 @@
                 stroke-width="6"
                 fill="none"
                 stroke-linecap="round"
+                vector-effect="non-scaling-stroke"
               />
             </svg>
           </span><span class="font-display font-semibold">!</span>

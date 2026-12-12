@@ -1999,9 +1999,9 @@ transform: scale(0.95);
   font-synthesis: none;
   letter-spacing: 0;
   line-height: 1.2;
-  padding-inline: 0.12em;
-  /* pulls the heading below up closer: the script's tall line box leaves extra room under it */
-  margin-bottom: -0.35em;
+  padding: 0 0.12em 0.3em;
+  /* remove bottom padding to avoid clipping */
+  margin-bottom: -0.65em;
 }
 
 /* spotify players (extra.svelte): on phones the whole player is shrunk to 85%. Spotify's player cuts
