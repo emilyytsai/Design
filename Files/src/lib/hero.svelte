@@ -284,10 +284,10 @@
 
 <image
   href="/emi-hero.webp"
-  x="65"
-  y="25"
-  width="390"
-  height="500"
+  x="12"
+  y="34"
+  width="480"
+  height="480"
   preserveAspectRatio="xMidYMid slice"
   clip-path="url(#photoClip)"
 />
