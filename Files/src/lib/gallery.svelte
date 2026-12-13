@@ -298,6 +298,7 @@
         class="cta-sharp-outline cta-rounded"
         fill="#b5c1ff"
         onFill="#1f1f1f"
+        style="font-weight: 500"
       >
         See more on emiroll
       </SlideLink>

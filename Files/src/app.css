@@ -415,7 +415,7 @@ transform: scale(0.95);
   color: transparent;
 }
 
-/* mixed-font name lettering ("Emi" in the side nav, "Emily Tsai" in the hero).
+/* mixed-font name lettering ("Emily Tsai" in the hero).
    De Fonte Reduced isn't on Google Fonts, so it's self-hosted from static/fonts (Montserrat as the
    fallback). both faces ship a single weight, so no faux bold/italic */
 @font-face {
@@ -1386,9 +1386,7 @@ transform: scale(0.95);
   --nav-line: linear-gradient(90deg, #d4a6c6, #8a9aee);
 }
 
-/* name: the hero name's mixed lettering in the nav's ink. on hover it bumps right once and the
-   periwinkle-pink gradient fades in. it only fades when collapsed (keeping its space) so expanding never shifts the links under
-   the cursor */
+/* logo/the favicon with its colors inverted. on hover it bumps right once and the periwinkle-pink gradient fades in*/
 .side-nav-name {
   position: relative;
   display: inline-flex;
@@ -1397,29 +1395,43 @@ transform: scale(0.95);
   transition: opacity 0.25s ease, translate 0.35s ease;
 }
 
-.side-nav-name-text {
-  font-weight: 400;
-  font-size: 2.5rem;
-  line-height: 1.1;
-  /* italic glyphs overhang their box; pad so background-clip: text still paints the overhang */
-  display: inline-block;
-  padding: 0 0.15em 0.1em 0.05em;
+.side-nav-logo {
+  position: relative;
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  /* slightly soft at rest, full strength on hover so the gradient stays vivid */
+  opacity: 0.92;
+  transition: opacity 0.4s ease;
   background: linear-gradient(135deg, #98aafa 0%, #f8cfe1 50%, #98aafa 100%);
   background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  /* the nav's ink (dark over white, white over the dark panels) until hovered, then the gradient */
-  color: var(--nav-ink);
-  transition: color 0.4s ease;
+  /* made from favicon.png: opaque where the heart is white, clear where the E is */
+  -webkit-mask: url('/logo-mask.png') center / contain no-repeat;
+  mask: url('/logo-mask.png') center / contain no-repeat;
   animation: name-gradient-shift 6s ease-in-out infinite;
+}
+
+/* the nav's ink (dark over white, white over the dark panels) covers the gradient until hovered */
+.side-nav-logo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--nav-ink);
+  transition: opacity 0.4s ease;
+}
+
+.side-nav-name:hover .side-nav-logo::before,
+.side-nav-name.is-hover .side-nav-logo::before,
+.side-nav-name:focus-visible .side-nav-logo::before {
+  opacity: 0;
 }
 
 /* one small bump to the right on hover, then it eases back.
    runs once per hover. the gradient flow is listed first so it keeps running instead of restarting */
-.side-nav-name:hover .side-nav-name-text,
-.side-nav-name.is-hover .side-nav-name-text,
-.side-nav-name:focus-visible .side-nav-name-text {
-  color: transparent;
+.side-nav-name:hover .side-nav-logo,
+.side-nav-name.is-hover .side-nav-logo,
+.side-nav-name:focus-visible .side-nav-logo {
+  opacity: 1;
   animation:
     name-gradient-shift 6s ease-in-out infinite,
     side-nav-name-bump 0.5s cubic-bezier(0.33, 0, 0.2, 1);
@@ -1524,10 +1536,10 @@ transform: scale(0.95);
     transition: none;
   }
 
-  .side-nav-name-text,
-  .side-nav-name:hover .side-nav-name-text,
-  .side-nav-name.is-hover .side-nav-name-text,
-  .side-nav-name:focus-visible .side-nav-name-text {
+  .side-nav-logo,
+  .side-nav-name:hover .side-nav-logo,
+  .side-nav-name.is-hover .side-nav-logo,
+  .side-nav-name:focus-visible .side-nav-logo {
     animation: none;
   }
 }

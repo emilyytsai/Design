@@ -339,7 +339,7 @@
      panel is behind the nav, so the nav is dark over white and light over the panel, split at the
      panel's edge. hover/open state is tracked in script so the copy (which ignores the pointer) mirrors it -->
 {#snippet sideNavContent()}
-  <!-- name: on hover it bumps right and its gradient fades in -->
+  <!-- logo: on hover it bumps right and its gradient fades in -->
   <a
     href="#home"
     class="side-nav-name"
@@ -347,7 +347,7 @@
     on:mouseenter={() => (nameHover = true)}
     on:mouseleave={() => (nameHover = false)}
   >
-    <span class="side-nav-name-text" aria-label="Emi"><span class="name-script">E</span><span class="name-round">mi</span></span>
+    <span class="side-nav-logo" role="img" aria-label="Emi"></span>
   </a>
   <ul class="side-nav-links">
     {#each navLinks as link}
