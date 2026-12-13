@@ -97,7 +97,7 @@ export const caseStudies: CaseStudy[] = [
 	{
 		id: 'emiroll',
 		title: 'emiroll',
-		tagline: 'An interactive, digicam-inspired camera roll showcasing my some of my favorite memories',
+		tagline: 'An interactive, digicam-inspired camera roll with some of my favorite memories',
 		image: '/project-5.png',
 		tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Motion'],
 		size: 'standard',
