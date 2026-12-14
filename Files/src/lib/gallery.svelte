@@ -4,7 +4,7 @@
     import PhotoModal from './photo-modal.svelte';
     import SlideLink from './slide-link.svelte';
     import { scrollAssemble } from './scroll-assemble';
-    import { waveIn } from './pulse-in';
+    import { waveIn } from './scroll-entrances';
 
     const galleryImages = [
       36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19,

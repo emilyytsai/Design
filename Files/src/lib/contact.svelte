@@ -1,6 +1,6 @@
 <script>
   import { scrollAssemble } from './scroll-assemble';
-  import { gatherIn } from './pulse-in';
+  import { gatherIn } from './scroll-entrances';
   const links = [
     { href: 'mailto:emilymaytsai@gmail.com', src: '/email.png', alt: 'email', target: null },
     { href: 'https://www.linkedin.com/in/emi-tsai/', src: '/linkedin.png', alt: 'linkedin', target: '_blank' },

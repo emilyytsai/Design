@@ -683,6 +683,37 @@ transform: scale(0.95);
   }
 }
 
+/* project cards while they're slices of color (scroll-lineup.ts). in the row, a slice shows its picture
+   when it's hovered, when it's tapped on a touch screen (.is-tapped), and for a moment when they light up from
+   left to right (.is-lit), without the dark fade and text that go over it on the finished card */
+.bento-card.is-slice {
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bento-card.is-slice .bento-card-clip {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.bento-card.is-slice .bento-card-clip > :not(img) {
+  visibility: hidden;
+}
+
+.bento-card.is-row:is(.is-lit, .is-tapped) {
+  transform: translateY(-6px);
+}
+
+.bento-card.is-slice.is-row:is(.is-lit, .is-tapped) .bento-card-clip {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-card.is-slice.is-row:hover .bento-card-clip {
+    opacity: 1;
+  }
+}
+
 /* the ★ after "View case study" on the project cards: one spin when the card is hovered */
 .case-star {
   display: inline-grid;
@@ -705,6 +736,7 @@ transform: scale(0.95);
 /* phone carousel of project cards (projects-bento.svelte): swipeable, without a visible scrollbar on touch.
    with a mouse (a narrowed desktop window) it drags, and keeps a thin scrollbar so it's clear it scrolls */
 .bento-scroller {
+  position: relative;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -1821,45 +1853,7 @@ transform: scale(0.95);
   will-change: transform;
 }
 
-/* scroll pulse-in (pulse-in.ts): hidden until it scrolls into view, then the hero's entrance pulse
-   (fade in from smaller, overshoot, settle). the animation only fills backwards, so after it ends the
-   element's own styles (hover lifts, expand states) take over again */
-.pulse-in:not(.is-pulsed) {
-  opacity: 0;
-}
-
-.pulse-in.is-pulsed {
-  animation: hero-pulse-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--pulse-delay, 0ms) backwards;
-}
-
-/* big things (full-width panels): smaller start, smaller overshoot */
-.pulse-in-soft.is-pulsed {
-  animation-name: soft-pulse-in;
-}
-
-@keyframes soft-pulse-in {
-  0% { opacity: 0; scale: 0.96; }
-  45% { opacity: 1; scale: 1.012; }
-  70% { scale: 0.997; }
-  100% { opacity: 1; scale: 1; }
-}
-
-/* project cards: soft on phones (the swipe row clips anything that pokes out), a bit more pop on
-   wider screens, where the overshoot still stays inside the gaps between cards */
-@media (min-width: 640px) {
-  .bento-card.pulse-in-soft.is-pulsed {
-    animation-name: bento-pulse-in;
-  }
-}
-
-@keyframes bento-pulse-in {
-  0% { opacity: 0; scale: 0.92; }
-  45% { opacity: 1; scale: 1.025; }
-  70% { scale: 0.992; }
-  100% { opacity: 1; scale: 1; }
-}
-
-/* gallery wave-in (waveIn in pulse-in.ts): the photo columns rise in left to right, each lifting past
+/* gallery wave-in (waveIn in scroll-entrances.ts): the photo columns rise in left to right, each lifting past
    its spot, dipping back and settling, so a wave rolls across the photos. uses the translate
    property so it doesn't touch the columns' own transforms, and only fills
    backwards so the columns are back to normal once it ends */
@@ -1895,7 +1889,7 @@ transform: scale(0.95);
   background-size: 100% 3px;
 }
 
-/* contact icons rolling in (gatherIn in pulse-in.ts): each waits just outside the panel's edge (the
+/* contact icons rolling in (gatherIn in scroll-entrances.ts): each waits just outside the panel's edge (the
    panel clips it), then rolls in like a wheel, turning by the distance it travels, overshoots a touch
    and settles. the per-icon distances, turns and delays come from the script */
 .roll-in:not(.is-rolled) > * {

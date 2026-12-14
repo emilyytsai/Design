@@ -163,17 +163,21 @@
     if (e.key === 'Escape') close();
   }
 
-  let prevOverflow = '';
+  // keeps the page still behind the case study. it's set on <html>, since on <body> it didn't stop the page
+  // and would undo position: sticky, moving the cards. the gutter keeps the scrollbar's space, so nothing shifts
+  const lockPage = (on: boolean) => {
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    document.documentElement.style.scrollbarGutter = on ? 'stable' : '';
+  };
   onMount(() => {
-    prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    lockPage(true);
     window.addEventListener('keydown', onKeydown);
     tick().then(expand);
   });
 
   onDestroy(() => {
     if (typeof document === 'undefined') return;
-    document.body.style.overflow = prevOverflow;
+    lockPage(false);
     window.removeEventListener('keydown', onKeydown);
   });
 
