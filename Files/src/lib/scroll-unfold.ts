@@ -9,6 +9,11 @@
  * own hover transforms still work on top, plus a soft shadow that only shows while stacked. The
  * first card sits on top of the deck. Skipped for reduced motion.
  */
+// where the middle of the grid (which is where the deck sits) is on screen when the unfold starts and
+// ends, as a fraction of the screen's height from the top. lower START = waits for more scrolling
+const START = 0.90;
+const END = 0.42;
+
 export function scrollUnfold(node: HTMLElement) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -41,10 +46,14 @@ export function scrollUnfold(node: HTMLElement) {
 
   const update = () => {
     const r = node.getBoundingClientRect();
-    const vh = window.innerHeight;
-    // 0 while the grid's top is near the bottom of the screen, 1 once it's about a third of the way
-    // up, so the unfold plays out over a good stretch of scrolling
-    const raw = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.6)));
+    // not innerHeight: that jumps on phones as their toolbar hides
+    const page = document.documentElement;
+    const vh = page.clientHeight;
+    const middle = r.top + r.height / 2;
+    // on tall screens the page ends before the grid gets up to END, so it finishes a bit before that
+    const highest = middle - (page.scrollHeight - vh - window.scrollY);
+    const end = Math.min(vh * (START - 0.2), Math.max(vh * END, highest + vh * 0.05));
+    const raw = Math.min(1, Math.max(0, (vh * START - middle) / (vh * START - end)));
     const span = 1 - stagger * (cards.length - 1);
     cards.forEach((card, i) => {
       // this card's own progress: the top card peels off first, the bottom one last
