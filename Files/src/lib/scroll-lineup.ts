@@ -7,6 +7,10 @@
  * Before the slices drop, their pictures light up one by one from left to right. Hovering a slice in the row
  * shows its picture too, and so does tapping it on a touch screen (.is-slice and the rules after it in app.css).
  *
+ * On phones, where the finished cards are a row that swipes sideways, nothing pins: the whole thing plays by
+ * itself, once, as the cards come into view. That way the row can be swiped right away, without scrolling
+ * through the effect first.
+ *
  * Usage: <div use:scrollLineup>
  *          <div> heading... <div class="bento-scroller"> the cards as direct children
  *
@@ -34,6 +38,8 @@ const ROUND = 0.2; // how round their corners are, as a share of their width
 // before they drop (unless someone scrolls on past it)
 const LIGHT_STEP = 130; // each slice lights up this much later than the one before it
 const LIGHT_FOR = 320; // and stays lit this long
+const PHONE_LIGHT_STEP = 75; // quicker on phones, so the cards can be swiped sooner
+const PHONE_FROM = 0.8; // phones: it starts once the top of the cards is this far down the screen
 const LIGHT_FROM = -0.12; // when it starts, as a share of the screen's height: 0 = as the section pins, below 0 = before
 
 // which part of its picture each slice shows on hover, in card order: 0 = the left end, 0.5 = the middle,
@@ -83,15 +89,12 @@ export function scrollLineup(node: HTMLElement) {
   let lights: 'ready' | 'on' | 'done' = 'ready';
   let timers: ReturnType<typeof setTimeout>[] = [];
   let playing = false; // true until every card is done
-  let swiped = 0; // phones: how far the row was swiped when the cards started lining up again
+  // same width as the swipe row's styles in projects-bento.svelte (max-sm)
+  const phone = window.matchMedia('(max-width: 639px)');
 
-  // the swipe row cuts off whatever leaves it, so it's opened up while this plays
   const setPlaying = (on: boolean) => {
     if (on === playing) return;
     playing = on;
-    if (on) swiped = grid.scrollLeft;
-    grid.style.overflow = on ? 'visible' : '';
-    if (!on) grid.scrollLeft = swiped;
     for (const card of cards) card.style.backgroundColor = on ? 'var(--slice)' : '';
   };
 
@@ -109,14 +112,13 @@ export function scrollLineup(node: HTMLElement) {
       contents[i].style.opacity = picture > 0 && picture < 1 ? String(picture) : '';
       style.pointerEvents = inRow || picture >= 1 ? '' : 'none';
       if (widened >= 1) {
-        style.translate = playing && swiped ? `${-swiped}px` : '';
-        style.scale = style.borderRadius = '';
+        style.translate = style.scale = style.borderRadius = '';
         pictures[i].style.scale = pictures[i].style.translate = '';
         return;
       }
       const slice = slices[i];
       const home = homes[i];
-      const x = mix(slice.x, home.x - swiped, widened);
+      const x = mix(slice.x, home.x, widened);
       const y = mix(slice.y, home.y, dropped);
       const scaleX = mix(slice.w, home.w, widened) / home.w;
       const scaleY = mix(slice.h, home.h, dropped) / home.h;
@@ -144,22 +146,27 @@ export function scrollLineup(node: HTMLElement) {
 
   const playLights = () => {
     lights = 'on';
+    const step = phone.matches ? PHONE_LIGHT_STEP : LIGHT_STEP;
     const order = cards.map((_, i) => i).sort((a, b) => slices[a].x - slices[b].x);
     order.forEach((index, i) => {
       const { classList } = cards[index];
-      timers.push(setTimeout(() => classList.add('is-lit'), i * LIGHT_STEP));
-      timers.push(setTimeout(() => classList.remove('is-lit'), i * LIGHT_STEP + LIGHT_FOR));
+      timers.push(setTimeout(() => classList.add('is-lit'), i * step));
+      timers.push(setTimeout(() => classList.remove('is-lit'), i * step + LIGHT_FOR));
     });
     // a moment for the last one to fade, then the slices can drop
     timers.push(
       setTimeout(() => {
         stopLights('done');
         onScroll();
-      }, (cards.length - 1) * LIGHT_STEP + LIGHT_FOR + 200)
+      }, (cards.length - 1) * step + LIGHT_FOR + 200)
     );
   };
 
   const getTarget = () => {
+    if (phone.matches) {
+      if (lights === 'ready' && grid.getBoundingClientRect().top < screen * PHONE_FROM) playLights();
+      return lights === 'done' ? 1 : 0;
+    }
     const scrolled = (pinTop - node.getBoundingClientRect().top) / screen; // since it pinned
     const target = Math.min(1, Math.max(0, (scrolled - START) / LENGTH));
     // ready to play again once the section has been scrolled back down off its spot
@@ -206,9 +213,9 @@ export function scrollLineup(node: HTMLElement) {
     // so there's always a good part of the screen left for the cards
     pinTop = height + 48 <= screen ? (screen - height) / 2 : Math.min(40, screen * 0.04);
     pinTop = Math.round(Math.min(pinTop, screen - gridTop - Math.min(screen * 0.55, 380)));
-    pin.style.position = 'sticky';
-    pin.style.top = `${pinTop}px`;
-    node.style.height = `${Math.round(height + screen * (START + LENGTH * PINNED))}px`;
+    pin.style.position = phone.matches ? '' : 'sticky';
+    pin.style.top = phone.matches ? '' : `${pinTop}px`;
+    node.style.height = phone.matches ? '' : `${Math.round(height + screen * (START + LENGTH * PINNED))}px`;
 
     // offsetLeft/Top ignore transforms, so these are the cards' places in the grid
     homes = cards.map((card) => ({
@@ -235,6 +242,10 @@ export function scrollLineup(node: HTMLElement) {
   // tabbing to a card that isn't done yet skips to the finished grid
   const onFocus = (event: FocusEvent) => {
     if (shown >= 1 || !(event.target as Element).matches(':focus-visible')) return;
+    if (phone.matches) {
+      stopLights('done');
+      return onScroll();
+    }
     const done = screen * (START + LENGTH) + 1;
     window.scrollBy({ top: node.getBoundingClientRect().top - pinTop + done, behavior: 'instant' });
   };
@@ -256,7 +267,10 @@ export function scrollLineup(node: HTMLElement) {
   corner = parseFloat(getComputedStyle(cards[0]).borderTopLeftRadius) || 0;
   measure();
   // already scrolled past the row when the page loads: no need to light it up
-  if (pinTop - node.getBoundingClientRect().top > screen * START) lights = 'done';
+  const past = phone.matches
+    ? node.getBoundingClientRect().bottom < 0
+    : pinTop - node.getBoundingClientRect().top > screen * START;
+  if (past) lights = 'done';
   shown = getTarget();
   place(shown);
   // runs when the width changes, and when the web fonts change how tall the heading is

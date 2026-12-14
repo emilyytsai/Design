@@ -5,13 +5,16 @@
  * Usage: <div use:scrollHold> <div> the panel... </div> </div>
  *
  * The pinning is plain `position: sticky`; this makes the outer element tall enough to scroll through. If the
- * panel doesn't fit on the screen (a phone on its side), or without JavaScript, it scrolls by as usual.
+ * panel doesn't fit on the screen, or without JavaScript, it scrolls by as usual. Touch screens skip it too:
+ * under a finger, a panel that stops moving feels like the page got stuck.
  */
+import { isTouch } from './touch';
 
 // how much scrolling the panel stays put for, as a share of the screen's height. higher = longer
 const HOLD = 0.4;
 
 export function scrollHold(node: HTMLElement) {
+  if (isTouch()) return;
   const panel = node.firstElementChild as HTMLElement | null;
   if (!panel) return;
 

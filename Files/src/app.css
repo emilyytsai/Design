@@ -1853,6 +1853,17 @@ transform: scale(0.95);
   will-change: transform;
 }
 
+/* touch screens: the letters slide together by themselves instead of following the scroll */
+.assemble-plays .assemble-letter {
+  transform: translateX(var(--from, 0));
+  will-change: auto;
+}
+
+.assemble-plays.is-gathered .assemble-letter {
+  transform: none;
+  transition: transform 1.1s cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+
 /* gallery wave-in (waveIn in scroll-entrances.ts): the photo columns rise in left to right, each lifting past
    its spot, dipping back and settling, so a wave rolls across the photos. uses the translate
    property so it doesn't touch the columns' own transforms, and only fills
@@ -1956,15 +1967,33 @@ transform: scale(0.95);
   }
 }
 
-/* pan-y: the browser keeps up/down scrolling, sideways swipes go to scroll-deal.ts */
 .is-dealt .deal-pin {
   position: sticky;
-  touch-action: pan-y pinch-zoom;
 }
 
 .is-dealt .deal-row {
   overflow: visible;
   padding-block: 0;
+}
+
+/* touch screens: a normal row to swipe through, out to the edges of the screen. the padding above and below
+   leaves room for the tilted deck and its shadow, which the row would cut off */
+.is-swipe .deal-row {
+  width: 100%;
+  margin-block: 0 -1rem;
+  padding: 2rem var(--panel-gap);
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+
+/* once the deck is open, a swipe settles on a card */
+.is-swipe.is-open .deal-row {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--panel-gap);
+}
+
+.is-swipe .deal-card {
+  scroll-snap-align: start;
 }
 
 .deal-card {

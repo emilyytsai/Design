@@ -3,12 +3,20 @@
  * middle letter, and slide together as the heading scrolls up from the bottom of the screen to the
  * middle. Scrolling back down spaces them out again.
  *
+ * On touch screens the letters slide together by themselves once the heading comes into view, and are spaced
+ * out again when it has left the bottom of the screen (.assemble-plays in app.css).
+ *
  * Usage: <h4 use:scrollAssemble>Some heading</h4>
  *
  * Each word is wrapped so it never breaks mid-word, and each letter is its own inline-block so it
  * can move. Screen readers get the plain heading text through aria-label. For reduced motion the
  * heading is left as plain text. styles: .assemble-* in app.css
  */
+import { isTouch } from './touch';
+
+// how far apart each letter starts from its neighbour, in px (less on narrow screens)
+const getStep = () => (window.innerWidth < 640 ? 5 : 10);
+
 export function scrollAssemble(node: HTMLElement) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -39,6 +47,33 @@ export function scrollAssemble(node: HTMLElement) {
   });
 
   const center = Math.floor(letters.length / 2);
+
+  const restore = () => {
+    node.innerHTML = original;
+    node.removeAttribute('aria-label');
+    node.classList.remove('assemble-heading', 'assemble-plays', 'is-gathered');
+  };
+
+  if (isTouch()) {
+    const step = getStep();
+    letters.forEach((el, i) => el.style.setProperty('--from', `${(i - center) * step}px`));
+    node.classList.add('assemble-plays');
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.5) node.classList.add('is-gathered');
+        else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) node.classList.remove('is-gathered');
+      },
+      { threshold: [0, 0.5] }
+    );
+    observer.observe(node);
+    return {
+      destroy() {
+        observer.disconnect();
+        restore();
+      }
+    };
+  }
+
   let frame = 0;
 
   const update = () => {
@@ -47,8 +82,7 @@ export function scrollAssemble(node: HTMLElement) {
     // 0 while the heading is still at (or below) the bottom of the screen, 1 once it reaches the middle
     const progress = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.5)));
     const spread = 1 - progress;
-    // how far apart each letter starts from its neighbour (less on narrow screens)
-    const step = window.innerWidth < 640 ? 5 : 10;
+    const step = getStep();
     letters.forEach((el, i) => {
       if (!el.isConnected) return; // the placeholders for spaces
       const d = i - center;
@@ -70,9 +104,7 @@ export function scrollAssemble(node: HTMLElement) {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
-      node.innerHTML = original;
-      node.removeAttribute('aria-label');
-      node.classList.remove('assemble-heading');
+      restore();
     }
   };
 }
