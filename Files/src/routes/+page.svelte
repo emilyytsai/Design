@@ -194,6 +194,18 @@
   };
 });
 
+  // touch screens: tapping one of the contact panel's corner stars spins it, like hovering does (app.css)
+  function tapSpin(node: HTMLElement) {
+    const spin = () => {
+      const star = node.firstElementChild;
+      if (!star || star.getAnimations().length || window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const tilt = parseFloat(getComputedStyle(star).rotate) || 0;
+      star.animate({ rotate: [`${tilt}deg`, `${tilt + 360}deg`] }, { duration: 900, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
+    };
+    node.addEventListener('click', spin);
+    return { destroy: () => node.removeEventListener('click', spin) };
+  }
+
   // side nav: collapses to dashes once scrolled, marks the section in view, and flips its text color
   // to stay readable over the white page and the floating dark panels (projects, contact)
   const navLinks = [
@@ -483,8 +495,19 @@
 <!-- contact: a floating light grey panel. it's light, so it isn't marked data-nav-dark and the side
      nav keeps its dark ink over it. it holds in the middle of the screen for a bit of scrolling (scrollHold) -->
 <div id="contact" use:scrollHold class="mt-8 w-full sm:mt-12">
-  <div class="dark-panel panel-plum relative pt-14 pb-12 sm:pt-20 sm:pb-[4.5rem]">
-    <Contact />
+  <!-- as wide as the panel, so the stars can hang off its corners (the panel itself clips what sticks out).
+       z above gallery and experience (z-20), whose white backgrounds would cover the stars -->
+  <div class="section-divider relative z-[25]">
+    <div class="dark-panel panel-plum pt-14 pb-12 sm:pt-20 sm:pb-[4.5rem]" style="width: 100%">
+      <Contact />
+    </div>
+    <!-- on xl the top star sits further in, clear of the side nav's dashes -->
+    <span use:tapSpin class="corner-star -left-1.5 -top-2.5 w-[2.875rem] sm:-left-4 sm:-top-8 sm:w-[4.25rem] xl:-top-11 xl:left-[3.75rem] xl:w-[6.5rem]" style="--tilt: 15deg" aria-hidden="true">
+      <img src="/star.png" alt="" draggable="false" />
+    </span>
+    <span use:tapSpin class="corner-star -bottom-2 -right-1 w-10 opacity-60 sm:-bottom-3.5 sm:-right-3 sm:w-[3.625rem] xl:-bottom-6 xl:-right-4 xl:w-[5.625rem]" style="--tilt: -15deg" aria-hidden="true">
+      <img src="/star3.png" alt="" draggable="false" />
+    </span>
   </div>
 </div>
 

@@ -683,6 +683,25 @@ transform: scale(0.95);
   }
 }
 
+/* the ★ after "View case study" on the project cards: one spin when the card is hovered */
+.case-star {
+  display: inline-grid;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-star {
+    transition: rotate 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .bento-card:hover .case-star {
+    rotate: 360deg;
+  }
+}
+
 /* phone carousel of project cards (projects-bento.svelte): swipeable, without a visible scrollbar on touch.
    with a mouse (a narrowed desktop window) it drags, and keeps a thin scrollbar so it's clear it scrolls */
 .bento-scroller {
@@ -1762,6 +1781,31 @@ transform: scale(0.95);
    placeholder shade) */
 .dark-panel.panel-plum {
   background-color: #efeff2;
+}
+
+/* stars hanging off the contact panel's corners. they do one spin on hover. the image spins inside its
+   box, so the hover area stays put while it turns. --tilt is the angle it rests at */
+.corner-star {
+  position: absolute;
+  z-index: 30;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.corner-star img {
+  display: block;
+  width: 100%;
+  rotate: var(--tilt, 0deg);
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .corner-star img {
+    transition: rotate 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .corner-star:hover img {
+    rotate: calc(var(--tilt, 0deg) + 360deg);
+  }
 }
 
 /* scroll-assembled section headings (scroll-assemble.ts): letters start a little spaced out and
