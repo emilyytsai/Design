@@ -10,6 +10,7 @@
   import Extra from '$lib/extra.svelte';
   import Marquee from '$lib/marquee.svelte';
   import Gallery from '$lib/gallery.svelte';
+  import Experience from '$lib/experience.svelte';
 
   // let showIntro = true;
   let mobileMenuOpen = false;
@@ -197,6 +198,7 @@
   const navLinks = [
     { id: 'home', label: 'Home' },
     { id: 'projects', label: 'Projects' },
+    { id: 'experience', label: 'Experience' },
     { id: 'gallery', label: 'Gallery' },
     { id: 'contact', label: 'Contact' },
     { id: 'extra', label: 'Extra' }
@@ -433,6 +435,7 @@
     >
       <a href="#home" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Home</a>
       <a href="#projects" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Projects</a>
+      <a href="#experience" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Experience</a>
       <a href="#gallery" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Gallery</a>
       <a href="#contact" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Contact</a>
       <a href="#extra" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Extra</a>
@@ -445,6 +448,9 @@
 
 <!-- projects (bento grid) -->
 <ProjectsBento />
+
+<!-- experience (heart title on the white page, star timeline on a light grey panel) -->
+<Experience />
 
 <!-- gallery (light surface, matches the hero) -->
 <Gallery />
