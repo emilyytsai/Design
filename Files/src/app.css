@@ -1881,82 +1881,6 @@ transform: scale(0.95);
   .hero-star { animation: none; }
 }
 
-/* the experience title's heart, tilted behind the text. --heart is the width of the heart itself (heart.png
-   has empty margins around it, so the image is drawn larger and centered on the heart, not on the file) */
-.experience-heart {
-  --heart: min(100vw - 2.5rem, 31rem);
-  position: relative;
-  isolation: isolate;
-  min-height: var(--heart);
-  /* lifts the text into the heart's wide upper part */
-  padding-bottom: calc(var(--heart) * 0.12);
-}
-
-@media (min-width: 1024px) {
-  .experience-heart {
-    --heart: min(37vw, 31rem);
-  }
-}
-
-/* heart.png is white, so it's used as a mask and filled with the panel's grey to show on the white page */
-.experience-heart::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 50%;
-  width: calc(var(--heart) * 1.3);
-  aspect-ratio: 1;
-  translate: -59.3% -53.7%;
-  rotate: 7deg;
-  background: #efeffc;
-  -webkit-mask: url('/heart.png') center / contain no-repeat;
-  mask: url('/heart.png') center / contain no-repeat;
-  pointer-events: none;
-}
-
-/* below xl there's little room beside the text, so the heart is smaller and more centered to keep its lace
-   from being cut off at the screen's edge */
-@media (max-width: 1279px) {
-  .experience-heart::before {
-    width: calc(var(--heart) * 1.192);
-    translate: -54% -53.7%;
-  }
-}
-
-/* phones: sized to the screen, with the timeline panel close below it */
-@media (max-width: 639px) {
-  .experience-heart {
-    --heart: min(100vw - 2.5rem, 21rem);
-    /* a smaller lift than on desktop, so the text sits a bit lower in the heart */
-    padding-bottom: 1.5rem;
-    /* pulls the timeline panel up closer to the heart's tip */
-    margin-bottom: -2rem;
-  }
-
-  .experience-heart::before {
-    /* upright and centered (the tilt is only on larger screens) */
-    top: calc(50% - 0.5rem);
-    translate: -52.3% -53.7%;
-    rotate: 0deg;
-  }
-}
-
-/* desktop: the heart and its text shift left as room opens up, and the timeline's panel reaches past the page
-   column on the right until it lines up with the edge of the big panels above and below it */
-@media (min-width: 1280px) {
-  .experience-heart {
-    --heart: min(34.4vw, 31rem);
-    left: calc(-1 * min(3.5rem, (100vw - 80rem) / 14));
-  }
-
-  .experience-panel {
-    width: auto;
-    margin-left: min(4.5rem, (100vw - 80rem) / 7);
-    margin-right: calc(-1 * min(13rem, (100vw - 72rem) / 2 - 2rem));
-  }
-}
-
 /* experience timeline (experience.svelte): a periwinkle-to-pink line with a star at each role. the star
    does one spin when its row is hovered, like the hero stars */
 .timeline {
@@ -1980,6 +1904,13 @@ transform: scale(0.95);
 .timeline-item {
   position: relative;
   padding-left: calc(var(--star) + 1rem);
+}
+
+/* lg+: the organization comes first there, so the star drops to sit level with its bigger text */
+@media (min-width: 1024px) {
+  .timeline {
+    --star-top: 0.25rem;
+  }
 }
 
 /* the line ends at the last star: cover what's left of it below */

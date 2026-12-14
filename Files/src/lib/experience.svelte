@@ -1,5 +1,4 @@
-<!-- experience: the heading inside a lace heart on the left, and a star timeline on a light grey panel (same
-     shade as contact) on the right (stacked below lg) -->
+<!-- experience: the heading, with a star timeline on a light panel below it -->
 <script lang="ts">
   import { scrollAssemble } from './scroll-assemble';
 
@@ -67,33 +66,33 @@
 </script>
 
 <section id="experience" class="relative z-20 w-full bg-white pb-2 pt-14 sm:pt-20">
-  <div class="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-12 xl:px-4">
-    <div class="experience-heart fade-in flex flex-col items-center justify-center text-center lg:items-start lg:text-left">
-      <span class="label-periwinkle label-script inline-block text-[2.5rem] sm:text-[3rem]">Experience</span>
-      <h4 use:scrollAssemble class="mt-3 max-w-[85%] lg:-ml-4 font-display text-3xl font-semibold text-[#1f1f1f] sm:max-w-[27rem] sm:text-4xl md:text-5xl">
-        Leading & building community
-      </h4>
-      <p class="mt-3 font-body text-base text-[#1f1f1f]/60 sm:text-lg lg:ml-4">My leadership and <br class="sm:hidden" />work so far!</p>
-    </div>
+  <div class="fade-in mx-auto max-w-3xl px-4 text-center">
+    <span class="label-periwinkle label-script inline-block text-[2.5rem] sm:text-[3rem]">Experience</span>
+    <h4 use:scrollAssemble class="mt-3 font-display text-3xl font-semibold text-[#1f1f1f] sm:text-4xl md:text-5xl">
+      Leading & building community
+    </h4>
+    <p class="mt-3 font-body text-base text-[#1f1f1f]/60 sm:text-lg">My leadership and work so far!</p>
+  </div>
 
-    <div class="experience-panel fade-in mx-auto w-full max-w-2xl rounded-[1.75rem] bg-[#efeffc] px-5 py-8 sm:rounded-[2.25rem] sm:p-10 lg:max-w-none">
-      <ol class="timeline font-body">
-        {#each experiences as item (item.role + item.org)}
-          <li class="timeline-item">
-            <span class="timeline-star" aria-hidden="true">★</span>
-            <!-- role on top, with the organization below it as the highlighted title. the length sits beside the
-                 role (below the organization on phones), so the organization gets the full width -->
-            <div class="grid sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-x-4">
-              <p class="text-[0.859375rem] font-medium text-[#1f1f1f]/70 sm:text-[1.09375rem]">{item.role}</p>
-              <h5 class="font-display text-lg leading-tight text-[#1f1f1f] sm:col-span-2 sm:row-start-2 sm:text-2xl lg:text-[1.625rem]">{item.org}</h5>
-              <p class="whitespace-nowrap text-[0.9375rem] font-medium text-[#1f1f1f]/60">
-                {duration(item)}{#if !item.end}<span class="text-[#6f80dc]">&nbsp;· Present</span>{/if}
-              </p>
-            </div>
-            <p class="mt-1 text-[0.9375rem] leading-relaxed text-[#1f1f1f]/50">{item.blurb}</p>
-          </li>
-        {/each}
-      </ol>
-    </div>
+  <!-- .section-divider: as wide as the projects and contact panels, so their edges line up -->
+  <div class="section-divider fade-in mt-8 rounded-[1.75rem] bg-[#efeffa] px-5 py-8 sm:mt-10 sm:rounded-[2.25rem] sm:p-10 lg:rounded-[2.75rem] xl:px-14">
+    <ol class="timeline font-body">
+      {#each experiences as item (item.role + item.org)}
+        <li class="timeline-item">
+          <span class="timeline-star" aria-hidden="true">★</span>
+          <!-- phones: one column. sm+: the length sits on the right. lg+: the role goes
+               under the organization. 1400px+: three columns, with the blurb in
+               the middle beside the role and organization, so each row stays short -->
+          <div class="grid sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-x-4 min-[1400px]:grid-cols-[33rem_minmax(0,1fr)_9.5rem] min-[1400px]:grid-rows-[auto_1fr] min-[1400px]:gap-x-12">
+            <p class="text-[0.859375rem] font-medium text-[#1f1f1f]/70 sm:text-[1.09375rem] lg:col-start-1 lg:row-start-2">{item.role}</p>
+            <h5 class="font-display text-lg leading-tight text-[#1f1f1f] sm:col-span-2 sm:row-start-2 sm:text-2xl lg:col-span-1 lg:row-start-1 lg:text-[1.625rem]">{item.org}</h5>
+            <p class="whitespace-nowrap text-[0.9375rem] font-medium text-[#1f1f1f]/60 sm:text-right lg:col-start-2 lg:row-start-1 min-[1400px]:col-start-3">
+              {duration(item)}{#if !item.end}<span class="text-[#6f80dc]">&nbsp;· Present</span>{/if}
+            </p>
+            <p class="mt-1 text-pretty text-[0.9375rem] lg:text-base leading-relaxed text-[#1f1f1f]/50 sm:col-span-2 min-[1400px]:col-span-1 min-[1400px]:col-start-2 min-[1400px]:row-span-2 min-[1400px]:row-start-1 min-[1400px]:mt-1.5 min-[1400px]:self-start min-[1400px]:leading-normal">{item.blurb}</p>
+          </div>
+        </li>
+      {/each}
+    </ol>
   </div>
 </section>

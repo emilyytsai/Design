@@ -449,7 +449,7 @@
 <!-- projects (bento grid) -->
 <ProjectsBento />
 
-<!-- experience (heart title on the white page, star timeline on a light grey panel) -->
+<!-- experience (title on the white page, star timeline on a light panel) -->
 <Experience />
 
 <!-- gallery (light surface, matches the hero) -->
