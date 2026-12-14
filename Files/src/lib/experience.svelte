@@ -8,10 +8,7 @@
     org: string;
     start: string;
     end?: string;
-    /** the short version, for narrow cards (below 1400px) */
     blurb: string;
-    /** the fuller version, for 1400px and up */
-    details: string;
   };
 
   // most recent first
@@ -21,27 +18,21 @@
       org: 'DoorDash',
       start: '2026-08',
       blurb:
-        'Representing DoorDash as a campus brand ambassador, planning and running student-facing events and adapting to audience feedback.',
-      details:
-        'Managing student-facing events and activations from planning through execution, adapting each one to audience feedback, and representing DoorDash as a campus brand ambassador to increase product awareness.'
+        'Representing DoorDash as a campus brand ambassador, planning and running student-facing events and adapting to audience feedback.'
     },
     {
       role: 'President',
       org: 'Video Game Development Club (VGDC)',
       start: '2025-10',
       blurb:
-        'Leading strategy, events, and cross-team collaboration for 100+ members, with hands-on workshops on Unity, C#, and game architecture.',
-      details:
-        'Leading strategy, operations, and events for 100+ members, and teaching hands-on workshops on Unity, C#, and game architecture that increase engagement and project completion rates.'
+        'Leading strategy, events, and cross-team collaboration for 100+ members, with hands-on workshops on Unity, C#, and game architecture.'
     },
     {
       role: 'Co-Leader, Board Officer',
       org: 'Association for Computing Machinery (ACM)',
       start: '2025-06',
       blurb:
-        'Helping 150+ students build technical skills through workshops, networking events, and semester-long open source projects.',
-      details:
-        'Helping 150+ students build technical skills through workshops, networking events, and mentorship, and leading open source teams through Git workflows and code reviews.'
+        'Helping 150+ students build technical skills through workshops, networking events, and semester-long open source projects.'
     },
     {
       role: 'Social Media Coordinator',
@@ -49,9 +40,7 @@
       start: '2025-06',
       end: '2026-05',
       blurb:
-        'Managed social media content and promoted inter-club events, increasing engagement across ECS organizations.',
-      details:
-        "Managed social media strategy and content creation to increase student engagement, and promoted inter-club events to improve participation and outreach across ECS organizations."
+        'Managed social media content and promoted inter-club events, increasing engagement across ECS organizations.'
     },
     {
       role: 'Undergraduate Researcher',
@@ -59,9 +48,7 @@
       start: '2025-06',
       end: '2025-08',
       blurb:
-        'Researched over a decade of Google and Meta stock data with peers and faculty mentors, using Python to model correlation and spread behavior.',
-      details:
-        'Conducted quantitative finance research on over a decade of Google and Meta stock data, working with peers and faculty mentors to model correlation, spread behavior, and cointegration in Python.'
+        'Researched over a decade of Google and Meta stock data with peers and faculty mentors, using Python to model correlation and spread behavior.'
     }
   ];
 
@@ -112,9 +99,7 @@
             <p class="mt-1 whitespace-nowrap text-[0.9375rem] font-medium text-[#1f1f1f]/60">
               {duration(item)}{#if !item.end}<span class="text-[#6f80dc]">&nbsp;· Present</span>{/if}
             </p>
-            <!-- only one of these shows: the fuller blurb once the cards are wide enough for it -->
-            <p class="mt-auto text-pretty pt-5 text-[0.9375rem] leading-relaxed text-[#1f1f1f]/70 min-[1400px]:hidden">{item.blurb}</p>
-            <p class="mt-auto hidden text-pretty pt-5 text-base leading-normal text-[#1f1f1f]/70 min-[1400px]:block">{item.details}</p>
+            <p class="mt-auto text-pretty pt-5 text-[0.9375rem] leading-relaxed text-[#1f1f1f]/70 min-[1400px]:text-base min-[1400px]:leading-normal">{item.blurb}</p>
           </li>
         {/each}
       </ol>

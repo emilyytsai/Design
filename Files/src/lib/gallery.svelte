@@ -75,8 +75,8 @@
       el?.focus({ preventScroll: true });
     }
 
-    // each column's position is driven from JS (not a CSS animation) so auto-scroll, the mouse wheel,
-    // and drag/swipe all move the same offset. offset wraps at half the track height, where the
+    // each column's position is driven from JS (not a CSS animation) so auto-scroll and drag/swipe
+    // move the same offset. the mouse wheel is left to the page. offset wraps at half the track height, where the
     // duplicated photos line up, so the column loops seamlessly
     type ColumnState = {
       offset: number;
@@ -109,15 +109,21 @@
     const RESUME_DELAY = 800;
     const DRAG_THRESHOLD = 5;
 
-    function handleWheel(e: WheelEvent, c: number) {
-      // sideways trackpad swipes aren't for the columns
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      const s = columnState[c];
-      const lines = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
-      s.offset += e.deltaY * lines;
-      s.velocity = 0;
-      s.idleUntil = performance.now() + RESUME_DELAY;
+    // touch screens: a normal swipe scrolls the page. pressing and holding for this long (ms) grabs the
+    // column instead, and then it can be swiped and flicked
+    const HOLD_MS = 300;
+    const HOLD_SLOP = 8; // px the finger can wander and still count as holding
+    let heldColumn = -1; // -1 = none
+    let holdTimer: ReturnType<typeof setTimeout>;
+
+    function releaseHold() {
+      clearTimeout(holdTimer);
+      heldColumn = -1;
+    }
+
+    // keeps the page still while a column is held, and the phone's long-press menu closed
+    function keepHold(e: Event, c: number) {
+      if (heldColumn === c && e.cancelable) e.preventDefault();
     }
 
     function handlePointerEnter(e: PointerEvent, c: number) {
@@ -133,6 +139,8 @@
       s.lastT = e.timeStamp;
       s.velocity = 0;
       s.idleUntil = Infinity;
+      releaseHold();
+      if (e.pointerType !== 'mouse') holdTimer = setTimeout(() => (heldColumn = c), HOLD_MS);
     }
 
     // the pointer is only captured once it has moved a few px, so a plain click still reaches the photo;
@@ -140,6 +148,11 @@
     function handlePointerMove(e: PointerEvent, c: number) {
       const s = columnState[c];
       if (!s.pointerDown) return;
+      if (e.pointerType !== 'mouse' && heldColumn !== c) {
+        // moved before the hold was up: it's a page scroll
+        if (Math.abs(e.clientY - s.startY) > HOLD_SLOP) clearTimeout(holdTimer);
+        return;
+      }
       if (!s.dragging) {
         if (Math.abs(e.clientY - s.startY) < DRAG_THRESHOLD) return;
         s.dragging = true;
@@ -157,6 +170,7 @@
     function handlePointerUp(e: PointerEvent, c: number) {
       const s = columnState[c];
       if (!s.pointerDown) return;
+      releaseHold();
       s.pointerDown = false;
       if (s.dragging) {
         s.dragging = false;
@@ -230,7 +244,10 @@
       }
 
       frame = requestAnimationFrame(step);
-      return () => cancelAnimationFrame(frame);
+      return () => {
+        cancelAnimationFrame(frame);
+        clearTimeout(holdTimer);
+      };
     });
   </script>
 
@@ -269,9 +286,11 @@
         {#each columns as column, c (`${columnCount}-${c}`)}
           <div
             class="masonry-column min-w-0 flex-1"
+            class:is-held={heldColumn === c}
             style={`--c: ${c}`}
             role="presentation"
-            on:wheel|nonpassive={(e) => handleWheel(e, c)}
+            on:touchmove|nonpassive={(e) => keepHold(e, c)}
+            on:contextmenu={(e) => keepHold(e, c)}
             on:pointerenter={(e) => handlePointerEnter(e, c)}
             on:pointerdown={(e) => handlePointerDown(e, c)}
             on:pointermove={(e) => handlePointerMove(e, c)}

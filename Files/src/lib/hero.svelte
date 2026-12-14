@@ -217,7 +217,7 @@
               x2="100%"
               y2="100%"
             >
-              <stop class="portrait-stop portrait-stop-1" offset="0%" stop-color="#b5c1ff" />
+              <stop class="portrait-stop portrait-stop-1" offset="0%" stop-color="#b9ccff" />
               <stop class="portrait-stop portrait-stop-2" offset="48%" stop-color="#d3caf8" />
               <stop class="portrait-stop portrait-stop-3" offset="100%" stop-color="#f9ddeb" />
             </linearGradient>

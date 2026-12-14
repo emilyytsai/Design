@@ -620,7 +620,7 @@ transform: scale(0.95);
    the negative delay is where in the loop it rests at first, a bit in, where there's more pink
    (0s = mostly periwinkle, -0.55s = the most pink) */
 .portrait-stop {
-  animation: 1.75s ease-in-out -0.5s infinite paused;
+  animation: 1.75s ease-in-out -0.95s infinite paused;
 }
 
 .portrait-stop-1 { animation-name: portrait-stop-1; }
@@ -632,7 +632,7 @@ transform: scale(0.95);
 }
 
 @keyframes portrait-stop-1 {
-  0%, 100% { stop-color: #b5c1ff; }
+  0%, 100% { stop-color: #b9ccff; }
   33% { stop-color: #d3caf8; }
   66% { stop-color: #f9ddeb; }
 }
@@ -640,12 +640,12 @@ transform: scale(0.95);
 @keyframes portrait-stop-2 {
   0%, 100% { stop-color: #d3caf8; }
   33% { stop-color: #f9ddeb; }
-  66% { stop-color: #b5c1ff; }
+  66% { stop-color: #b9ccff; }
 }
 
 @keyframes portrait-stop-3 {
   0%, 100% { stop-color: #f9ddeb; }
-  33% { stop-color: #b5c1ff; }
+  33% { stop-color: #b9ccff; }
   66% { stop-color: #d3caf8; }
 }
 
@@ -1084,11 +1084,18 @@ transform: scale(0.95);
   will-change: transform;
 }
 
-/* the column handles wheel and swipe itself, so touch gestures over it don't scroll the page */
+/* swiping over the photos scrolls the page. on touch screens, pressing and holding grabs the column (.is-held),
+   which shrinks a little to show it can be swiped now (gallery.svelte) */
 .masonry-column {
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: scale 0.25s ease;
+}
+
+.masonry-column.is-held {
+  scale: 0.96;
 }
 
 /* hovering the gallery dims every photo except the one under the cursor. mouse only: on touch screens
