@@ -16,7 +16,7 @@
   <span class="label-periwinkle label-script fade-in block w-fit mx-auto text-center text-[2.5rem] sm:text-[3rem]">Contact</span>
   <h4 use:scrollAssemble class="fade-in mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-[#1f1f1f] text-center">Let's create something together</h4>
 
-  <p class="text-base sm:text-lg lg:text-xl text-[#1f1f1f]/60 text-center py-2">
+  <p class="font-body text-base sm:text-lg text-[#1f1f1f]/60 text-center py-2">
     Feel free to reach out, I would love to connect!
   </p>
 

@@ -245,7 +245,7 @@
         Snapshots of my life
       </h4>
 
-      <p class="py-2 text-center text-base text-[#1f1f1f]/60 sm:text-lg lg:text-xl">
+      <p class="py-2 text-center font-body text-base text-[#1f1f1f]/60 sm:text-lg">
         A look into my leadership life + more!
       </p>
     </div>
