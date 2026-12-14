@@ -68,8 +68,8 @@
 <!-- extra: small personal bits as four standalone panels on the page, below the marquee divider.
      same width as the marquee and the panels above so all their edges line up -->
 <section id="extra" class="section-divider fade-in font-body relative z-20">
-  <!-- 4 cards: 2x2 on phones and tablets, 4 side by side on desktop. they start stacked in the
-       middle and unfold to their spots as the grid scrolls up (scrollUnfold) -->
+  <!-- 4 cards: 2x2 on phones and tablets, 4 side by side on desktop. they start stacked at the
+       top and unfold to their spots as the grid scrolls up (scrollUnfold) -->
   <div use:scrollUnfold class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
     {#each cards as card (card.title)}
       <!-- flex column so the photo can sit at the bottom and fill the space left under shorter lists -->
