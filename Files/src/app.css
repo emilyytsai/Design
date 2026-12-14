@@ -288,7 +288,7 @@ transform: scale(0.95);
    Product design portfolio: hero, bento grid, case study modal
    ============================================================ */
 
-/* playful sharp CTA button (hero) */
+/* playful CTA buttons (hero): pills with an offset shadow, like the contact icons and the gallery button */
 .cta-sharp {
   display: inline-flex;
   align-items: center;
@@ -297,7 +297,7 @@ transform: scale(0.95);
   padding: 0.85rem 1.75rem;
   font-weight: 700;
   font-size: 1rem;
-  border-radius: 0;
+  border-radius: 9999px;
   background: #1f1f1f;
   /* the contact panel's light grey */
   color: #efeff2;
@@ -325,7 +325,7 @@ transform: scale(0.95);
   padding: 0.85rem 1.75rem;
   font-weight: 700;
   font-size: 1rem;
-  border-radius: 0;
+  border-radius: 9999px;
   background: #ffffff;
   color: #1f1f1f;
   border: 2.5px solid #1f1f1f;
@@ -399,13 +399,14 @@ transform: scale(0.95);
   transform: translate(2px, 2px);
 }
 
-/* pink face (the gallery button), to go with the gallery label */
-.cta-sharp-outline.cta-rounded.cta-pink::after {
+/* white face with a pink shadow (the gallery button), to go with the gallery label */
+.cta-sharp-outline.cta-rounded.cta-pink::before {
   background: #f5dfec;
 }
 
+.cta-sharp-outline.cta-rounded.cta-pink::after,
 .cta-sharp-outline.cta-rounded.cta-pink:hover::after {
-  background: #f0d2e4;
+  background: #ffffff;
 }
 
 /* animated gradient text for the hero name, matching the photo border gradient */
@@ -474,7 +475,7 @@ transform: scale(0.95);
   50% { background-position: 100% 50%; }
 }
 
-/* hero role badge: on hover the pill gives a springy pop while the label slides up and out and a
+/* hero role badge: on hover the pill's sides spring in while the label slides up and out and a
    kaomoji rises in from below (same as the nav smile pill). the pill is a ::before that ignores the
    pointer, so the hover area is just the badge's own box and doesn't flicker.
    hover-in delays live on the :hover rules, hover-out delays on the base rules, so it reverses in order */
@@ -494,11 +495,10 @@ transform: scale(0.95);
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  border: 2px solid #1f1f1f;
   border-radius: 9999px;
   background: #dde1fb;
   transition:
-    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    inset 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 0.3s ease;
 }
 
@@ -521,8 +521,9 @@ transform: scale(0.95);
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
+/* the sides pull in around the kaomoji, which is much shorter than the label. higher % = narrower */
 .role-badge:hover::before {
-  transform: scale(0.94);
+  inset: 0 22%;
   background: #f8d9e7;
 }
 
@@ -540,7 +541,7 @@ transform: scale(0.95);
     transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s;
 }
 
-/* nav smile pill: same pop and swap as the role badge */
+/* nav smile pill: a springy pop, and the same swap as the role badge */
 .smile-pill {
   position: relative;
   isolation: isolate;
@@ -615,9 +616,11 @@ transform: scale(0.95);
 }
 
 /* hero portrait: the background gradient's colors flow through each other while hovered.
-   the animation is paused rather than removed on hover-out, so it holds instead of snapping back */
+   the animation is paused rather than removed on hover-out, so it holds instead of snapping back.
+   the negative delay is where in the loop it rests at first, a bit in, where there's more pink
+   (0s = mostly periwinkle, -0.55s = the most pink) */
 .portrait-stop {
-  animation: 1.75s ease-in-out infinite paused;
+  animation: 1.75s ease-in-out -0.5s infinite paused;
 }
 
 .portrait-stop-1 { animation-name: portrait-stop-1; }
@@ -1755,8 +1758,14 @@ transform: scale(0.95);
 /* the rounded CTA draws its face and border as a ::after layer, so keep the fill inside that border.
    it tucks slightly under the 2.5px border so no sliver of the face shows at the antialiased edge */
 .cta-rounded.slide-btn .slide-fill {
-  inset: 1.5px;
+  inset: 2px;
   border-radius: 9999px;
+}
+
+/* the hero's Resume button: the dark fill overlaps its dark border, so the white face doesn't show through
+   as a thin line between them */
+.cta-sharp-outline.slide-btn:not(.cta-rounded) .slide-fill {
+  inset: -1.5px;
 }
 
 /* small pill buttons (case study links). their rest color comes from a class rather than an inline

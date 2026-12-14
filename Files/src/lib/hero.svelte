@@ -293,32 +293,6 @@
 />
         </svg>
 
-        <!-- subtle outline -->
-        <svg
-          class="absolute -inset-8 h-[calc(100%+4rem)] w-[calc(100%+4rem)] sm:-inset-10 sm:h-[calc(100%+5rem)] sm:w-[calc(100%+5rem)] md:-inset-12 md:h-[calc(100%+6rem)] md:w-[calc(100%+6rem)] transition duration-500 ease-out group-hover:scale-[1.03]"
-          viewBox="0 0 500 500"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="
-              M 250 20
-              C 330 5, 425 35, 466 105
-              C 505 172, 481 262, 462 326
-              C 440 399, 386 465, 308 478
-              C 224 492, 133 474, 76 419
-              C 20 365, 18 280, 34 207
-              C 50 135, 82 76, 151 44
-              C 182 29, 216 25, 250 20
-              Z
-            "
-            fill="none"
-            stroke="#1f1f1f"
-            class="stroke-[2.25] sm:stroke-[2.5]"
-            vector-effect="non-scaling-stroke"
-          />
-        </svg>
-
         <!-- stars layer: scales from the same center as the blob on hover, so the stars ride out with
              its edge instead of just growing in place (the bob already carries them via bobLayer) -->
         <div class="pointer-events-none absolute inset-0 transition duration-500 ease-out group-hover:scale-[1.03]">

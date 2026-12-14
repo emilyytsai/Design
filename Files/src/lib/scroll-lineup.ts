@@ -33,7 +33,7 @@ const GAP = 0.1; // space between the slices, as a share of a slice's width
 const HEIGHT = 595; // the slices' height, in px...
 const MOST = 0.95; // ...but never more than this share of the screen left below the heading...
 const SLIMMEST = 7; // ...or this many times their width
-const PHONE_HEIGHT = 325; // their height on phones, in px (never more than both rows of cards together)
+const PHONE_HEIGHT = 420; // their height on phones, in px (never more than both rows of cards together)
 const ROUND = 0.2; // how round their corners are, as a share of their width
 
 // the pictures lighting up, in ms. it plays by itself just before the section pins, and the slices wait for it
