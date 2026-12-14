@@ -14,10 +14,10 @@
     '#e9d7e4', // emiroll
     '#b5b5b5', // HUG Atelier
     '#172857', // NodeBud
-    '#1c7d5c', // Oddinary Farm
-    '#D4ABD6', // Country Life Cafe
+    '#68A38F', // Oddinary Farm
+    '#CBADCC', // Country Life Cafe
     '#5b96a1', // Wave Rave
-    '#ab9fc6' // Out of This World Cafe
+    '#B7ABD1' // Out of This World Cafe
   ];
 
   let active: CaseStudy | null = null;
