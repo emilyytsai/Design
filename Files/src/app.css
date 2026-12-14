@@ -399,6 +399,15 @@ transform: scale(0.95);
   transform: translate(2px, 2px);
 }
 
+/* pink face (the gallery button), to go with the gallery label */
+.cta-sharp-outline.cta-rounded.cta-pink::after {
+  background: #f5dfec;
+}
+
+.cta-sharp-outline.cta-rounded.cta-pink:hover::after {
+  background: #f0d2e4;
+}
+
 /* animated gradient text for the hero name, matching the photo border gradient */
 .name-gradient {
   /* italic glyphs overhang their box; pad so background-clip: text still paints the overhang */
@@ -1911,8 +1920,10 @@ transform: scale(0.95);
   }
 }
 
+/* pan-y: the browser keeps up/down scrolling, sideways swipes go to scroll-deal.ts */
 .is-dealt .deal-pin {
   position: sticky;
+  touch-action: pan-y pinch-zoom;
 }
 
 .is-dealt .deal-row {

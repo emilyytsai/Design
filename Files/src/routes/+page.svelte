@@ -7,6 +7,7 @@
   import { page } from '$app/stores';
   import ProjectsBento from '$lib/projects-bento.svelte';
   import Contact from '$lib/contact.svelte';
+  import { scrollHold } from '$lib/scroll-hold';
   import Extra from '$lib/extra.svelte';
   import Marquee from '$lib/marquee.svelte';
   import Gallery from '$lib/gallery.svelte';
@@ -199,8 +200,8 @@
     { id: 'home', label: 'Home' },
     { id: 'projects', label: 'Projects' },
     { id: 'experience', label: 'Experience' },
-    { id: 'gallery', label: 'Gallery' },
     { id: 'contact', label: 'Contact' },
+    { id: 'gallery', label: 'Gallery' },
     { id: 'extra', label: 'Extra' }
   ];
 
@@ -463,8 +464,8 @@
       <a href="#home" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Home</a>
       <a href="#projects" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Projects</a>
       <a href="#experience" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Experience</a>
-      <a href="#gallery" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Gallery</a>
       <a href="#contact" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Contact</a>
+      <a href="#gallery" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Gallery</a>
       <a href="#extra" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Extra</a>
     </div>
   </div>
@@ -479,16 +480,18 @@
 <!-- experience (title on the white page, a deck of cards that slides out into a row as you scroll) -->
 <Experience />
 
+<!-- contact: a floating light grey panel. it's light, so it isn't marked data-nav-dark and the side
+     nav keeps its dark ink over it. it holds in the middle of the screen for a bit of scrolling (scrollHold) -->
+<div id="contact" use:scrollHold class="mt-8 w-full sm:mt-12">
+  <div class="dark-panel panel-plum pt-14 pb-12 sm:pt-20 sm:pb-[4.5rem]">
+    <Contact />
+  </div>
+</div>
+
 <!-- gallery (light surface, matches the hero) -->
 <Gallery />
 
-<!-- contact: a floating light grey panel. it's light, so it isn't marked data-nav-dark and the side
-     nav keeps its dark ink over it -->
-<div class="dark-panel panel-plum pt-10 pb-8 sm:pt-14 sm:pb-12">
-    <Contact />
-</div>
-
-<!-- divider between contact and extra: the "EXTRA ★" marquee bar, on the white page below the contact panel -->
+<!-- divider between gallery and extra: the "EXTRA ★" marquee bar, on the white page below the photos -->
 <div class="section-divider mt-12 mb-5 sm:mt-14 sm:mb-7 lg:mt-16 lg:mb-8">
   <Marquee />
 </div>

@@ -236,8 +236,8 @@
 
   <svelte:window bind:innerWidth />
 
-  <!-- white page section between the floating dark panels -->
-  <section id="gallery" class="relative z-20 w-full pt-10 pb-16 sm:pt-14 sm:pb-20" style="background-color: #ffffff;">
+  <!-- white page section between the contact panel and extra -->
+  <section id="gallery" class="relative z-20 w-full pt-10 pb-8 sm:pt-14 sm:pb-12" style="background-color: #ffffff;">
 
     <div class="fade-in font-body mx-auto w-full max-w-2xl px-4 py-10 sm:space-y-3 lg:max-w-5xl lg:space-y-5">
       <span class="label-pink label-script block w-fit mx-auto text-center text-[2.5rem] sm:text-[3rem]">Gallery</span>
@@ -295,8 +295,8 @@
         href="https://www.emiroll.dev/gallery"
         target="_blank"
         rel="noopener noreferrer"
-        class="cta-sharp-outline cta-rounded"
-        fill="#b5c1ff"
+        class="cta-sharp-outline cta-rounded cta-pink"
+        fill="#e3b3d3"
         onFill="#1f1f1f"
         style="font-weight: 500"
       >

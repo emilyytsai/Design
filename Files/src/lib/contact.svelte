@@ -11,8 +11,8 @@
   ];
 </script>
 
-<!-- contact -->
-<section id="contact" class="fade-in font-body relative z-20 w-full max-w-2xl lg:max-w-5xl mx-auto px-4 py-6 space-y-1 sm:space-y-3 lg:space-y-5 sm:mt-2">
+<!-- contact (the #contact link target is the wrapper in +page.svelte) -->
+<section class="fade-in font-body relative z-20 w-full max-w-2xl lg:max-w-5xl mx-auto px-4 py-6 space-y-1 sm:space-y-3 lg:space-y-5 sm:mt-2">
   <span class="label-periwinkle label-script fade-in block w-fit mx-auto text-center text-[2.5rem] sm:text-[3rem]">Contact</span>
   <h4 use:scrollAssemble class="fade-in mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-[#1f1f1f] text-center">Let's create something together</h4>
 
