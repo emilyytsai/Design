@@ -280,11 +280,38 @@
   // shown in search results and link previews (svelte:head below)
   const description =
     'Product Designer & UI/UX Designer ★';
+
+  // tells search engines which picture to show beside the result (static/thumbnail.jpg). link previews
+  // use preview.png instead, through og:image below
+  $: searchData = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: `${$page.url.origin}/`,
+    name: "Emily Tsai's Portfolio",
+    description,
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: `${$page.url.origin}/thumbnail.jpg`,
+      width: 2160,
+      height: 2160
+    },
+    mainEntity: {
+      '@type': 'Person',
+      name: 'Emily Tsai',
+      url: `${$page.url.origin}/`,
+      image: `${$page.url.origin}/thumbnail.jpg`
+    }
+  }).replace(/</g, '\\u003c');
 </script>
 
 <svelte:head>
   <title>Emily Tsai's Portfolio</title>
   <meta name="description" content={description} />
+
+  <!-- search result thumbnail -->
+  <meta name="robots" content="max-image-preview:large" />
+  <meta name="thumbnail" content="{$page.url.origin}/thumbnail.jpg" />
+  {@html `<script type="application/ld+json">${searchData}</${'script'}>`}
 
   <!-- link previews the image needs a full URL, so it's built from whatever domain the page is on -->
   <meta property="og:type" content="website" />
