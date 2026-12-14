@@ -124,7 +124,7 @@
     type="button"
     on:click={close}
     aria-label="Close photo"
-    class="cs-close absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-black/50 text-lg text-white backdrop-blur-md transition hover:border-white/60 sm:right-4 sm:top-4"
+    class="cs-close absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-black/50 text-lg text-white backdrop-blur-md sm:right-4 sm:top-4"
     class:is-visible={phase === 'open'}
   >
     <!-- drawn x instead of the &times; glyph, which sits low in the circle because of the font -->

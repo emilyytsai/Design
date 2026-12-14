@@ -30,8 +30,10 @@ const PINNED = 0.9;
 
 // the row
 const GAP = 0.1; // space between the slices, as a share of a slice's width
-const HEIGHT = 0.88; // the slices' height, as a share of the screen left below the heading...
-const SLIMMEST = 6.5; // ...but never more than this many times their width
+const HEIGHT = 595; // the slices' height, in px...
+const MOST = 0.95; // ...but never more than this share of the screen left below the heading...
+const SLIMMEST = 7; // ...or this many times their width
+const PHONE_HEIGHT = 325; // their height on phones, in px (never more than both rows of cards together)
 const ROUND = 0.2; // how round their corners are, as a share of their width
 
 // the pictures lighting up, in ms. it plays by itself just before the section pins, and the slices wait for it
@@ -231,7 +233,10 @@ export function scrollLineup(node: HTMLElement) {
     const padTop = parseFloat(css.paddingTop);
     const width = grid.clientWidth - padLeft - parseFloat(css.paddingRight);
     const w = width / (cards.length + GAP * (cards.length - 1));
-    const h = Math.min((screen - pinTop - gridTop - padTop) * HEIGHT, w * SLIMMEST);
+    const rows = Math.max(...homes.map((home) => home.y + home.h)) - padTop;
+    const h = phone.matches
+      ? Math.min(rows, PHONE_HEIGHT)
+      : Math.min(HEIGHT, (screen - pinTop - gridTop - padTop) * MOST, w * SLIMMEST);
     // slices that end up in the same grid row stand together, so they drop as a group. on phones the cards fill
     // two rows column by column, and in plain card order every other slice would drop, in a zigzag
     const order = cards.map((_, i) => i).sort((a, b) => homes[a].y - homes[b].y || homes[a].x - homes[b].x);

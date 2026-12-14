@@ -299,7 +299,7 @@
     type="button"
     on:click={close}
     aria-label="Close case study"
-    class="cs-close absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-[#f4ebf2]/20 bg-[#1f1f1f]/70 text-xl text-[#f4ebf2] backdrop-blur-md transition hover:border-[#f4ebf2]/50 sm:right-6 sm:top-6"
+    class="cs-close absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-[#1f1f1f]/70 text-xl text-[#f4ebf2] backdrop-blur-md sm:right-6 sm:top-6"
     class:is-visible={showClose && phase !== 'closing'}
   >
     <!-- drawn x instead of the &times; glyph, which sits low in the circle because of the font -->
