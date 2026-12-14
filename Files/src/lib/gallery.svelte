@@ -271,7 +271,7 @@
                 <button
                   type="button"
                   on:click={(e) => open(image, e)}
-                  class="masonry-item relative mb-3 block w-full overflow-hidden rounded-2xl border border-black/10 bg-[#efeff2] sm:mb-4 {image.aspect}"
+                  class="masonry-item relative mb-3 block w-full overflow-hidden rounded-2xl bg-[#efeff2] sm:mb-4 {image.aspect}"
                 >
                   <img
                     src={image.src}

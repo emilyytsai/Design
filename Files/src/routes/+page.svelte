@@ -457,7 +457,7 @@
   <div class="xl:hidden fixed top-[80px] left-4 right-4 sm:left-auto sm:w-72 z-40 overflow-hidden">
     <div
       class="bg-[#1f1f1f]/90 text-[#f4ebf2] backdrop-blur-md flex flex-col items-center
-             py-8 space-y-6 text-xl font-display font-medium rounded-3xl border-2 border-[#f4ebf2]/30 shadow-lg"
+             py-8 space-y-6 text-xl font-display font-medium rounded-3xl shadow-lg"
       in:slide={{ duration: 200 }}
       out:slide={{ duration: 200 }}
     >
@@ -483,7 +483,7 @@
 <!-- contact: a floating light grey panel. it's light, so it isn't marked data-nav-dark and the side
      nav keeps its dark ink over it. it holds in the middle of the screen for a bit of scrolling (scrollHold) -->
 <div id="contact" use:scrollHold class="mt-8 w-full sm:mt-12">
-  <div class="dark-panel panel-plum pt-14 pb-12 sm:pt-20 sm:pb-[4.5rem]">
+  <div class="dark-panel panel-plum relative pt-14 pb-12 sm:pt-20 sm:pb-[4.5rem]">
     <Contact />
   </div>
 </div>

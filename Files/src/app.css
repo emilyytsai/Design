@@ -665,9 +665,9 @@ transform: scale(0.95);
   position: relative;
   border-radius: 1.5rem;
   overflow: hidden;
-  background: #efe6ec;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, opacity 0.45s ease;
+  /* the panel's own color: a lighter one shows as a thin line around the rounded edges */
+  background: #1f1f1f;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.45s ease;
 }
 
 /* mouse only: a tap leaves a sticky :hover on touch screens, and the lift would get clipped by the
@@ -675,7 +675,6 @@ transform: scale(0.95);
 @media (hover: hover) and (pointer: fine) {
   .bento-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(0, 0, 0, 0.15);
     box-shadow: 0 20px 45px -15px rgba(80, 40, 60, 0.35);
   }
 
@@ -750,8 +749,8 @@ transform: scale(0.95);
 
 .bento-card .tech-tag,
 .cs-shell .tech-tag {
-  background: rgba(244, 235, 242, 0.1);
-  border-color: rgba(244, 235, 242, 0.22);
+  background: rgba(244, 235, 242, 0.16);
+  border-color: transparent;
   color: rgba(244, 235, 242, 0.85);
 }
 
@@ -863,7 +862,6 @@ transform: scale(0.95);
   z-index: 61;
   overflow: hidden;
   background: #1f1f1f;
-  border: 1px solid rgba(244, 235, 242, 0.12);
   box-shadow: 0 40px 100px -20px rgba(31, 31, 31, 0.45);
   /* keep the rounded corners clipped cleanly while the size animates */
   -webkit-mask-image: -webkit-radial-gradient(white, black);
