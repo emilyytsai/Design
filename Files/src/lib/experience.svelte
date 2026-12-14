@@ -1,16 +1,16 @@
-<!-- experience: the heading, with a star timeline on a light panel below it -->
+<!-- experience: the heading, with a deck of cards below it that slides out into a row as you scroll -->
 <script lang="ts">
   import { scrollAssemble } from './scroll-assemble';
-  import { scrollTimeline } from './scroll-timeline';
+  import { scrollDeal } from './scroll-deal';
 
   type Experience = {
     role: string;
     org: string;
     start: string;
     end?: string;
-    /** the short version, for phones and tablets */
+    /** the short version, for narrow cards (below 1400px) */
     blurb: string;
-    /** the fuller version, for desktop (lg+) */
+    /** the fuller version, for 1400px and up */
     details: string;
   };
 
@@ -21,9 +21,9 @@
       org: 'DoorDash',
       start: '2026-08',
       blurb:
-        'Planning and running student-facing events and activations from start to finish, adapting each one to audience feedback.',
+        'Representing DoorDash as a campus brand ambassador, planning and running student-facing events and adapting to audience feedback.',
       details:
-        'Managing student-facing events from planning through execution, adapting to audience feedback, and representing DoorDash as a campus brand ambassador to increase product awareness.'
+        'Managing student-facing events and activations from planning through execution, adapting each one to audience feedback, and representing DoorDash as a campus brand ambassador to increase product awareness.'
     },
     {
       role: 'President',
@@ -41,7 +41,7 @@
       blurb:
         'Helping 150+ students build technical skills through workshops, networking events, and semester-long open source projects.',
       details:
-        'Helping 150+ students build technical skills through workshops, networking events, and mentorship, and leading open source project teams through Git-based workflows and code reviews.'
+        'Helping 150+ students build technical skills through workshops, networking events, and mentorship, and leading open source teams through Git workflows and code reviews.'
     },
     {
       role: 'Social Media Coordinator',
@@ -49,19 +49,30 @@
       start: '2025-06',
       end: '2026-05',
       blurb:
-        'Managed social media strategy and content, increasing engagement and student participation across ECS organizations.',
+        'Managed social media content and promoted inter-club events, increasing engagement across ECS organizations.',
       details:
-        'Managed social media strategy and content to increase engagement, and promoted inter-club events to improve participation across ECS organizations.'
+        "Managed social media strategy and content creation to increase student engagement, and promoted inter-club events to improve participation and outreach across ECS organizations."
     },
     {
-      role: 'Researcher',
+      role: 'Undergraduate Researcher',
       org: 'CIC-PCUBED Research Program',
       start: '2025-06',
       end: '2025-08',
-      blurb: 'Analyzed over a decade of Google and Meta stock data using Python and statistical modeling.',
+      blurb:
+        'Researched over a decade of Google and Meta stock data with peers and faculty mentors, using Python to model correlation and spread behavior.',
       details:
-        'Analyzed over a decade of Google and Meta stock data with peers and faculty mentors, using Python and statistical modeling to study correlation, spread behavior, and cointegration.'
+        'Conducted quantitative finance research on over a decade of Google and Meta stock data, working with peers and faculty mentors to model correlation, spread behavior, and cointegration in Python.'
     }
+  ];
+
+  // where each card's star sits: half off a different edge every time, like a sticker, so it never covers
+  // the text. in card order; --tilt is its angle
+  const starSpots = [
+    'top: -0.68rem; right: 1.5rem; --tilt: 14deg',
+    'bottom: -0.68rem; left: 1.75rem; --tilt: -12deg',
+    'top: 44%; right: -0.68rem; --tilt: 22deg',
+    'top: -0.85rem; left: 36%; --tilt: -18deg',
+    'bottom: -0.68rem; right: 2.25rem; --tilt: 8deg'
   ];
 
   // how long it lasted, counting both the first and last month (the way LinkedIn does). ongoing ones
@@ -79,36 +90,34 @@
   }
 </script>
 
-<section id="experience" class="relative z-20 w-full bg-white pb-2 pt-14 sm:pt-20">
-  <div class="fade-in mx-auto max-w-3xl px-4 text-center">
-    <span class="label-periwinkle label-script inline-block text-[2.5rem] sm:text-[3rem]">Experience</span>
-    <h4 use:scrollAssemble class="mt-3 font-display text-3xl font-semibold text-[#1f1f1f] sm:text-4xl md:text-5xl">
-      Leading & building community
-    </h4>
-    <p class="mt-3 font-body text-base text-[#1f1f1f]/60 sm:text-lg">My leadership and work so far!</p>
-  </div>
+<section id="experience" class="relative z-20 w-full bg-white pb-6 pt-14 sm:pt-20">
+  <div use:scrollDeal class="deal">
+    <!-- everything in here stays on screen while the cards slide out -->
+    <div class="deal-pin">
+      <div class="fade-in mx-auto max-w-3xl px-4 text-center">
+        <span class="label-periwinkle label-script inline-block text-[2.5rem] sm:text-[3rem]">Experience</span>
+        <h4 use:scrollAssemble class="mt-3 font-display text-3xl font-semibold text-[#1f1f1f] sm:text-4xl md:text-5xl">
+          Leading & building community
+        </h4>
+        <p class="mt-3 font-body text-base text-[#1f1f1f]/60 sm:text-lg">My leadership and work so far!</p>
+      </div>
 
-  <!-- .section-divider: as wide as the projects and contact panels, so their edges line up -->
-  <div class="section-divider fade-in mt-8 rounded-[1.75rem] bg-[#efeffa] px-5 py-8 sm:mt-10 sm:rounded-[2.25rem] sm:p-10 lg:rounded-[2.75rem] xl:px-14">
-    <ol use:scrollTimeline class="timeline font-body">
-      {#each experiences as item (item.role + item.org)}
-        <li class="timeline-item">
-          <span class="timeline-star" aria-hidden="true">★</span>
-          <!-- phones: one column. sm+: the length sits on the right. lg+: the role goes
-               under the organization. 1400px+: three columns, with the blurb in
-               the middle beside the role and organization, so each row stays short -->
-          <div class="timeline-body grid sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-x-4 min-[1400px]:grid-cols-[33rem_minmax(0,1fr)_9.5rem] min-[1400px]:grid-rows-[auto_1fr] min-[1400px]:gap-x-20 min-[1536px]:gap-x-28">
-            <p data-roll class="text-[0.9375rem] font-medium text-[#1f1f1f]/70 sm:text-[1.09375rem] lg:col-start-1 lg:row-start-2">{item.role}</p>
-            <h5 data-roll class="font-display text-lg leading-tight text-[#1f1f1f] sm:col-span-2 sm:row-start-2 sm:text-2xl lg:col-span-1 lg:row-start-1 lg:text-[1.625rem]">{item.org}</h5>
-            <p data-roll="whole" class="max-sm:-mt-1 whitespace-nowrap text-[0.9375rem] sm:text-[1.09375rem] lg:text-[0.9375rem] font-medium text-[#1f1f1f]/60 sm:text-right lg:col-start-2 lg:row-start-1 min-[1400px]:col-start-3">
+      <!-- .section-divider: as wide as the projects and contact panels, so their edges line up -->
+      <ol class="deal-row section-divider mt-8 font-body sm:mt-10">
+        {#each experiences as item, i (item.role + item.org)}
+          <li class="deal-card">
+            <span class="deal-star" style={starSpots[i % starSpots.length]} aria-hidden="true">★</span>
+            <h5 class="text-balance font-display text-2xl leading-[1.15] text-[#1f1f1f] min-[1400px]:text-[1.625rem]">{item.org}</h5>
+            <p class="mt-1.5 text-base font-medium leading-snug text-[#1f1f1f]/70 min-[1400px]:text-[1.0625rem]">{item.role}</p>
+            <p class="mt-1 whitespace-nowrap text-[0.9375rem] font-medium text-[#1f1f1f]/60">
               {duration(item)}{#if !item.end}<span class="text-[#6f80dc]">&nbsp;· Present</span>{/if}
             </p>
-            <!-- only one of these shows: the short blurb below lg, the fuller one on desktop -->
-            <p data-roll class="mt-1 text-pretty text-[0.859375rem] sm:text-[0.9375rem] leading-relaxed text-[#1f1f1f]/70 sm:col-span-2 lg:hidden">{item.blurb}</p>
-            <p data-roll class="mt-1.5 hidden text-pretty pr-40 lg:block min-[1400px]:pr-0 text-base leading-relaxed text-[#1f1f1f]/70 col-span-2 min-[1400px]:col-span-1 min-[1400px]:col-start-2 min-[1400px]:row-span-2 min-[1400px]:row-start-1 min-[1400px]:self-start min-[1400px]:leading-normal">{item.details}</p>
-          </div>
-        </li>
-      {/each}
-    </ol>
+            <!-- only one of these shows: the fuller blurb once the cards are wide enough for it -->
+            <p class="mt-auto text-pretty pt-5 text-[0.9375rem] leading-relaxed text-[#1f1f1f]/70 min-[1400px]:hidden">{item.blurb}</p>
+            <p class="mt-auto hidden text-pretty pt-5 text-base leading-normal text-[#1f1f1f]/70 min-[1400px]:block">{item.details}</p>
+          </li>
+        {/each}
+      </ol>
+    </div>
   </div>
 </section>

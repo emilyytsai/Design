@@ -11,6 +11,12 @@ html, body {
   background-color: #ffffff;
 }
 
+/* clip, not hidden: hidden would turn body into its own scroll area, and position: sticky (the experience
+   cards) wouldn't work */
+body {
+  overflow-x: clip;
+}
+
 /* scrolling bar stuff */
 pre {
   scrollbar-width: thin;
@@ -1881,194 +1887,73 @@ transform: scale(0.95);
   .hero-star { animation: none; }
 }
 
-/* experience timeline (experience.svelte): a periwinkle-to-pink line with a star at each role. the star
-   does one spin when its row is hovered, like the hero stars */
-.timeline {
-  --star: 1.5rem;
-  --star-top: 0rem;
-  /* the panel's color (experience.svelte), for the gaps around the stars */
-  --panel: #efeffa;
-  /* no grey flash when a row is tapped to spin its star */
+/* experience cards (experience.svelte): a row to swipe through until scroll-deal.ts adds .is-dealt, then the
+   section pins while the cards slide out of a tilted deck into that row */
+.deal-row {
+  --gap: 0.75rem;
+  --card-width: min(17rem, 78vw);
+  /* no grey flash when a card is tapped to spin its star */
   -webkit-tap-highlight-color: transparent;
   position: relative;
-  display: grid;
-  gap: 3.50rem;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* room for the stars that stick out of the cards, which a scrolling row would cut off */
+  padding-block: 1rem;
 }
 
-/* more room between experiences on anything bigger than a phone */
-@media (min-width: 640px) {
-  .timeline {
-    gap: 4.50rem;
-  }
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  top: calc(var(--star-top) + var(--star) / 2);
-  bottom: 0;
-  left: calc(var(--star) / 2 - 1px);
-  width: 2px;
-  background: linear-gradient(to bottom, #98aafa, #e3b3d3);
-}
-
-.timeline-item {
-  position: relative;
-  padding-left: calc(var(--star) + 1rem);
-}
-
-/* lg+: the organization comes first there, so the star drops to sit level with its bigger text */
+/* lg+: five across, as long as that leaves them wide enough to read */
 @media (min-width: 1024px) {
-  .timeline {
-    --star-top: 0.25rem;
+  .deal-row {
+    --gap: 1rem;
+    --card-width: max(13.75rem, (100% - 4 * var(--gap)) / 5);
   }
 }
 
-/* the line ends at the last star: cover what's left of it below */
-.timeline-item:last-child::before {
-  content: '';
-  position: absolute;
-  top: calc(var(--star-top) + var(--star) / 2);
-  bottom: 0;
-  left: 0;
-  width: var(--star);
-  background: var(--panel);
+.is-dealt .deal-pin {
+  position: sticky;
 }
 
-/* a plain ★ character, like the other list stars. its round background, in the panel's color, leaves a small gap
-   between the star and the line */
-.timeline-star {
+.is-dealt .deal-row {
+  overflow: visible;
+  padding-block: 0;
+}
+
+.deal-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--card-width);
+  flex-direction: column;
+  min-height: 20rem;
+  padding: 1.25rem 1.25rem 1.4rem;
+  border-radius: 1.75rem;
+  background: #efeffa;
+}
+
+/* a plain ★ character, like the other list stars, in a different spot on each card (starSpots in
+   experience.svelte). it does one spin when its card is hovered */
+.deal-star {
   position: absolute;
-  top: var(--star-top);
-  left: 0;
   display: grid;
   place-items: center;
-  width: var(--star);
-  height: var(--star);
-  background: radial-gradient(circle, var(--panel) 0.6rem, transparent 0.63rem);
+  width: 1.75rem;
+  height: 1.75rem;
   color: #1f1f1f;
-  font-size: 1.25rem;
+  font-size: 1.75rem;
   line-height: 1;
-  rotate: 12deg;
+  rotate: var(--tilt, 12deg);
+  pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .timeline-star {
+  .deal-star {
     transition: rotate 0.9s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
-  .timeline-item:hover .timeline-star {
-    rotate: 372deg;
+  .deal-card:hover .deal-star {
+    rotate: calc(var(--tilt, 12deg) + 360deg);
   }
-}
-
-/* scroll-driven state (scroll-timeline.ts adds .is-scroll-driven; without it the timeline shows in full).
-   the line becomes a pale track with the gradient filling down it (--fill, 0 to 1) */
-.timeline.is-scroll-driven::before {
-  bottom: auto;
-  height: var(--track);
-  background: #d9daf0;
-}
-
-.timeline.is-scroll-driven::after {
-  content: '';
-  position: absolute;
-  top: calc(var(--star-top) + var(--star) / 2);
-  left: calc(var(--star) / 2 - 1px);
-  width: 2px;
-  height: var(--track);
-  background: linear-gradient(to bottom, #98aafa, #e3b3d3);
-  clip-path: inset(0 0 calc((1 - var(--fill, 0)) * 100%) 0);
-}
-
-.is-scroll-driven .timeline-item:last-child::before {
-  content: none;
-}
-
-/* stars: pale until the line reaches them, then ink. the current one turns periwinkle with a soft halo */
-.is-scroll-driven .timeline-star {
-  z-index: 1;
-  color: #c3c6e6;
-  transition:
-    color 0.4s ease,
-    rotate 0.9s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-.is-scroll-driven .is-reached .timeline-star {
-  color: #1f1f1f;
-}
-
-.is-scroll-driven .is-active .timeline-star {
-  color: #6f80dc;
-}
-
-/* ::before opens a wider gap in the line (a circle in the panel's color), ::after is the halo inside it, so the
-   line stops just short of the halo on both sides */
-.is-scroll-driven .timeline-star::before,
-.is-scroll-driven .timeline-star::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  scale: 0.5;
-  transition:
-    opacity 0.4s ease,
-    scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.is-scroll-driven .timeline-star::before {
-  inset: -0.45rem;
-  background: var(--panel);
-}
-
-.is-scroll-driven .timeline-star::after {
-  inset: -0.2rem;
-  background: rgba(152, 170, 250, 0.28);
-  opacity: 0;
-}
-
-.is-scroll-driven .is-active .timeline-star::before,
-.is-scroll-driven .is-active .timeline-star::after {
-  opacity: 1;
-  scale: 1;
-}
-
-/* rows not reached yet are faded */
-.is-scroll-driven .timeline-body {
-  opacity: 0.3;
-  transition: opacity 0.5s ease;
-}
-
-.is-scroll-driven .is-reached .timeline-body {
-  opacity: 1;
-}
-
-/* text roll-in: each line sits in a clipped wrapper and rolls up from below its bottom edge, one after
-   another. the padding (cancelled by the margins) keeps letters like g and y from being clipped */
-.roll-line {
-  display: block;
-  overflow: hidden;
-  white-space: nowrap;
-  padding-block: 0.2em;
-  margin-top: -0.4em;
-}
-
-.roll-line:first-child {
-  margin-top: -0.2em;
-}
-
-.roll-line:last-child {
-  margin-bottom: -0.2em;
-}
-
-.roll-inner {
-  display: block;
-  translate: 0 130%;
-}
-
-.is-rolled .roll-inner {
-  translate: 0 0;
-  transition: translate 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--line, 0) * 90ms);
 }
 
 /* extra section: the side nav highlight uses the gallery colors run the other way, like contact */

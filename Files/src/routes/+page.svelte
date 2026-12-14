@@ -476,7 +476,7 @@
 <!-- projects (bento grid) -->
 <ProjectsBento />
 
-<!-- experience (title on the white page, star timeline on a light panel) -->
+<!-- experience (title on the white page, a deck of cards that slides out into a row as you scroll) -->
 <Experience />
 
 <!-- gallery (light surface, matches the hero) -->
