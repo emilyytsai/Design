@@ -1987,11 +1987,26 @@ transform: scale(0.95);
   padding-block: 1rem;
 }
 
-/* lg+: five across, as long as that leaves them wide enough to read */
+/* sm+: wide enough for the photo to sit to the right of the text */
+@media (min-width: 640px) {
+  .deal-row {
+    --card-width: min(28rem, 85vw);
+  }
+}
+
+/* lg+: the cards wrap onto rows, two across, then three across from xl. a short last row is centered */
 @media (min-width: 1024px) {
   .deal-row {
     --gap: 1rem;
-    --card-width: max(13.75rem, (100% - 4 * var(--gap)) / 5);
+    --card-width: calc((100% - var(--gap)) / 2);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1280px) {
+  .deal-row {
+    --card-width: calc((100% - 2 * var(--gap)) / 3);
   }
 }
 
@@ -2033,6 +2048,53 @@ transform: scale(0.95);
   padding: 1.25rem 1.25rem 1.4rem;
   border-radius: 1.75rem;
   background: #efeffa;
+}
+
+.deal-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* the card's photo: on phones a banner above the text, from sm a column to the right of it */
+.deal-photo {
+  position: relative;
+  order: -1;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: #dfe0f5;
+}
+
+.deal-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 640px) {
+  .deal-card {
+    display: grid;
+    grid-template-columns: 14.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .deal-photo {
+    order: 0;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+}
+
+/* text keeps about the width it had before the photos; the photo takes the rest */
+@media (min-width: 1024px) {
+  .deal-card {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    min-height: 17rem;
+  }
 }
 
 /* a plain ★ character, like the other list stars, in a different spot on each card (starSpots in

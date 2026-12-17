@@ -9,6 +9,10 @@
     start: string;
     end?: string;
     blurb: string;
+    photo: string;
+    alt: string;
+    // which part of the photo stays in view when it's cropped (css object-position)
+    focus?: string;
   };
 
   // most recent first
@@ -18,21 +22,28 @@
       org: 'DoorDash',
       start: '2026-08',
       blurb:
-        'Representing DoorDash as a campus brand ambassador, planning and running student-facing events and adapting to audience feedback.'
+        'Representing DoorDash as a campus brand ambassador, planning and running student-facing events and adapting to audience feedback.',
+      photo: '/experience-1.jpg',
+      alt: 'Doordash tabling event',
+      focus: '50% 40%'
     },
     {
       role: 'President',
       org: 'Video Game Development Club (VGDC)',
       start: '2025-10',
       blurb:
-        'Leading strategy, events, and cross-team collaboration for 100+ members, with hands-on workshops on Unity, C#, and game architecture.'
+        'Leading strategy, events, and cross-team collaboration for 100+ members, with hands-on workshops on Unity, C#, and game architecture.',
+      photo: '/experience-2.jpg',
+      alt: 'VGDC Fall 2026 Demo Day'
     },
     {
       role: 'Co-Leader, Board Officer',
       org: 'Association for Computing Machinery (ACM)',
       start: '2025-06',
       blurb:
-        'Helping 150+ students build technical skills through workshops, networking events, and semester-long open source projects.'
+        'Helping 150+ students build technical skills through workshops, networking events, and semester-long open source projects.',
+      photo: '/experience-3.jpg',
+      alt: 'ACM Bowling Social'
     },
     {
       role: 'Social Media Coordinator',
@@ -40,7 +51,10 @@
       start: '2025-06',
       end: '2026-05',
       blurb:
-        'Managed social media content and promoted inter-club events, increasing engagement across ECS organizations.'
+        'Managed social media content and promoted inter-club events, increasing engagement across ECS organizations.',
+      photo: '/experience-4.jpg',
+      alt: 'ECS ICC Welcome Day',
+      focus: '50% 55%'
     },
     {
       role: 'Undergraduate Researcher',
@@ -48,7 +62,10 @@
       start: '2025-06',
       end: '2025-08',
       blurb:
-        'Researched over a decade of Google and Meta stock data with peers and faculty mentors, using Python to model correlation and spread behavior.'
+        'Researched over a decade of Google and Meta stock data with peers and faculty mentors, using Python to model correlation and spread behavior.',
+      photo: '/experience-5.jpg',
+      alt: 'CIC-PCUBED Showcase day',
+      focus: '50% 30%'
     }
   ];
 
@@ -94,12 +111,17 @@
         {#each experiences as item, i (item.role + item.org)}
           <li class="deal-card">
             <span class="deal-star" style={starSpots[i % starSpots.length]} aria-hidden="true">★</span>
+            <div class="deal-text">
             <h5 class="text-balance font-display text-2xl leading-[1.15] text-[#1f1f1f] min-[1400px]:text-[1.625rem]">{item.org}</h5>
             <p class="mt-1.5 text-base font-medium leading-snug text-[#1f1f1f]/70 min-[1400px]:text-[1.0625rem]">{item.role}</p>
             <p class="mt-1 whitespace-nowrap text-[0.9375rem] font-medium text-[#1f1f1f]/60">
               {duration(item)}{#if !item.end}<span class="text-[#6f80dc]">&nbsp;· Present</span>{/if}
             </p>
             <p class="mt-auto text-pretty pt-5 text-[0.9375rem] leading-relaxed text-[#1f1f1f]/70 min-[1400px]:text-base min-[1400px]:leading-normal">{item.blurb}</p>
+            </div>
+            <div class="deal-photo">
+              <img src={item.photo} alt={item.alt} loading="lazy" decoding="async" style:object-position={item.focus} />
+            </div>
           </li>
         {/each}
       </ol>
