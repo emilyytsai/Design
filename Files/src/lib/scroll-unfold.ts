@@ -3,7 +3,9 @@
  * stack and slide out exactly the same way. Change the look here and both follow. Only the shadow's color
  * (r, g, b) and strength (0 to 1) are set by each section, to suit its cards; this plum default is for Extra's pink ones.
  */
-export function createDeck(node: HTMLElement, shadow = '80, 40, 60', strength = 0.5) {
+// centered: the deck sits in the middle of all the rows (Experience, whose rows all stay on screen while it's
+// pinned) instead of where the first row goes
+export function createDeck(node: HTMLElement, shadow = '80, 40, 60', strength = 0.5, centered = false) {
   // each card's tilt in the deck, so the stack reads as several cards rather than one
   const tilts = [-9, 7, -15, 5, 12];
   // how much smaller the deck is than the laid-out cards
@@ -26,7 +28,7 @@ export function createDeck(node: HTMLElement, shadow = '80, 40, 60', strength = 
     // the deck sits where the first row goes, so with several rows (phones) it isn't left floating far
     // below whatever is above the grid. with one row that's simply the middle
     const tallest = Math.max(...cards.map((card) => card.offsetHeight));
-    middle = Math.min(node.clientHeight, tallest) / 2;
+    middle = centered ? node.clientHeight / 2 : Math.min(node.clientHeight, tallest) / 2;
     offsets = cards.map((card) => ({
       x: cx - (card.offsetLeft + card.offsetWidth / 2),
       y: middle - (card.offsetTop + card.offsetHeight / 2)

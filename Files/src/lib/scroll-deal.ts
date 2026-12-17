@@ -37,7 +37,8 @@ export function scrollDeal(node: HTMLElement) {
   if (!pin || !row) return;
   const cards = Array.from(row.querySelectorAll<HTMLElement>('.deal-card'));
 
-  const deck = createDeck(row, SHADOW, SHADOW_STRENGTH);
+  // in the middle of the rows, so on desktop (two rows) there's no empty row's worth of space under the deck
+  const deck = createDeck(row, SHADOW, SHADOW_STRENGTH, true);
   let frame = 0;
   let dealt = false;
   let pinTop = 0;

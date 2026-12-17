@@ -8,8 +8,9 @@
 
     const galleryImages = [
       36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19,
-      18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+      18, 17, 16, 15, 14, 13, 12, 10, 9, 8, 7, 6, 5, 4, 3, 2
     ].map((number) => ({
+      number,
       // small webp for the grid, larger one for the modal (generated from the originals in static/)
       src: `/gallery/small/${number}.webp`,
       full: `/gallery/full/${number}.webp`,
@@ -25,6 +26,8 @@
 
     // masonry: cards cycle through these shapes so the columns stagger
     const aspects = ['aspect-[3/4]', 'aspect-square', 'aspect-[4/3]', 'aspect-[4/5]', 'aspect-[3/4]', 'aspect-[5/4]'];
+    // photos that always get the same shape, wherever they land in the cycle above
+    const fixedAspects: Record<number, string> = { 28: 'aspect-[3/4]', 33: 'aspect-[4/3]' };
 
     // 2 columns on phones up to 6 on very wide screens, so cards stay a similar size as the gallery widens
     let innerWidth = 1024;
@@ -34,7 +37,7 @@
     // neighbouring columns run in opposite directions at slightly different speeds
     $: columns = Array.from({ length: columnCount }, (_, c) => {
       const items = galleryImages
-        .map((image, i) => ({ ...image, aspect: aspects[i % aspects.length] }))
+        .map((image, i) => ({ ...image, aspect: fixedAspects[image.number] ?? aspects[i % aspects.length] }))
         .filter((_, i) => i % columnCount === c);
       return { items: [...items, ...items], reverse: c % 2 === 1, duration: 70 + ((c * 13) % 30) };
     });
