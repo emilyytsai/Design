@@ -63,6 +63,18 @@ const SMOOTH = 80;
 
 type Box = { x: number; y: number; w: number; h: number };
 
+// where each lineup is finished: the page's scroll position at which its cards have become the grid
+const finishes = new WeakMap<Element, () => number | null>();
+
+/**
+ * The scroll position at which the lineup on this element has finished turning into the grid, so a link can
+ * scroll there and play the whole thing on the way (+page.svelte). null when it doesn't pin (phones) or
+ * doesn't run (reduced motion): then there's nothing to play through.
+ */
+export function lineupFinishY(node: Element): number | null {
+  return finishes.get(node)?.() ?? null;
+}
+
 // 0 before the move starts, 1 after it ends, easing in and out in between
 const during = (progress: number, [from, to]: number[], delay = 0) => {
   const t = Math.min(1, Math.max(0, (progress - from - delay) / (to - from)));
@@ -271,6 +283,9 @@ export function scrollLineup(node: HTMLElement) {
 
   corner = parseFloat(getComputedStyle(cards[0]).borderTopLeftRadius) || 0;
   measure();
+  finishes.set(node, () =>
+    phone.matches ? null : Math.round(window.scrollY + node.getBoundingClientRect().top - pinTop + screen * (START + LENGTH)) + 1
+  );
   // already scrolled past the row when the page loads: no need to light it up
   const past = phone.matches
     ? node.getBoundingClientRect().bottom < 0
@@ -288,6 +303,7 @@ export function scrollLineup(node: HTMLElement) {
 
   return {
     destroy() {
+      finishes.delete(node);
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       grid.removeEventListener('focusin', onFocus);

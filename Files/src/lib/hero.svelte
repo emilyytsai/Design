@@ -79,6 +79,76 @@
     };
   });
 
+  // roll up: the hero fills at least the whole screen, so the projects panel starts out of sight below it.
+  // once the hero's bottom reaches the bottom of the screen it stays put (sticky), and the projects panel
+  // scrolls up over it like a sheet, while the hero shrinks back a little underneath. once the
+  // panel has covered it completely it's hidden, and it comes back when you scroll back up. desktop only
+  // (lg+): on phones and tablets the hero scrolls away normally
+  const SHRINK = 0.06; // how much smaller the hero is once fully covered
+
+  function rollUnder(node: HTMLElement) {
+    const layers = Array.from(node.children) as HTMLElement[];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    let frame = 0;
+    let covered = -1;
+
+    const reset = () => {
+      covered = -1;
+      node.style.top = '';
+      node.style.visibility = '';
+      for (const layer of layers) {
+        layer.style.scale = '';
+        layer.style.willChange = '';
+      }
+    };
+
+    const update = () => {
+      frame = 0;
+      if (!desktop.matches) return;
+      const panel = document.getElementById('projects');
+      if (!panel) return;
+      // not innerHeight: that jumps on phones as their toolbar hides
+      const vh = document.documentElement.clientHeight;
+      // 0 while the panel is still below the screen, 1 once it has reached the top
+      const p = Math.min(1, Math.max(0, 1 - panel.getBoundingClientRect().top / vh));
+      const next = Math.round(p * 200) / 200;
+      if (next === covered) return;
+      covered = next;
+      // fully covered: hidden, so it can't show around or through anything further down the page
+      node.style.visibility = next >= 1 ? 'hidden' : '';
+      // reduced motion: it's still covered and hidden, just without shrinking
+      if (still) return;
+      for (const layer of layers) {
+        layer.style.scale = next ? String(1 - SHRINK * next) : '';
+        layer.style.willChange = next && next < 1 ? 'scale' : '';
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    // sticks once its bottom meets the bottom of the screen
+    const place = () => {
+      if (!desktop.matches) return reset();
+      node.style.top = `${Math.min(0, document.documentElement.clientHeight - node.offsetHeight)}px`;
+      onScroll();
+    };
+
+    place();
+    const resizeObserver = new ResizeObserver(place);
+    resizeObserver.observe(node);
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return {
+      destroy() {
+        cancelAnimationFrame(frame);
+        resizeObserver.disconnect();
+        window.removeEventListener('resize', place);
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+  }
+
   // portrait bob: floats up and down while hovered. done with the Web Animations API rather than a
   // CSS :hover animation so hover-out can glide back down from wherever the bob is instead of snapping
   let bobLayer: HTMLDivElement;
@@ -109,30 +179,33 @@
 </script>
 
 <!-- hero -->
+<!-- at least as tall as the screen (content centered), so projects is out of sight until you scroll; then
+     projects rolls up over it (rollUnder) -->
 <section
   id="home"
-  class="relative z-20 w-full"
+  use:rollUnder
+  class="hero-roll relative z-20 flex lg:sticky min-h-[100svh] w-full flex-col justify-center"
   style="background-color: #ffffff;"
 >
   <!-- lg: columns size to their content and the pair is centered so they sit closer together;
        xl+: back to the 3/5 + 2/5 split -->
-  <div class="hero-clear-nav mx-auto flex w-full max-w-6xl flex-col-reverse items-center gap-10 px-4 pt-20 pb-14 sm:pt-24 sm:pb-20 lg:flex-row lg:justify-center lg:gap-10 lg:pt-28 xl:gap-16">
+  <div class="hero-clear-nav mx-auto flex w-full max-w-6xl flex-col-reverse items-center gap-10 px-4 pt-20 pb-14 sm:pt-24 sm:pb-20 lg:flex-row lg:justify-center lg:gap-10 lg:pt-28 xl:gap-16 xl:pt-24 xl:pb-16 2xl:max-w-7xl 2xl:gap-20">
 
     <!-- copy -->
-    <div class="hero-pulse hero-pulse-delay-1 flex w-full flex-col items-center gap-6 text-center lg:w-auto lg:max-w-[34rem] lg:items-start lg:text-left xl:w-3/5 xl:max-w-none">
+    <div class="hero-pulse hero-pulse-delay-1 flex w-full flex-col items-center gap-6 text-center xl:gap-[1.625rem] lg:w-auto lg:max-w-[34rem] lg:items-start lg:text-left xl:w-3/5 xl:max-w-none">
 
-      <span class="role-badge font-body text-base sm:text-lg font-semibold tracking-wide text-[#1f1f1f]">
+      <span class="role-badge font-body text-base sm:text-lg xl:text-[1.1875rem] font-semibold tracking-wide text-[#1f1f1f]">
         <span class="role-badge-label">Product Designer & UI/UX Designer</span>
         <span class="role-badge-heart" aria-hidden="true">(˶ᵔ ᵕ ᵔ˶) ♡</span>
       </span>
 
       <h1 class="font-display text-4xl font-bold leading-[1.05] text-[#1f1f1f] sm:text-5xl md:text-6xl">
         <!-- mixed lettering: script capitals (and the "a"), rounded lowercase -->
-        <span class="name-gradient text-[4.25rem] sm:text-[5rem] md:text-[6.75rem]" aria-label="Emily Tsai">
+        <span class="name-gradient text-[4.25rem] sm:text-[5rem] md:text-[6.75rem] xl:text-[7rem] 2xl:text-[8rem]" aria-label="Emily Tsai">
           <span class="name-script">E</span><span class="name-round">mily</span>
           <span class="name-tsai"><span class="name-script">T</span><span class="name-round">s</span><span class="name-script">a</span><span class="name-round">i</span></span>
         </span>
-        <span class="mt-4 block font-body font-normal text-[1.375rem] leading-snug sm:text-[1.75rem] md:text-[2rem]">
+        <span class="mt-4 block font-body font-normal text-[1.375rem] leading-snug sm:text-[1.75rem] md:text-[2rem] xl:text-[2.0625rem] 2xl:text-[2.375rem]">
           <span class="text-[#1f1f1f]/60">Turning ideas into reality with</span>
           <br />
           <span class="relative inline-block whitespace-nowrap font-display font-semibold">
@@ -159,7 +232,7 @@
 
       <!-- bio: each word is its own span so the idle reading guide can light it up (see script) -->
       <p
-        class="max-w-xl px-2 py-4 font-body text-base leading-relaxed text-[#1f1f1f]/60 sm:text-lg"
+        class="max-w-xl px-2 py-4 font-body text-base leading-relaxed text-[#1f1f1f]/60 sm:text-lg xl:max-w-[39rem] xl:text-[1.1875rem]"
         bind:this={bioEl}
       >
         {#each bioWords as word, i}{#if word.bold}<b
@@ -171,7 +244,7 @@
 
       <div class="mt-2 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
         <!-- slide hover: View My Work fills white, Resume fills dark -->
-        <SlideLink href="#projects" class="cta-sharp" fill="#ffffff" onFill="#1f1f1f" style="font-weight: 500" star>
+        <SlideLink href="#projects" class="cta-sharp hero-cta" fill="#ffffff" onFill="#1f1f1f" style="font-weight: 500" star>
           View My Work
         </SlideLink>
 
@@ -179,7 +252,7 @@
           href="/Emily_Tsai_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          class="cta-sharp-outline"
+          class="cta-sharp-outline hero-cta"
           fill="#1f1f1f"
           star
           onFill="#efeff2"
@@ -194,7 +267,7 @@
     <!-- lg: px-12 matches the blob's -inset-12 overhang so it's counted in the layout and isn't pushed off screen -->
     <div class="hero-pulse hero-pulse-delay-2 relative flex w-full shrink-0 items-center justify-center lg:w-auto lg:px-12 xl:w-2/5 xl:px-0">
       <div
-        class="portrait group relative aspect-square w-72 sm:w-96 md:w-[26rem] lg:w-[22rem] xl:w-[26rem]"
+        class="portrait group relative aspect-square w-72 sm:w-96 md:w-[26rem] lg:w-[22rem] xl:w-[27rem] 2xl:w-[30rem]"
         role="presentation"
         on:mouseenter={startBob}
         on:mouseleave={stopBob}
@@ -294,22 +367,24 @@
 />
         </svg>
 
-        <!-- stars layer: scales from the same center as the blob on hover, so the stars ride out with
-             its edge instead of just growing in place (the bob already carries them via bobLayer) -->
-        <div class="pointer-events-none absolute inset-0 transition duration-500 ease-out group-hover:scale-[1.03]">
+        <!-- stars layer: the exact same box as the blob and photo above (same insets at every size), so the
+             stars' left/top/width percentages are shares of the image itself and they stay pinned to the same
+             spot on it at any screen size or zoom. scales from the same center as the blob on hover, so the
+             stars ride out with its edge instead of just growing in place (the bob already carries them via bobLayer) -->
+        <div class="pointer-events-none absolute -inset-8 h-[calc(100%+4rem)] w-[calc(100%+4rem)] sm:-inset-10 sm:h-[calc(100%+5rem)] sm:w-[calc(100%+5rem)] md:-inset-12 md:h-[calc(100%+6rem)] md:w-[calc(100%+6rem)] transition duration-500 ease-out group-hover:scale-[1.03]">
           <!-- doodle star perched on the blob's top-left edge; spins once every 5s -->
           <img
             src="/star3.png"
             alt=""
             aria-hidden="true"
-            class="hero-star hero-star-1 absolute left-[-8%] top-[0%] w-[28%] select-none"
+            class="hero-star hero-star-1 absolute left-[2.2%] top-[9.1%] w-[22.9%] select-none"
           />
           <!-- smaller filled star tucked just below and left of it; same spin, 0.25s behind -->
           <img
             src="/star2.png"
             alt=""
             aria-hidden="true"
-            class="hero-star hero-star-2 absolute left-[-11%] top-[30%] w-[14%] opacity-50 select-none"
+            class="hero-star hero-star-2 absolute left-[0.2%] top-[33.6%] w-[11.5%] opacity-50 select-none"
           />
         </div>
 

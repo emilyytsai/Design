@@ -1636,6 +1636,27 @@ transform: scale(0.95);
   .hero-clear-nav {
     padding-left: max(1rem, calc(13rem - (100vw - 72rem) / 2));
   }
+
+  /* the hero's buttons, a size up to suit the bigger hero */
+  .hero-cta.hero-cta {
+    --slide-pad: 1.7rem;
+    padding-top: 0.925rem;
+    padding-bottom: 0.925rem;
+    font-size: 1.0625rem;
+  }
+}
+
+/* 2xl: the hero's content is wider (max-w-7xl), so it clears the nav from that width instead */
+@media (min-width: 1536px) {
+  .hero-clear-nav {
+    padding-left: max(1rem, calc(13rem - (100vw - 80rem) / 2));
+  }
+}
+
+/* the hero shrinks back toward its upper middle as the projects panel rolls up over it (rollUnder in
+   hero.svelte) */
+.hero-roll > * {
+  transform-origin: 50% 35%;
 }
 
 /* hero bio reading guide: hero.svelte steps .is-reading through the words. the lit word snaps to

@@ -8,6 +8,7 @@
   import ProjectsBento from '$lib/projects-bento.svelte';
   import Contact from '$lib/contact.svelte';
   import { scrollHold } from '$lib/scroll-hold';
+  import { lineupFinishY } from '$lib/scroll-lineup';
   import Extra from '$lib/extra.svelte';
   import Marquee from '$lib/marquee.svelte';
   import Gallery from '$lib/gallery.svelte';
@@ -22,18 +23,24 @@
 
   // in-page links (#home, #projects, ...: the side nav, mobile menu, "Emi", View My Work) glide to
   // their section with a quick eased scroll instead of jumping. it takes longer for longer trips but
-  // stays snappy (0.45s to 0.9s); for reduced motion they still jump straight there
+  // stays snappy (0.45s to 0.9s); for reduced motion they still jump straight there.
+  // links to projects (View My Work, the nav) instead scroll on to where its cards have finished becoming the
+  // grid, slowly enough (1.4s to 2.6s, easing in and out) that the roll-up and the cards' lineup play on the way
   onMount(() => {
     let frame = 0;
     const cancel = () => cancelAnimationFrame(frame);
 
-    const glideTo = (targetY: number) => {
+    const glideTo = (targetY: number, play = false) => {
       cancel();
       const startY = window.scrollY;
       const distance = targetY - startY;
-      const duration = Math.min(900, Math.max(450, Math.abs(distance) * 0.25));
+      const duration = play
+        ? Math.min(2600, Math.max(1400, Math.abs(distance) * 0.9))
+        : Math.min(900, Math.max(450, Math.abs(distance) * 0.25));
       const startTime = performance.now();
-      const ease = (t: number) => 1 - Math.pow(1 - t, 4);
+      const ease = play
+        ? (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+        : (t: number) => 1 - Math.pow(1 - t, 4);
       const step = (now: number) => {
         const t = Math.min(1, (now - startTime) / duration);
         window.scrollTo(0, startY + distance * ease(t));
@@ -50,9 +57,11 @@
       if (!target) return;
       e.preventDefault();
       history.pushState(null, '', `#${id}`);
-      const y = id === 'home' ? 0 : target.getBoundingClientRect().top + window.scrollY;
+      let y = id === 'home' ? 0 : target.getBoundingClientRect().top + window.scrollY;
+      const finish = id === 'projects' && target.firstElementChild ? lineupFinishY(target.firstElementChild) : null;
+      if (finish !== null) y = finish;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) window.scrollTo(0, y);
-      else glideTo(y);
+      else glideTo(y, finish !== null);
     };
 
     // a wheel/touch/key from the person stops the glide so it never fights them
