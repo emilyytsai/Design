@@ -20,6 +20,18 @@
     return /^[A-Za-z0-9]{22}$/.test(link.trim()) ? link.trim() : '';
   }
 
+  // touch screens: the card that was tapped lifts like a hovered one does with a mouse, until another card
+  // or anywhere else on the page is tapped (.is-tapped in app.css)
+  let tapped: string | null = null;
+  const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function tapCard(title: string) {
+    if (canHover()) return;
+    tapped = tapped === title ? null : title;
+  }
+  function tapPage(event: MouseEvent) {
+    if (tapped && !(event.target as Element).closest?.('.extra-card')) tapped = null;
+  }
+
   const cards = [
     {
       title: 'video games in rotation:',
@@ -65,6 +77,8 @@
   ];
 </script>
 
+<svelte:window on:click={tapPage} />
+
 <!-- extra: small personal bits as four standalone panels on the page, below the marquee divider.
      same width as the marquee and the panels above so all their edges line up -->
 <section id="extra" class="section-divider fade-in font-body relative z-20">
@@ -73,7 +87,8 @@
   <div use:scrollUnfold class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
     {#each cards as card (card.title)}
       <!-- flex column so the photo can sit at the bottom and fill the space left under shorter lists -->
-      <div class="extra-card flex flex-col px-4 py-5 sm:px-5 sm:py-7">
+      <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
+      <div class="extra-card flex flex-col px-4 py-5 sm:px-5 sm:py-7" class:is-tapped={tapped === card.title} on:click={() => tapCard(card.title)}>
         <p class="font-display text-lg leading-tight text-[#1f1f1f] sm:text-2xl lg:text-[1.625rem]">{card.title}</p>
         <!-- desktop only: the songs list fills its card and spreads the players out evenly, so the
              last one lines up with the bottom of the photos in the cards beside it -->

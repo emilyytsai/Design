@@ -1690,6 +1690,14 @@ transform: scale(0.95);
   transition: transform 0.6s var(--slide-ease), opacity 0.35s ease;
 }
 
+/* the ★ version (star prop): a text character in the same spot, so it uses color instead of stroke */
+.slide-star {
+  display: grid;
+  place-items: center;
+  font-size: 1.05em;
+  line-height: 1;
+}
+
 .slide-arr-1 {
   right: calc(var(--slide-pad) * 0.75);
 }
@@ -1885,6 +1893,8 @@ transform: scale(0.95);
 .assemble-plays .assemble-letter {
   transform: translateX(var(--from, 0));
   will-change: auto;
+  /* spreading back out (scrolling back up) */
+  transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.35, 1);
 }
 
 .assemble-plays.is-gathered .assemble-letter {
@@ -2232,6 +2242,15 @@ transform: scale(0.95);
   .extra-card:hover {
     transform: translateY(-4px);
   }
+}
+
+/* touch screens: a tapped card lifts the same way (extra.svelte) */
+.extra-card {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.extra-card.is-tapped {
+  transform: translateY(-4px);
 }
 
 /* small ★ in place of the list dots, in the site's pink (the gallery label, .label-pink) */

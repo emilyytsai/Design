@@ -3,8 +3,8 @@
  * middle letter, and slide together as the heading scrolls up from the bottom of the screen to the
  * middle. Scrolling back down spaces them out again.
  *
- * On touch screens the letters slide together by themselves once the heading comes into view, and are spaced
- * out again when it has left the bottom of the screen (.assemble-plays in app.css).
+ * On touch screens the letters slide together by themselves once the heading is a little way up the screen,
+ * and slide apart again when scrolling back up moves it back down past that point (.assemble-plays in app.css).
  *
  * Usage: <h4 use:scrollAssemble>Some heading</h4>
  *
@@ -58,12 +58,14 @@ export function scrollAssemble(node: HTMLElement) {
     const step = getStep();
     letters.forEach((el, i) => el.style.setProperty('--from', `${(i - center) * step}px`));
     node.classList.add('assemble-plays');
+    // the line it gathers above and spreads below: the bottom fifth of the screen is left out. leaving through
+    // the top (scrolling on down) keeps it gathered
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio >= 0.5) node.classList.add('is-gathered');
-        else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) node.classList.remove('is-gathered');
+        if (entry.isIntersecting) node.classList.add('is-gathered');
+        else if (entry.boundingClientRect.top > 0) node.classList.remove('is-gathered');
       },
-      { threshold: [0, 0.5] }
+      { rootMargin: '0px 0px -20% 0px', threshold: 0 }
     );
     observer.observe(node);
     return {

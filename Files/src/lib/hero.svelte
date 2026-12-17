@@ -171,7 +171,7 @@
 
       <div class="mt-2 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
         <!-- slide hover: View My Work fills white, Resume fills dark -->
-        <SlideLink href="#projects" class="cta-sharp" fill="#ffffff" onFill="#1f1f1f" style="font-weight: 500">
+        <SlideLink href="#projects" class="cta-sharp" fill="#ffffff" onFill="#1f1f1f" style="font-weight: 500" star>
           View My Work
         </SlideLink>
 
@@ -181,6 +181,7 @@
           rel="noopener noreferrer"
           class="cta-sharp-outline"
           fill="#1f1f1f"
+          star
           onFill="#efeff2"
           style="font-weight: 500"
         >

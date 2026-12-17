@@ -276,6 +276,7 @@
         target="_blank"
         rel="noopener noreferrer"
         class="cta-sharp-outline cta-rounded cta-pink"
+        star
         fill="#e3b3d3"
         onFill="#1f1f1f"
         style="font-weight: 500"

@@ -223,8 +223,8 @@
         </div>
         <p class="font-display text-xl font-bold text-[#f4ebf2] sm:text-2xl">{cs.title}</p>
         <p class="font-body text-sm text-[#f4ebf2]/75 sm:text-base">{cs.tagline}</p>
-        <span class="mt-2 inline-flex w-fit items-center gap-1 font-body text-sm font-semibold text-[#f4ebf2]">
-          View case study <span aria-hidden="true">&rarr;</span>
+        <span class="mt-2 inline-flex w-fit items-center gap-1.5 font-body text-sm font-semibold text-[#f4ebf2]">
+          View case study <span class="case-star" aria-hidden="true">★</span>
         </span>
       </div>
 
@@ -282,6 +282,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="pill-btn cs-link"
+              star
               style="border-color: {cs.accent}99;"
               fill={cs.accent}
               onFill={inkOn(cs.accent)}
