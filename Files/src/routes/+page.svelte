@@ -23,30 +23,52 @@
 
   // in-page links (#home, #projects, ...: the side nav, mobile menu, "Emi", View My Work) glide to
   // their section with a quick eased scroll instead of jumping. it takes longer for longer trips but
-  // stays snappy (0.45s to 0.9s); for reduced motion they still jump straight there.
+  // stays snappy (0.45s to 0.9s). it glides even with reduced motion turned on.
   // links to projects (View My Work, the nav) instead scroll on to where its cards have finished becoming the
-  // grid, slowly enough (1.4s to 2.6s, easing in and out) that the roll-up and the cards' lineup play on the way
+  // grid, in two easy legs so both effects can be seen: first the projects panel rolls up over the hero
+  // (ROLL_MS), then the cards turn into the grid (0.9s to 1.8s, by distance)
+  const ROLL_MS = 1300;
   onMount(() => {
     let frame = 0;
     const cancel = () => cancelAnimationFrame(frame);
+    const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
+    // gentle in and out (sine), so the middle of a leg never rushes past what it's showing
+    const easeInOut = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
 
-    const glideTo = (targetY: number, play = false) => {
+    // scrolls through each leg in turn: to y, over ms, with its easing
+    type Leg = { y: number; ms: number; ease: (t: number) => number };
+    const glide = (legs: Leg[]) => {
       cancel();
-      const startY = window.scrollY;
-      const distance = targetY - startY;
-      const duration = play
-        ? Math.min(2600, Math.max(1400, Math.abs(distance) * 0.9))
-        : Math.min(900, Math.max(450, Math.abs(distance) * 0.25));
-      const startTime = performance.now();
-      const ease = play
-        ? (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
-        : (t: number) => 1 - Math.pow(1 - t, 4);
-      const step = (now: number) => {
-        const t = Math.min(1, (now - startTime) / duration);
-        window.scrollTo(0, startY + distance * ease(t));
-        if (t < 1) frame = requestAnimationFrame(step);
+      const next = () => {
+        const leg = legs.shift();
+        if (!leg) return;
+        const startY = window.scrollY;
+        const distance = leg.y - startY;
+        const startTime = performance.now();
+        const step = (now: number) => {
+          const t = Math.min(1, (now - startTime) / leg.ms);
+          window.scrollTo(0, startY + distance * leg.ease(t));
+          if (t < 1) frame = requestAnimationFrame(step);
+          else next();
+        };
+        frame = requestAnimationFrame(step);
       };
-      frame = requestAnimationFrame(step);
+      next();
+    };
+
+    const glideTo = (targetY: number) =>
+      glide([{ y: targetY, ms: Math.min(900, Math.max(450, Math.abs(targetY - window.scrollY) * 0.25)), ease: easeOut }]);
+
+    // to the finished project grid: the roll-up first (if the panel hasn't reached the top yet), then the cards
+    const playTo = (panelY: number, finishY: number) => {
+      const legs: Leg[] = [];
+      let from = window.scrollY;
+      if (from < panelY - 2) {
+        legs.push({ y: panelY, ms: ROLL_MS, ease: easeInOut });
+        from = panelY;
+      }
+      legs.push({ y: finishY, ms: Math.min(1800, Math.max(900, Math.abs(finishY - from) * 0.75)), ease: easeInOut });
+      glide(legs);
     };
 
     const onClick = (e: MouseEvent) => {
@@ -59,9 +81,10 @@
       history.pushState(null, '', `#${id}`);
       let y = id === 'home' ? 0 : target.getBoundingClientRect().top + window.scrollY;
       const finish = id === 'projects' && target.firstElementChild ? lineupFinishY(target.firstElementChild) : null;
-      if (finish !== null) y = finish;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) window.scrollTo(0, y);
-      else glideTo(y, finish !== null);
+      if (finish !== null) playTo(y, finish);
+      // projects without the roll-up (below lg): still a slow, gentle glide rather than the quick one
+      else if (id === 'projects') glide([{ y, ms: Math.min(1600, Math.max(1000, Math.abs(y - window.scrollY) * 0.9)), ease: easeInOut }]);
+      else glideTo(y);
     };
 
     // a wheel/touch/key from the person stops the glide so it never fights them
@@ -234,7 +257,6 @@
   let sideNavEl: HTMLElement;
   let navOpen = false;
   let hoveredLink: string | null = null;
-  let nameHover = false;
   // clips the light copy to the part of the nav a dark panel is behind; hidden entirely by default
   let lightClip = 'inset(100%)';
 
@@ -390,16 +412,6 @@
      panel is behind the nav, so the nav is dark over white and light over the panel, split at the
      panel's edge. hover/open state is tracked in script so the copy (which ignores the pointer) mirrors it -->
 {#snippet sideNavContent()}
-  <!-- logo: on hover it bumps right and its gradient fades in -->
-  <a
-    href="#home"
-    class="side-nav-name"
-    class:is-hover={nameHover}
-    on:mouseenter={() => (nameHover = true)}
-    on:mouseleave={() => (nameHover = false)}
-  >
-    <span class="side-nav-logo" role="img" aria-label="Emi"></span>
-  </a>
   <ul class="side-nav-links">
     {#each navLinks as link}
       <li>
@@ -412,7 +424,7 @@
           on:mouseenter={() => (hoveredLink = link.id)}
           on:mouseleave={() => (hoveredLink = null)}
         >
-          <span class="side-nav-dash" aria-hidden="true"></span>
+          <span class="side-nav-star" aria-hidden="true"></span>
           <span class="side-nav-label">{link.label}</span>
         </a>
       </li>
@@ -477,7 +489,7 @@
 {#if mobileMenuOpen}
   <div class="xl:hidden fixed top-[80px] left-4 right-4 sm:left-auto sm:w-72 z-40 overflow-hidden">
     <div
-      class="bg-[#1f1f1f]/90 text-[#f4ebf2] backdrop-blur-md flex flex-col items-center
+      class="bg-[#1f1f1f] text-[#f4ebf2] flex flex-col items-center
              py-8 space-y-6 text-xl font-display font-medium rounded-3xl shadow-lg"
       in:slide={{ duration: 200 }}
       out:slide={{ duration: 200 }}

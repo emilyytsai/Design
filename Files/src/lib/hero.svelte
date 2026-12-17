@@ -88,7 +88,6 @@
 
   function rollUnder(node: HTMLElement) {
     const layers = Array.from(node.children) as HTMLElement[];
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const desktop = window.matchMedia('(min-width: 1024px)');
     let frame = 0;
     let covered = -1;
@@ -117,8 +116,6 @@
       covered = next;
       // fully covered: hidden, so it can't show around or through anything further down the page
       node.style.visibility = next >= 1 ? 'hidden' : '';
-      // reduced motion: it's still covered and hidden, just without shrinking
-      if (still) return;
       for (const layer of layers) {
         layer.style.scale = next ? String(1 - SHRINK * next) : '';
         layer.style.willChange = next && next < 1 ? 'scale' : '';

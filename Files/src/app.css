@@ -1421,21 +1421,24 @@ transform: scale(0.95);
   }
 }
 
-/* side nav: plain text pinned to the top-left, styled like the site's section labels (small uppercase
-   Montserrat, wide tracking) under the hero name's gradient serif. its ink flips with the section behind
-   it (.on-dark, set from +page.svelte). each link has a short line; the current section's line grows
-   and takes the periwinkle-pink gradient, and its label takes the section-label gradient.
-   once scrolled (.is-collapsed) the name fades and the labels tuck in, leaving just the lines;
-   hovering or tabbing in brings them back */
+/* side nav: a star rail pinned to the middle of the left edge. its ink flips with the section behind it
+   (.on-dark, set from +page.svelte). just the stars at rest; hovering or tabbing in slides out the labels,
+   styled like the site's section labels (small uppercase Montserrat, wide tracking). the current section's
+   star and label take the periwinkle-pink gradient */
 .side-nav {
   --nav-ink: #1f1f1f;
   --nav-soft: #d6cdd9;
   /* same colors as the section titles on white (.label-gradient, e.g. GALLERY) */
   --nav-accent: linear-gradient(90deg, #8a9aee 0%, #a3a6ea 55%, #d4a6c6 100%);
   --nav-line: linear-gradient(90deg, #8a9aee, #d4a6c6);
+  /* the rail's stars: a shape (not the ★ character, whose outline shows a second star inside), used as a
+     mask so they take the nav's ink or the accent gradient */
+  --star-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z' fill='none' stroke-width='2' stroke='black' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --star-filled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z' stroke-width='1.5' stroke='black' stroke-linejoin='round'/%3E%3C/svg%3E");
   position: fixed;
-  top: 2rem;
+  top: 50%;
   left: 2rem;
+  translate: 0 -50%;
   z-index: 40;
   padding: 0.5rem 1.25rem 0.75rem 0.5rem;
   color: var(--nav-ink);
@@ -1472,78 +1475,56 @@ transform: scale(0.95);
   --nav-line: linear-gradient(90deg, #d4a6c6, #8a9aee);
 }
 
-/* logo/the favicon with its colors inverted. on hover it bumps right once and the periwinkle-pink gradient fades in*/
-.side-nav-name {
-  position: relative;
-  display: inline-flex;
-  margin-bottom: 1.25rem;
-  white-space: nowrap;
-  transition: opacity 0.25s ease, translate 0.35s ease;
-}
-
-.side-nav-logo {
-  position: relative;
-  display: block;
-  width: 4.5rem;
-  height: 4.5rem;
-  /* slightly soft at rest, full strength on hover so the gradient stays vivid */
-  opacity: 0.92;
-  transition: opacity 0.4s ease;
-  background: linear-gradient(135deg, #98aafa 0%, #f8cfe1 50%, #98aafa 100%);
-  background-size: 200% 200%;
-  /* made from favicon.png: opaque where the heart is white, clear where the E is */
-  -webkit-mask: url('/logo-mask.png') center / contain no-repeat;
-  mask: url('/logo-mask.png') center / contain no-repeat;
-  animation: name-gradient-shift 6s ease-in-out infinite;
-}
-
-/* the nav's ink (dark over white, white over the dark panels) covers the gradient until hovered */
-.side-nav-logo::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--nav-ink);
-  transition: opacity 0.4s ease;
-}
-
-.side-nav-name:hover .side-nav-logo::before,
-.side-nav-name.is-hover .side-nav-logo::before,
-.side-nav-name:focus-visible .side-nav-logo::before {
-  opacity: 0;
-}
-
-/* one small bump to the right on hover, then it eases back.
-   runs once per hover. the gradient flow is listed first so it keeps running instead of restarting */
-.side-nav-name:hover .side-nav-logo,
-.side-nav-name.is-hover .side-nav-logo,
-.side-nav-name:focus-visible .side-nav-logo {
-  opacity: 1;
-  animation:
-    name-gradient-shift 6s ease-in-out infinite,
-    side-nav-name-bump 0.5s cubic-bezier(0.33, 0, 0.2, 1);
-}
-
-@keyframes side-nav-name-bump {
-  0%, 100% { translate: 0; }
-  35% { translate: 4px 0; }
-}
-
+/* star rail: each section is a hollow star, strung on a faint vertical line */
 .side-nav-links {
+  --rail-gap: 1.2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: var(--rail-gap);
 }
 
+.side-nav-links > li {
+  position: relative;
+}
+
+/* the line from each star down to the next one, stopping short of both so it never runs through them */
+.side-nav-links > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(0.5625rem - 0.75px);
+  top: calc(50% + 0.525rem);
+  width: 1.5px;
+  height: calc(100% + var(--rail-gap) - 1.15rem);
+  background: var(--nav-ink);
+  opacity: 0.25;
+  pointer-events: none;
+  transition: top 0.35s ease, height 0.35s ease;
+}
+
+/* a filled star grows (1.4x current, 1.15x hovered), so the line above it pulls back to keep the same gap
+   under its top point: by how much further that point reaches (half the star is 0.47rem; x 0.4 and x 0.15).
+   the line under it stays put: it already starts between the star's two lower points */
+.side-nav-links > li:has(+ li .side-nav-link:is(:hover, .is-hover, :focus-visible)) { --pull-bottom: 0.07rem; }
+.side-nav-links > li:has(+ li .is-active) { --pull-bottom: 0.19rem; }
+
+.side-nav-links > li:not(:last-child)::after {
+  height: calc(100% + var(--rail-gap) - 1.15rem - var(--pull-bottom, 0rem));
+}
+
+/* the labels only show while the menu is open, so they're always in its font: switching fonts as it closed
+   flashed the old one while the labels faded out */
 .side-nav-link {
+  /* above the rail's lines, so the bigger current star sits on top of them */
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  line-height: 1.4;
-  opacity: 0.5;
+  font-family: 'De Fonte Reduced', Montserrat, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.15rem;
+  opacity: 0.6;
   transition: opacity 0.2s ease;
 }
 
@@ -1566,24 +1547,33 @@ transform: scale(0.95);
   opacity: 1;
 }
 
-.side-nav-dash {
+/* hollow at rest; filled in the nav's ink on hover; the current section's is filled with the accent gradient,
+   a size up, and does a spin as it becomes current (a fifth of a turn: a star looks the same again after that) */
+.side-nav-star {
   flex-shrink: 0;
-  width: 1rem;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
-  transition: width 0.3s ease;
+  width: 1.125rem;
+  height: 1.125rem;
+  background: var(--nav-ink);
+  -webkit-mask: var(--star-outline) center / contain no-repeat;
+  mask: var(--star-outline) center / contain no-repeat;
+  transition:
+    scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    rotate 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.side-nav-link:hover .side-nav-dash,
-.side-nav-link.is-hover .side-nav-dash {
-  width: 1.75rem;
+.side-nav-link:hover .side-nav-star,
+.side-nav-link.is-hover .side-nav-star,
+.side-nav-link:focus-visible .side-nav-star,
+.side-nav-link.is-active .side-nav-star {
+  -webkit-mask-image: var(--star-filled);
+  mask-image: var(--star-filled);
+  scale: 1.15;
 }
 
-.side-nav-link.is-active .side-nav-dash {
-  width: 2.25rem;
-  height: 3px;
+.side-nav-link.is-active .side-nav-star {
   background: var(--nav-line);
+  scale: 1.4;
+  rotate: 72deg;
 }
 
 .side-nav-label {
@@ -1601,13 +1591,57 @@ transform: scale(0.95);
   color: transparent;
 }
 
-.side-nav.is-collapsed:not(.is-open) .side-nav-name {
-  opacity: 0;
-  translate: 0 -0.25rem;
-  pointer-events: none;
+/* open (hovered or tabbed into): the same look as the phone menu: a solid dark rounded panel with light text
+   in the display font. the panel is a layer that fades
+   in behind the rail (nothing changes size), so the stars stay exactly where they are */
+.side-nav {
+  isolation: isolate;
 }
 
-.side-nav.is-collapsed:not(.is-open) .side-nav-label {
+.side-nav::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -0.75rem -0.75rem -0.875rem;
+  z-index: -1;
+  border-radius: 1.5rem;
+  background: #1f1f1f;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  scale: 0.96;
+  pointer-events: none;
+  transition: opacity 0.25s ease, scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.side-nav.is-open::before {
+  opacity: 1;
+  scale: 1;
+}
+
+/* only the real nav draws the panel; the light copy on top would draw a second one, clipped square */
+.side-nav.side-nav-light::before {
+  display: none;
+}
+
+/* tripled class so it wins over the section colors (.at-projects, .on-dark, ...) */
+.side-nav.side-nav.is-open {
+  --nav-ink: #f4ebf2;
+  /* a lighter, softer take on the pastel gradient */
+  --nav-accent: linear-gradient(135deg, #c2ccff 0%, #ebc3dd 50%, #c2ccff 100%);
+  --nav-line: linear-gradient(90deg, #c2ccff, #ebc3dd);
+}
+
+.side-nav.is-open .side-nav-link {
+  opacity: 0.85;
+}
+
+.side-nav.is-open .side-nav-link:hover,
+.side-nav.is-open .side-nav-link.is-hover,
+.side-nav.is-open .side-nav-link:focus-visible,
+.side-nav.is-open .side-nav-link.is-active {
+  opacity: 1;
+}
+
+.side-nav:not(.is-open) .side-nav-label {
   max-width: 0;
   opacity: 0;
   translate: -0.5rem 0;
@@ -1615,18 +1649,11 @@ transform: scale(0.95);
 
 @media (prefers-reduced-motion: reduce) {
   .side-nav,
-  .side-nav-name,
+  .side-nav::before,
   .side-nav-link,
-  .side-nav-dash,
+  .side-nav-star,
   .side-nav-label {
     transition: none;
-  }
-
-  .side-nav-logo,
-  .side-nav-name:hover .side-nav-logo,
-  .side-nav-name.is-hover .side-nav-logo,
-  .side-nav-name:focus-visible .side-nav-logo {
-    animation: none;
   }
 }
 
