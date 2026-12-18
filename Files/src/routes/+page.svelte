@@ -27,7 +27,7 @@
   // links to projects (View My Work, the nav) instead scroll on to where its cards have finished becoming the
   // grid, in two easy legs so both effects can be seen: first the projects panel rolls up over the hero
   // (ROLL_MS), then the cards turn into the grid (0.9s to 1.8s, by distance)
-  const ROLL_MS = 1300;
+  const ROLL_MS = 800;
   onMount(() => {
     let frame = 0;
     const cancel = () => cancelAnimationFrame(frame);

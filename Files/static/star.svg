@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24">
+  <!-- the site's star: the side nav's filled star (used there as a mask, so only its shape counts) and the cursor (star-pastel.svg is the same shape in the menu's pastel gradient) -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a9aee"/>
+      <stop offset="1" stop-color="#d4a6c6"/>
+    </linearGradient>
+  </defs>
+  <path d="M11.32 1.68A0.75 0.75 0 0 1 12.68 1.68L15.4 7.41L21.59 8.16A0.75 0.75 0 0 1 22.01 9.45L17.42 13.76L18.64 19.96A0.75 0.75 0 0 1 17.53 20.75L12 17.66L6.47 20.75A0.75 0.75 0 0 1 5.36 19.96L6.58 13.76L1.99 9.45A0.75 0.75 0 0 1 2.41 8.16L8.6 7.41Z" fill="url(#g)"/>
+</svg>
