@@ -13,6 +13,7 @@
  * heading is left as plain text. styles: .assemble-* in app.css
  */
 import { isTouch } from './touch';
+import { follow } from './scroll-follow';
 
 // how far apart each letter starts from its neighbour, in px (less on narrow screens)
 const getStep = () => (window.innerWidth < 640 ? 5 : 10);
@@ -78,11 +79,8 @@ export function scrollAssemble(node: HTMLElement) {
 
   let frame = 0;
 
-  const update = () => {
-    const r = node.getBoundingClientRect();
-    const vh = window.innerHeight;
-    // 0 while the heading is still at (or below) the bottom of the screen, 1 once it reaches the middle
-    const progress = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.5)));
+  // the letters ease after the scroll (scroll-follow.ts), so they glide to a stop when scrolling does
+  const eased = follow((progress) => {
     const spread = 1 - progress;
     const step = getStep();
     letters.forEach((el, i) => {
@@ -90,6 +88,15 @@ export function scrollAssemble(node: HTMLElement) {
       const d = i - center;
       el.style.transform = spread ? `translateX(${d * step * spread}px)` : '';
     });
+  });
+
+  const update = () => {
+    const r = node.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // 0 while the heading is still at (or below) the bottom of the screen, 1 once it reaches the middle
+    const progress = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.5)));
+    // off screen: no need to ease
+    eased.to(progress, r.bottom < 0 || r.top > vh);
   };
 
   const onScroll = () => {
@@ -104,6 +111,7 @@ export function scrollAssemble(node: HTMLElement) {
   return {
     destroy() {
       cancelAnimationFrame(frame);
+      eased.stop();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       restore();

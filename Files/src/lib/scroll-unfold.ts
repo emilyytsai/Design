@@ -1,3 +1,5 @@
+import { SETTLE } from './scroll-follow';
+
 /**
  * The deck itself, shared by Extra (scrollUnfold below) and Experience (scroll-deal.ts), so their cards
  * stack and slide out exactly the same way. Change the look here and both follow. Only the shadow's color
@@ -91,8 +93,8 @@ const END = 0.42;
 // the cards follow the scroll, but never faster than this, so a quick flick still plays the whole unfold
 // instead of skipping through it. ms for the full unfold at top speed. higher = slower
 const FASTEST = 400;
-// how softly they catch up with the scroll, in ms. higher = smoother but further behind
-const SMOOTH = 50;
+// how softly they catch up with the scroll, in ms (the same as the other scroll effects: scroll-follow.ts)
+const SMOOTH = SETTLE;
 
 /**
  * Scroll unfold: a grid's cards start stacked on top of each other at the top of the grid, as a

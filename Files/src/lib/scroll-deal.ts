@@ -17,6 +17,7 @@
  */
 import { isTouch } from './touch';
 import { createDeck } from './scroll-unfold';
+import { follow } from './scroll-follow';
 
 // how much scrolling each part takes, as a share of the screen's height. higher = slower
 const START = 0.06; // the deck waits this long after pinning
@@ -54,19 +55,31 @@ export function scrollDeal(node: HTMLElement) {
   const getScrolled = () =>
     pinTop - node.getBoundingClientRect().top - document.documentElement.clientHeight * START;
 
-  const update = () => {
+  // the cards ease after the scroll (scroll-follow.ts), so they glide to a stop when scrolling does
+  const eased = follow(
+    (scrolled) => {
+      if (!dealt) return;
+      const progress = Math.min(1, Math.max(0, scrolled / deal));
+      const slid = Math.min(slide, Math.max(0, scrolled - deal * SLIDE_FROM));
+      deck.place(progress, slid);
+    },
+    { rest: 0.5 } // px
+  );
+
+  // jump: straight there, no easing (after measuring)
+  const update = (jump = false) => {
     frame = 0;
     if (!dealt) return;
-    const scrolled = getScrolled();
-    const progress = Math.min(1, Math.max(0, scrolled / deal));
-    const slid = Math.min(slide, Math.max(0, scrolled - deal * SLIDE_FROM));
-    deck.place(progress, slid);
+    // only the part that moves the cards: before and after it, nothing needs easing
+    const scrolled = Math.min(Math.max(deal, deal * SLIDE_FROM + slide), Math.max(0, getScrolled()));
+    eased.to(scrolled, jump);
   };
   const onScroll = () => {
-    if (!frame) frame = requestAnimationFrame(update);
+    if (!frame) frame = requestAnimationFrame(() => update());
   };
 
   const clear = () => {
+    eased.stop();
     node.style.height = '';
     pin.style.top = '';
     deck.clear();
@@ -130,7 +143,7 @@ export function scrollDeal(node: HTMLElement) {
     pinTop = Math.round((vh - pin.offsetHeight) / 2);
     pin.style.top = `${pinTop}px`;
     node.style.height = `${Math.round(pin.offsetHeight + scrolling + vh * (START + HOLD))}px`;
-    update();
+    update(true);
   };
 
   // touch screens: tapping a card spins its star once, like hovering it does with a mouse (app.css)
@@ -165,6 +178,7 @@ export function scrollDeal(node: HTMLElement) {
   return {
     destroy() {
       cancelAnimationFrame(frame);
+      eased.stop();
       resizeObserver.disconnect();
       observer.disconnect();
       cancelAnimationFrame(opening);

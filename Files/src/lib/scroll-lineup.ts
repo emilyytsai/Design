@@ -20,6 +20,7 @@
  * all of it is cleared and the grid is its normal self (on phones, the row that swipes sideways). Skipped for
  * reduced motion.
  */
+import { SETTLE } from './scroll-follow';
 
 // how much scrolling it takes, as a share of the screen's height. higher = slower
 const START = 0.4; // the row stays put this long after pinning, while the pictures light up
@@ -59,7 +60,7 @@ const PICTURE_STEP = 0.028; // each picture fades in this much later than the on
 // the cards follow the scroll, but never faster than this (ms for all of it), so a quick flick still plays it.
 // SMOOTH: how softly they catch up, in ms
 const FASTEST = 900;
-const SMOOTH = 80;
+const SMOOTH = SETTLE;
 
 type Box = { x: number; y: number; w: number; h: number };
 

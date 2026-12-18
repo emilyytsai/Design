@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import SlideLink from './slide-link.svelte';
+  import { follow } from './scroll-follow';
 
   // bio, as runs of plain and bold text. split into words below for the reading guide
   const bioSegments = [
@@ -92,7 +93,19 @@
     let frame = 0;
     let covered = -1;
 
+    // the shrink eases after the scroll (scroll-follow.ts), so it glides to a stop when scrolling does
+    const shrink = follow((p) => {
+      const next = Math.round(p * 200) / 200;
+      if (next === covered) return;
+      covered = next;
+      for (const layer of layers) {
+        layer.style.scale = next ? String(1 - SHRINK * next) : '';
+        layer.style.willChange = next && next < 1 ? 'scale' : '';
+      }
+    });
+
     const reset = () => {
+      shrink.to(0, true);
       covered = -1;
       node.style.top = '';
       node.style.visibility = '';
@@ -111,15 +124,10 @@
       const vh = document.documentElement.clientHeight;
       // 0 while the panel is still below the screen, 1 once it has reached the top
       const p = Math.min(1, Math.max(0, 1 - panel.getBoundingClientRect().top / vh));
-      const next = Math.round(p * 200) / 200;
-      if (next === covered) return;
-      covered = next;
-      // fully covered: hidden, so it can't show around or through anything further down the page
-      node.style.visibility = next >= 1 ? 'hidden' : '';
-      for (const layer of layers) {
-        layer.style.scale = next ? String(1 - SHRINK * next) : '';
-        layer.style.willChange = next && next < 1 ? 'scale' : '';
-      }
+      // fully covered: hidden, so it can't show around or through anything further down the page. this
+      // follows the scroll exactly (no easing), so it never shows a gap as the panel moves back down
+      node.style.visibility = p >= 1 ? 'hidden' : '';
+      shrink.to(p);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -139,6 +147,7 @@
     return {
       destroy() {
         cancelAnimationFrame(frame);
+        shrink.stop();
         resizeObserver.disconnect();
         window.removeEventListener('resize', place);
         window.removeEventListener('scroll', onScroll);
