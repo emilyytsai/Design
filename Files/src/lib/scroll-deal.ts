@@ -104,6 +104,14 @@ export function scrollDeal(node: HTMLElement) {
   };
 
   const measure = () => {
+    // not innerHeight: that jumps on phones as their toolbar hides
+    const vh = document.documentElement.clientHeight;
+    // lg+: if the wrapped rows are too tall to pin on this screen, one row that slides instead. tried and set
+    // in one go, so the page never draws the in-between
+    row.classList.remove('is-one-row');
+    const oneRow = window.innerWidth >= 1024 && pin.offsetHeight + 24 > vh;
+    row.classList.toggle('is-one-row', oneRow);
+
     // both are the laid-out sizes, whatever the cards are doing
     const last = cards[cards.length - 1];
     const css = getComputedStyle(row);
@@ -123,8 +131,6 @@ export function scrollDeal(node: HTMLElement) {
       return;
     }
 
-    // not innerHeight: that jumps on phones as their toolbar hides
-    const vh = document.documentElement.clientHeight;
     const fits = pin.offsetHeight + 24 <= vh;
     if (!fits) {
       clear();

@@ -2075,6 +2075,26 @@ transform: scale(0.95);
   }
 }
 
+@media (min-width: 1024px) {
+  /* wrapped rows don't scroll, so let the cards' stars stick out past the row's edges instead of cutting them off */
+  .deal-row:not(.is-one-row) {
+    overflow: visible;
+  }
+
+  /* short screens, where the wrapped rows won't fit on screen to pin: one row instead, the same card size,
+     which slides sideways to show the rest as it deals (scroll-deal.ts) */
+  .deal-row.is-one-row {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
+  /* while it slides, the cards go out of sight at the white margin's edge (like the panels' edges), not under
+     the side nav. the clip margin leaves room for the stars that stick out of the cards, short of the nav */
+  .is-dealt .deal-row.is-one-row {
+    clip-path: inset(-100vh -1rem);
+  }
+}
+
 .is-dealt .deal-pin {
   position: sticky;
 }

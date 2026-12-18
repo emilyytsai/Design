@@ -133,7 +133,20 @@
       if (!frame) frame = requestAnimationFrame(update);
     };
     // sticks once its bottom meets the bottom of the screen
+    // desktop: if the hero's content is taller than the screen, scale it down (to 75% at most) so all of it
+    // shows at once
+    const content = node.querySelector<HTMLElement>('.hero-clear-nav');
+    const fit = () => {
+      if (!content) return;
+      content.style.zoom = '';
+      if (!desktop.matches) return;
+      const vh = document.documentElement.clientHeight;
+      const tall = content.offsetHeight;
+      if (tall > vh) content.style.zoom = String(Math.max(0.75, vh / tall));
+    };
+
     const place = () => {
+      fit();
       if (!desktop.matches) return reset();
       node.style.top = `${Math.min(0, document.documentElement.clientHeight - node.offsetHeight)}px`;
       onScroll();
@@ -142,6 +155,8 @@
     place();
     const resizeObserver = new ResizeObserver(place);
     resizeObserver.observe(node);
+    // the web fonts can change the content's height after it first lays out
+    document.fonts?.ready.then(place);
     window.addEventListener('resize', place);
     window.addEventListener('scroll', onScroll, { passive: true });
     return {
