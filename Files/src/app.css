@@ -1077,6 +1077,29 @@ transform: scale(0.95);
   box-shadow: 2px 2px 0 0 #b8c3f8;
 }
 
+/* contact: the address (a .text-link button that copies it) with a periwinkle underline to match the
+   section, and the copy button */
+.text-link.contact-email {
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1.5px no-repeat,
+    linear-gradient(#b8c3f8, #b8c3f8) left bottom / 100% 1.5px no-repeat;
+}
+
+.copy-btn {
+  min-width: 10.5rem; /* so it doesn't change width when the label flips to Copied! */
+  font-weight: 500;
+}
+
+.copy-btn svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* gallery: endlessly scrolling masonry columns that fade out into the white section at top and bottom */
 .masonry-viewport {
   position: relative;
@@ -2084,6 +2107,22 @@ transform: scale(0.95);
   0% { translate: var(--roll-from) 0; rotate: var(--roll-turn); }
   78% { translate: var(--roll-over) 0; rotate: var(--roll-over-turn); }
   100% { translate: 0 0; rotate: 0deg; }
+}
+
+/* contact's email row: hidden until the icon row above starts rolling in, then each item (the address, then
+   the button) rises with the gallery's lift-dip-settle once the icons have nearly settled. it follows the
+   icon row's .is-rolled, so it waits, plays and replays along with it */
+.roll-in:not(.is-rolled) ~ .rise-after > * {
+  opacity: 0;
+  translate: 0 40px;
+}
+
+.roll-in.is-rolled ~ .rise-after > * {
+  animation: gallery-wave 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s backwards;
+}
+
+.roll-in.is-rolled ~ .rise-after > :nth-child(2) {
+  animation-delay: 0.6s;
 }
 
 /* hero star: sits tilted on the portrait's top-left edge, then does one quick spin every 5s
