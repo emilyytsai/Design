@@ -151,7 +151,7 @@ transform: scale(0.95);
   bottom: -2px;
   left: 50%; right: 50%;
   height: 2px;
-  background: #b5c1ff;
+  background: #aebaff;
   transition: left 0.3s ease, right 0.3s ease;
 }
 .underline-center:hover::after {
@@ -1709,6 +1709,100 @@ transform: scale(0.95);
   transform-origin: 50% 35%;
 }
 
+/* little icons around "design & code!" in the hero: layers before it in the site's pink and </> after it in the
+   periwinkle, each tipped a little like a sticker. sized to the text, sitting on its middle. overflow is visible
+   so their idle animations can move parts past the icon's box */
+.hero-word-icon {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  vertical-align: -0.08em;
+  overflow: visible;
+  fill: none;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-word-icon path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-icon-design {
+  margin-right: 0.3em;
+  stroke: #d49ac2;
+  rotate: -8deg;
+}
+
+.hero-icon-code {
+  margin-left: 0.3em;
+  stroke: #8a9aee;
+  rotate: 8deg;
+}
+
+/* idle animations for the two icons: both play once together on load, at 1s (just as the hero copy finishes
+   pulsing in), then loop, the layers every 4.5s and </> every 5s, so after that they drift apart.
+   layers: the stack fans apart (top lifts, bottom drops), holds a beat, then drops back together with a little
+   bounce. the bottom layer is a touch fainter so the stack reads as depth */
+.layer-low {
+  opacity: 0.55;
+}
+
+.layer-top {
+  animation: layers-top 4.5s cubic-bezier(0.45, 0, 0.25, 1) 1s infinite;
+}
+
+.layer-low {
+  animation: layers-low 4.5s cubic-bezier(0.45, 0, 0.25, 1) 1s infinite;
+}
+
+@keyframes layers-top {
+  0%, 100% { translate: 0 0; }
+  9%, 15% { translate: 0 -3.5px; }
+  21% { translate: 0 0.8px; }
+  25% { translate: 0 0; }
+}
+
+@keyframes layers-low {
+  0%, 100% { translate: 0 0; }
+  9%, 15% { translate: 0 2.5px; }
+  21% { translate: 0 -0.6px; }
+  25% { translate: 0 0; }
+}
+
+/* </>: the brackets spring outward, the slash flips round once, then the brackets snap back in */
+.code-left {
+  animation: code-left 5s cubic-bezier(0.45, 0, 0.25, 1) 1s infinite;
+}
+
+.code-right {
+  animation: code-right 5s cubic-bezier(0.45, 0, 0.25, 1) 1s infinite;
+}
+
+.code-slash {
+  animation: code-slash 5s cubic-bezier(0.65, 0, 0.35, 1) 1s infinite;
+}
+
+@keyframes code-left {
+  0%, 100% { translate: 0 0; }
+  8%, 16% { translate: -2.5px 0; }
+  21% { translate: 0.6px 0; }
+  24% { translate: 0 0; }
+}
+
+@keyframes code-right {
+  0%, 100% { translate: 0 0; }
+  8%, 16% { translate: 2.5px 0; }
+  21% { translate: -0.6px 0; }
+  24% { translate: 0 0; }
+}
+
+@keyframes code-slash {
+  0%, 4% { rotate: 0deg; }
+  18%, 100% { rotate: 180deg; }
+}
+
 /* hero bio reading guide: hero.svelte steps .is-reading through the words. the lit word snaps to
    periwinkle and, once the guide moves on, fades slowly back to its usual color, leaving a soft
    trail behind the current word */
@@ -2130,13 +2224,21 @@ transform: scale(0.95);
   18%, 100% { rotate: calc(var(--star-tilt, 12deg) + 360deg); }
 }
 
+/* the big star: star3.png used as a mask and filled with the pink of the hero's design icon (.hero-icon-design) */
 .hero-star-1 {
   --star-tilt: 16deg;
+  background: #d49ac2;
+  -webkit-mask: url('/star3.png') center / contain no-repeat;
+  mask: url('/star3.png') center / contain no-repeat;
 }
 
-/* second star: same 5s loop, starting 0.25s after the first */
+/* second star: same 5s loop, starting 0.25s after the first. star2.png as a mask, filled with the periwinkle
+   of the underline under "design & code" (hero.svelte), softer than the code icon's so it stays the quieter star */
 .hero-star-2 {
   animation-delay: 1.75s;
+  background: #aebaff;
+  -webkit-mask: url('/star2.png') center / contain no-repeat;
+  mask: url('/star2.png') center / contain no-repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {

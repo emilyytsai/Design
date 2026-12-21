@@ -214,7 +214,16 @@
         <span class="mt-4 block font-body font-normal text-[1.375rem] leading-snug sm:text-[1.75rem] md:text-[2rem] xl:text-[2.0625rem] 2xl:text-[2.375rem]">
           <span class="text-[#1f1f1f]/60">Turning ideas into reality with</span>
           <br />
-          <span class="relative inline-block whitespace-nowrap font-display font-semibold">
+          <!-- layers (the design tools' layers panel) before "design" and </> after "code!", outside the underlined
+               words. each has its own idle animation (app.css). the line is kept whole so an icon never wraps onto
+               a line by itself -->
+          <span class="whitespace-nowrap">
+          <svg class="hero-word-icon hero-icon-design" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="layer-top" d="M12 3.5 21 8.5 12 13.5 3 8.5Z" />
+            <path class="layer-mid" d="M3 12.8 12 17.8 21 12.8" />
+            <path class="layer-low" d="M3 16.8 12 21.8 21 16.8" />
+          </svg><!-- no space here: the icon's margin alone sets the gap
+          --><span class="relative inline-block whitespace-nowrap font-display font-semibold">
             design & code
             <svg
               class="absolute -bottom-1 left-0 w-full overflow-visible"
@@ -232,7 +241,11 @@
                 vector-effect="non-scaling-stroke"
               />
             </svg>
-          </span><span class="font-display font-semibold">!</span>
+          </span><span class="font-display font-semibold">!</span><!--
+          --><svg class="hero-word-icon hero-icon-code" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="code-left" d="m8 7-5 5 5 5" /><path class="code-right" d="m16 7 5 5-5 5" /><path class="code-slash" d="m13.5 4-3 16" />
+          </svg>
+          </span>
         </span>
       </h1>
 
@@ -378,20 +391,18 @@
              spot on it at any screen size or zoom. scales from the same center as the blob on hover, so the
              stars ride out with its edge instead of just growing in place (the bob already carries them via bobLayer) -->
         <div class="pointer-events-none absolute -inset-8 h-[calc(100%+4rem)] w-[calc(100%+4rem)] sm:-inset-10 sm:h-[calc(100%+5rem)] sm:w-[calc(100%+5rem)] md:-inset-12 md:h-[calc(100%+6rem)] md:w-[calc(100%+6rem)] transition duration-500 ease-out group-hover:scale-[1.03]">
-          <!-- doodle star perched on the blob's top-left edge; spins once every 5s -->
-          <img
-            src="/star3.png"
-            alt=""
+          <!-- doodle star perched on the blob's top-left edge; spins once every 5s. the image's shape is used as a
+               mask so it can be tinted the site's pink (.hero-star-1 in app.css) -->
+          <span
             aria-hidden="true"
-            class="hero-star hero-star-1 absolute left-[2.2%] top-[9.1%] w-[22.9%] select-none"
-          />
-          <!-- smaller filled star tucked just below and left of it; same spin, 0.25s behind -->
-          <img
-            src="/star2.png"
-            alt=""
+            class="hero-star hero-star-1 absolute left-[2.2%] top-[9.1%] block aspect-square w-[22.9%] select-none"
+          ></span>
+          <!-- smaller filled star tucked just below and left of it; same spin, 0.25s behind. tinted periwinkle the
+               same way as the big one (.hero-star-2 in app.css) -->
+          <span
             aria-hidden="true"
-            class="hero-star hero-star-2 absolute left-[0.2%] top-[33.6%] w-[11.5%] opacity-50 select-none"
-          />
+            class="hero-star hero-star-2 absolute left-[0.2%] top-[33.6%] block aspect-square w-[11.5%] select-none"
+          ></span>
         </div>
 
       </div>
