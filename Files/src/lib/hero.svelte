@@ -5,22 +5,7 @@
 
   // bio, as runs of plain and bold text. split into words below for the reading guide
   const bioSegments = [
-    { text: 'Currently a ', bold: false },
-    { text: 'Computer Science', bold: true },
-    { text: ' major with minors in ', bold: false },
-    { text: 'Data Science', bold: true },
-    { text: ' and ', bold: false },
-    { text: 'Communication Studies', bold: true },
-    {
-      text: ' at CSU Fullerton. I am the', bold:false },
-    { text: ' President', bold:true},
-    { text: ' of', bold:false}, 
-    { text: ' VGDC', bold:true },
-    { text: ' (Video Game Development Club) and also an', bold: false},
-    { text: ' Event Specialist Campus Launcher', bold: true },
-    { text: ' at ', bold: false },
-    { text: 'DoorDash', bold: true },
-    { text: '! ♡', bold: false }
+    { text: 'Currently a Computer Science Major with Minors in Data Science and Communication Studies @ CSU Fullerton.'}
   ];
 
   // each word remembers whether a space follows it, so "DoorDash" + "!" stay joined
