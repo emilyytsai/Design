@@ -35,7 +35,7 @@
   const cards = [
     {
       title: 'video games in rotation:',
-      items: ['valorant', 'overwatch', 'clash royale', 'slay the spire 2'],
+      items: ['Valorant', 'Overwatch', 'Balatro', 'Slay the Spire 2'],
       // phones only: its short list sits beside the taller songs card, so a bigger size fills the gap
       itemSize: 'text-[0.96875rem]',
       image: {

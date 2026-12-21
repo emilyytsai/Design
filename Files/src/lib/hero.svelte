@@ -188,7 +188,7 @@
 <!-- at least as tall as the screen (content centered), so projects is out of sight until you scroll; then
      projects rolls up over it (rollUnder) -->
 <section
-  id="home"
+  id="about"
   use:rollUnder
   class="hero-roll relative z-20 flex lg:sticky min-h-[100svh] w-full flex-col justify-center"
   style="background-color: #ffffff;"

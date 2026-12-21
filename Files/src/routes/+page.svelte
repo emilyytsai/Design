@@ -21,7 +21,7 @@
   //   showIntro = false;
   // }, 2000);
 
-  // in-page links (#home, #projects, ...: the side nav, mobile menu, "Emi", View My Work) glide to
+  // in-page links (#about, #projects, ...: the side nav, mobile menu, "Emi", View My Work) glide to
   // their section with a quick eased scroll instead of jumping. it takes longer for longer trips but
   // stays snappy (0.45s to 0.9s). it glides even with reduced motion turned on.
   // links to projects (View My Work, the nav) instead scroll on to where its cards have finished becoming the
@@ -79,7 +79,7 @@
       if (!target) return;
       e.preventDefault();
       history.pushState(null, '', `#${id}`);
-      let y = id === 'home' ? 0 : target.getBoundingClientRect().top + window.scrollY;
+      let y = id === 'about' ? 0 : target.getBoundingClientRect().top + window.scrollY;
       const finish = id === 'projects' && target.firstElementChild ? lineupFinishY(target.firstElementChild) : null;
       if (finish !== null) playTo(y, finish);
       // projects without the roll-up (below lg): still a slow, gentle glide rather than the quick one
@@ -241,17 +241,17 @@
   // side nav: collapses to dashes once scrolled, marks the section in view, and flips its text color
   // to stay readable over the white page and the floating dark panels (projects, contact)
   const navLinks = [
-    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
     { id: 'projects', label: 'Projects' },
     { id: 'experience', label: 'Experience' },
-    { id: 'contact', label: 'Contact' },
     { id: 'gallery', label: 'Gallery' },
-    { id: 'extra', label: 'Extra' }
+    { id: 'extra', label: 'Extra' },
+    { id: 'contact', label: 'Contact' }
   ];
 
   let navCollapsed = false;
   let navOnDark = false;
-  let activeSection = 'home';
+  let activeSection = 'about';
 
   // side nav hover/open state, mirrored onto its light copy (which ignores the pointer)
   let sideNavEl: HTMLElement;
@@ -294,14 +294,14 @@
     });
     updateLightClip();
 
-    // active: the last section whose top has passed 40% down the viewport; extra (the last one) once at the bottom
+    // active: the last section whose top has passed 40% down the viewport; contact (the last one) once at the bottom
     const line = window.innerHeight * 0.4;
-    let current = 'home';
+    let current = 'about';
     for (const { id } of navLinks) {
       const r = document.getElementById(id)?.getBoundingClientRect();
       if (r && r.top <= line) current = id;
     }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'extra';
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
     activeSection = current;
   }
 
@@ -494,12 +494,12 @@
       in:slide={{ duration: 200 }}
       out:slide={{ duration: 200 }}
     >
-      <a href="#home" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Home</a>
+      <a href="#about" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">About</a>
       <a href="#projects" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Projects</a>
       <a href="#experience" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Experience</a>
-      <a href="#contact" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Contact</a>
       <a href="#gallery" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Gallery</a>
       <a href="#extra" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Extra</a>
+      <a href="#contact" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Contact</a>
     </div>
   </div>
 {/if}
@@ -513,11 +513,22 @@
 <!-- experience (title on the white page, a deck of cards that slides out into a row as you scroll) -->
 <Experience />
 
+<!-- gallery (light surface, matches the hero) -->
+<Gallery />
+
+<!-- divider between gallery and extra: the "EXTRA ★" marquee bar, on the white page below the photos -->
+<div class="section-divider mt-12 mb-5 sm:mt-14 sm:mb-7 lg:mt-16 lg:mb-8">
+  <Marquee />
+</div>
+
+<!-- extra: four standalone panels straight on the white page (no wrapper panel) -->
+<Extra />
+
 <!-- contact: a floating light grey panel. it's light, so it isn't marked data-nav-dark and the side
      nav keeps its dark ink over it. it holds in the middle of the screen for a bit of scrolling (scrollHold) -->
 <div id="contact" use:scrollHold class="mt-8 w-full sm:mt-12">
   <!-- as wide as the panel, so the stars can hang off its corners (the panel itself clips what sticks out).
-       z above gallery and experience (z-20), whose white backgrounds would cover the stars -->
+       z above the sections before it (z-20), whose white backgrounds would cover the stars -->
   <div class="section-divider relative z-[25]">
     <div class="dark-panel panel-plum pt-14 pb-12 sm:pt-20 sm:pb-[4.5rem]" style="width: 100%">
       <Contact />
@@ -531,17 +542,6 @@
     </span>
   </div>
 </div>
-
-<!-- gallery (light surface, matches the hero) -->
-<Gallery />
-
-<!-- divider between gallery and extra: the "EXTRA ★" marquee bar, on the white page below the photos -->
-<div class="section-divider mt-12 mb-5 sm:mt-14 sm:mb-7 lg:mt-16 lg:mb-8">
-  <Marquee />
-</div>
-
-<!-- extra: four standalone panels straight on the white page (no wrapper panel) -->
-<Extra />
 
 <!-- footer -->
   <!-- signature -->

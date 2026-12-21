@@ -125,7 +125,11 @@ export function scrollLineup(node: HTMLElement) {
       card.classList.toggle('is-row', inRow); // can show its picture
       if (!inRow) card.classList.remove('is-tapped');
       contents[i].style.opacity = picture > 0 && picture < 1 ? String(picture) : '';
-      style.pointerEvents = inRow || picture >= 1 ? '' : 'none';
+      // clickable in the row (hover/tap shows its picture) and as soon as it's in its grid spot, even while its
+      // picture is still fading in: the pictures fade in one after another until the very end, so stopping a little
+      // short of it (or starting back up) would otherwise leave cards that look done but ignore clicks.
+      // only while it's moving between the two does it let clicks through to nothing
+      style.pointerEvents = inRow || widened >= 1 ? '' : 'none';
       if (widened >= 1) {
         style.translate = style.scale = style.borderRadius = '';
         pictures[i].style.scale = pictures[i].style.translate = '';
@@ -268,11 +272,12 @@ export function scrollLineup(node: HTMLElement) {
     window.scrollBy({ top: node.getBoundingClientRect().top - pinTop + done, behavior: 'instant' });
   };
 
-  // only finished cards can be opened. until then, a tap on a touch screen does what hovering does with a mouse:
-  // it shows the slice's picture, until that slice is tapped again or the tap lands somewhere else
+  // slices in the row can't be opened: a tap on a touch screen does what hovering does with a mouse instead,
+  // showing the slice's picture until that slice is tapped again or the tap lands somewhere else. once a card is
+  // in its grid spot it opens, even if its picture hasn't faded in yet
   const hovers = window.matchMedia('(hover: hover) and (pointer: fine)');
   const onClick = (event: MouseEvent) => {
-    const slice = (event.target as Element).closest?.('.is-slice');
+    const slice = (event.target as Element).closest?.('.is-slice.is-row');
     for (const card of cards) {
       card.classList.toggle('is-tapped', card === slice && !hovers.matches && !card.classList.contains('is-tapped'));
     }

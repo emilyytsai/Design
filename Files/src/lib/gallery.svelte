@@ -255,7 +255,7 @@
 
   <svelte:window bind:innerWidth />
 
-  <!-- white page section between the contact panel and extra -->
+  <!-- white page section between experience and extra -->
   <section id="gallery" class="relative z-20 w-full pt-10 pb-8 sm:pt-14 sm:pb-12" style="background-color: #ffffff;">
 
     <div class="fade-in font-body mx-auto w-full max-w-2xl px-4 pb-3 pt-10 sm:space-y-3 lg:max-w-5xl lg:space-y-5">
