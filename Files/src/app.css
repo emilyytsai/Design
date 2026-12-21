@@ -1849,6 +1849,81 @@ transform: scale(0.95);
   --slide-shift: 1.25em;
 }
 
+/* the case study's first link (usually the demo): filled with the project's accent so it reads as
+   the main action; the rest stay outlined */
+.cs-link.cs-link-primary {
+  background: var(--cs-accent);
+  color: var(--cs-on-accent);
+}
+
+/* ============================================================
+   CTA hierarchy: primary .cta-sharp (one per view: dark, offset shadow, star),
+   secondary .cta-secondary (flat outline, no shadow), tertiary .text-link (plain link)
+   ============================================================ */
+
+/* secondary: same size and shape as the primary so they sit as a pair, but flat. no fill, no
+   offset shadow, no lift, so it's clearly the second choice */
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  /* vertical only: this rule comes after .slide-btn, so a left/right padding here would wipe out the
+     extra right padding .slide-btn leaves for the arrow */
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 9999px;
+  background: transparent;
+  color: #1f1f1f;
+  border: 2px solid rgba(31, 31, 31, 0.55);
+}
+
+.cta-secondary:hover,
+.cta-secondary:focus-visible {
+  border-color: #1f1f1f;
+}
+
+/* the dark fill covers the border too, so no light ring shows between them */
+.cta-secondary.slide-btn .slide-fill {
+  inset: -2px;
+}
+
+/* tertiary: an inline link with an underline that grows in on hover and a ↗ that nudges out */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.25rem 0;
+  font-weight: 600;
+  color: #1f1f1f;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1.5px no-repeat,
+    linear-gradient(#e3b3d3, #e3b3d3) left bottom / 100% 1.5px no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.text-link svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+  background-size: 100% 1.5px, 100% 1.5px;
+}
+
+.text-link:hover svg,
+.text-link:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide-text,
   .slide-arr,

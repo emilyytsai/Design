@@ -8,11 +8,11 @@
 
   export let cs: CaseStudy;
 
-  // the title links to the live demo (a 'Demo' or 'Demo Video' link) when there is one, otherwise to
-  // the GitHub repo; projects with neither keep a plain title
+  // the title links to the first link (demo, github, etc)
   $: titleLink =
     cs.links.find((l) => l.label.toLowerCase().startsWith('demo')) ??
-    cs.links.find((l) => l.label.toLowerCase() === 'github');
+    cs.links.find((l) => l.label.toLowerCase() === 'github') ??
+    cs.links[0];
 
   // link buttons fill with the project's accent on hover; pick dark or light text so the label
   // stays readable on it (accents range from pale cream to deep blue)
@@ -241,6 +241,25 @@
             {/if}
           </p>
           <p data-hero-text class="cs-reveal mt-2 font-body text-base text-[#f4ebf2]/75 sm:text-lg">{cs.tagline}</p>
+          {#if cs.links.length}
+            <div data-hero-text class="cs-reveal btn-row !justify-start mt-5">
+              <!-- the first link (usually the live demo) is the filled primary; the rest stay outlined -->
+              {#each cs.links as link, i}
+                <SlideLink
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pill-btn cs-link {i === 0 ? 'cs-link-primary' : ''}"
+                  icon="external"
+                  style="border-color: {cs.accent}{i === 0 ? '' : '99'}; --cs-on-accent: {inkOn(cs.accent)};"
+                  fill={i === 0 ? '#ffffff' : cs.accent}
+                  onFill={i === 0 ? '#1f1f1f' : inkOn(cs.accent)}
+                >
+                  {link.label}
+                </SlideLink>
+              {/each}
+            </div>
+          {/if}
         </div>
       </div>
     </div>
@@ -273,25 +292,6 @@
           </div>
         </div>
       {/each}
-
-      {#if cs.links.length}
-        <div data-body class="cs-reveal btn-row !justify-start pt-2">
-          {#each cs.links as link}
-            <SlideLink
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="pill-btn cs-link"
-              star
-              style="border-color: {cs.accent}99;"
-              fill={cs.accent}
-              onFill={inkOn(cs.accent)}
-            >
-              {link.label}
-            </SlideLink>
-          {/each}
-        </div>
-      {/if}
     </div>
   </div>
 

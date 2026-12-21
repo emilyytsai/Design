@@ -2,7 +2,6 @@
   <script lang="ts">
     import { onMount, tick } from 'svelte';
     import PhotoModal from './photo-modal.svelte';
-    import SlideLink from './slide-link.svelte';
     import { scrollAssemble } from './scroll-assemble';
     import { waveIn } from './scroll-entrances';
 
@@ -271,18 +270,11 @@
     </div>
 
     <div class="fade-in mt-2 flex justify-center px-4">
-      <SlideLink
-        href="https://www.emiroll.dev/gallery"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="cta-sharp-outline cta-rounded cta-pink"
-        star
-        fill="#e3b3d3"
-        onFill="#1f1f1f"
-        style="font-weight: 500"
-      >
+      <!-- tertiary: an optional detour to another site, so a text link rather than a button -->
+      <a href="https://www.emiroll.dev/gallery" target="_blank" rel="noopener noreferrer" class="text-link">
         See more on emiroll
-      </SlideLink>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+      </a>
     </div>
 
     <div use:waveIn class:is-expanded={expanded} class:is-returning={returning} class="masonry-viewport fade-in mx-auto mt-8 h-[28rem] w-full max-w-[110rem] px-4 sm:h-[34rem] sm:px-6 lg:h-[38rem] lg:px-10">

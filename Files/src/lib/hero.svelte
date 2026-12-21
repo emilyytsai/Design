@@ -249,8 +249,8 @@
       </p>
 
       <div class="mt-2 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
-        <!-- slide hover: View My Work fills white, Resume fills dark -->
-        <SlideLink href="#projects" class="cta-sharp hero-cta" fill="#ffffff" onFill="#1f1f1f" style="font-weight: 500" star>
+        <!-- primary cta-->
+        <SlideLink href="#projects" class="cta-sharp hero-cta" fill="#ffffff" onFill="#1f1f1f" style="font-weight: 500" icon="star">
           View My Work
         </SlideLink>
 
@@ -258,9 +258,9 @@
           href="/Emily_Tsai_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          class="cta-sharp-outline hero-cta"
+          class="cta-secondary hero-cta"
           fill="#1f1f1f"
-          star
+          icon="external"
           onFill="#efeff2"
           style="font-weight: 500"
         >
