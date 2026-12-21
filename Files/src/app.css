@@ -1405,8 +1405,8 @@ transform: scale(0.95);
   color: transparent;
 }
 
-/* solid section titles: gallery in the site's brighter pink (the one in the projects title), contact
-   in the periwinkle (the side nav keeps its own gradients) */
+/* solid section titles: projects and gallery in the site's brighter pink, contact in the periwinkle (the side
+   nav keeps its own gradients) */
 .label-pink {
   color: #e3b3d3;
 }
@@ -1415,13 +1415,6 @@ transform: scale(0.95);
   color: #8a9aee;
 }
 
-/* projects: periwinkle on both ends with the dusty pink in the middle */
-.label-gradient-center {
-  background: linear-gradient(135deg, #b5c1ff 0%, #e3b3d3 50%, #b5c1ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 /* hero entrance: navbar, copy and portrait pulse in on load, zooming in past full size, back out a
    touch, then settling. they land one after another: navbar, then copy, then portrait. backwards
@@ -1486,13 +1479,13 @@ transform: scale(0.95);
   /* bright white over the dark panel so the nav reads clearly there */
   --nav-ink: #ffffff;
   --nav-soft: #5e5e5e;
-  /* same colors as the section title on dark (.label-gradient-center, PROJECTS) */
+  /* the light pastel gradient (periwinkle and the projects pink) so it reads on the dark panel */
   --nav-accent: linear-gradient(135deg, #b5c1ff 0%, #e3b3d3 50%, #b5c1ff 100%);
   --nav-line: linear-gradient(90deg, #b5c1ff, #e3b3d3);
 }
 
 /* the highlight follows the section in view, not just the background behind the nav: on projects
-   it uses the projects title's light pastel gradient (.label-gradient-center) even before the dark
+   it uses the light pastel gradient (periwinkle and the projects pink) even before the dark
    panel reaches the nav */
 .side-nav.at-projects {
   --nav-accent: linear-gradient(135deg, #b5c1ff 0%, #e3b3d3 50%, #b5c1ff 100%);
@@ -2319,12 +2312,6 @@ transform: scale(0.95);
   .deal-card:hover .deal-star {
     rotate: calc(var(--tilt, 12deg) + 360deg);
   }
-}
-
-/* extra section: the side nav highlight uses the gallery colors run the other way, like contact */
-.side-nav.at-extra {
-  --nav-accent: linear-gradient(270deg, #8a9aee 0%, #a3a6ea 55%, #d4a6c6 100%);
-  --nav-line: linear-gradient(90deg, #d4a6c6, #8a9aee);
 }
 
 /* panel-width row (the marquee divider and the extra cards): lined up with the panels' edges */

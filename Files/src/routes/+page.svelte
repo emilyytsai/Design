@@ -245,7 +245,6 @@
     { id: 'projects', label: 'Projects' },
     { id: 'experience', label: 'Experience' },
     { id: 'gallery', label: 'Gallery' },
-    { id: 'extra', label: 'Extra' },
     { id: 'contact', label: 'Contact' }
   ];
 
@@ -294,7 +293,8 @@
     });
     updateLightClip();
 
-    // active: the last section whose top has passed 40% down the viewport; contact (the last one) once at the bottom
+    // active: the last section whose top has passed 40% down the viewport; contact (the last one in the nav) once at
+    // the bottom. extra, below contact, isn't in the nav, so contact stays lit through it
     const line = window.innerHeight * 0.4;
     let current = 'about';
     for (const { id } of navLinks) {
@@ -439,7 +439,6 @@
   class:is-open={navOpen}
   class:at-projects={activeSection === 'projects'}
   class:at-contact={activeSection === 'contact'}
-  class:at-extra={activeSection === 'extra'}
   aria-label="Primary"
   on:mouseenter={() => (navOpen = true)}
   on:mouseleave={() => (navOpen = false)}
@@ -456,7 +455,6 @@
   class:is-open={navOpen}
   class:at-projects={activeSection === 'projects'}
   class:at-contact={activeSection === 'contact'}
-  class:at-extra={activeSection === 'extra'}
   style="clip-path: {lightClip};"
   aria-hidden="true"
   inert
@@ -498,7 +496,6 @@
       <a href="#projects" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Projects</a>
       <a href="#experience" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Experience</a>
       <a href="#gallery" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Gallery</a>
-      <a href="#extra" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Extra</a>
       <a href="#contact" on:click={toggleMenu} class="hover:text-[#b5c1ff] transition">Contact</a>
     </div>
   </div>
@@ -515,14 +512,6 @@
 
 <!-- gallery (light surface, matches the hero) -->
 <Gallery />
-
-<!-- divider between gallery and extra: the "EXTRA ★" marquee bar, on the white page below the photos -->
-<div class="section-divider mt-12 mb-5 sm:mt-14 sm:mb-7 lg:mt-16 lg:mb-8">
-  <Marquee />
-</div>
-
-<!-- extra: four standalone panels straight on the white page (no wrapper panel) -->
-<Extra />
 
 <!-- contact: a floating light grey panel. it's light, so it isn't marked data-nav-dark and the side
      nav keeps its dark ink over it. it holds in the middle of the screen for a bit of scrolling (scrollHold) -->
@@ -542,6 +531,14 @@
     </span>
   </div>
 </div>
+
+<!-- extra: a bonus at the very bottom, past contact, and not in the nav. the "EXTRA ★" marquee bar leads into
+     it, then four standalone panels straight on the white page (no wrapper panel) -->
+<div class="section-divider mt-12 mb-5 sm:mt-14 sm:mb-7 lg:mt-16 lg:mb-8">
+  <Marquee />
+</div>
+
+<Extra />
 
 <!-- footer -->
   <!-- signature -->

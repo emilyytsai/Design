@@ -127,7 +127,7 @@
   <div class="mx-auto w-full max-w-6xl px-4">
 
     <div class="fade-in mx-auto max-w-2xl text-center">
-      <span class="label-gradient-center label-script inline-block text-[2.5rem] sm:text-[3rem]">Projects</span>
+      <span class="label-pink label-script inline-block text-[2.5rem] sm:text-[3rem]">Projects</span>
       <h4 use:scrollAssemble class="mt-3 font-display text-3xl font-semibold text-[#f4ebf2] sm:text-4xl md:text-5xl">
         Product design, end to end
       </h4>
