@@ -9,7 +9,7 @@
  */
 
 // how softly effects catch up with the scroll, in ms: roughly how long they keep easing after scrolling
-// stops is three times this. higher = smoother but further behind. shared with scroll-lineup and scroll-unfold
+// stops is three times this. higher = smoother but further behind. shared with scroll-unfold
 export const SETTLE = 160;
 
 export function follow(apply: (value: number) => void, { settle = SETTLE, rest = 0.001 } = {}) {

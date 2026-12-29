@@ -1,23 +1,29 @@
-<!-- projects (bento grid) -->
+<!-- projects: the first project is a wide card, then come two rows of two, then the games on one grey card. on
+     phones the projects are a short row that swipes sideways. they grow to their full size as you scroll to them (scrollGrow), and the games' screenshots spin once like an odometer (scrollOdometer). the cards' colors: cardColor in case-studies.ts -->
 <script lang="ts">
-  import { caseStudies, type CaseStudy } from './case-studies';
+  import { caseStudies, cardColor, type CaseStudy } from './case-studies';
   import { tick } from 'svelte';
   import CaseStudyModal from './case-study-modal.svelte';
+  import ProjectCaption from './project-caption.svelte';
   import { scrollAssemble } from './scroll-assemble';
-  import { scrollLineup } from './scroll-lineup';
+  import { scrollFade } from './scroll-fade';
+  import { scrollGrow } from './scroll-grow';
+  import { scrollOdometer } from './scroll-odometer';
 
-  // the color of each project's slice before the cards open up. any css color works. (on phones the slices
-  // stand in a different order, grouped by the row they drop to)
-  const sliceColors = [
-    '#343b4b', // SonarPath
-    '#0D0D0D', // FinLife
-    '#e9d7e4', // emiroll
-    '#b5b5b5', // HUG Atelier
-    '#172857', // NodeBud
-    '#68A38F', // Oddinary Farm
-    '#CBADCC', // Country Life Cafe
-    '#5b96a1', // Wave Rave
-    '#B7ABD1' // Out of This World Cafe
+  // the first project waits for the panel to fade. the games don't grow
+  const grow = (node: HTMLElement, size: CaseStudy['size']) =>
+    size === 'game' ? undefined : scrollGrow(node, { afterPanel: size === 'lead' });
+
+  const products = caseStudies.filter((cs) => cs.size !== 'game');
+  const games = caseStudies.filter((cs) => cs.size === 'game');
+
+  // where each project's star sits: half off a different edge, like Experience's. the games don't have one
+  const starSpots = [
+    'top: -0.875rem; right: 14%; --tilt: 14deg',
+    'bottom: -0.75rem; left: var(--star-left, 24%); --tilt: -16deg',
+    'top: -1rem; left: 10%; --tilt: 20deg',
+    'top: -1rem; right: 16%; --tilt: -10deg',
+    'bottom: -0.875rem; right: 18%; --tilt: 12deg'
   ];
 
   let active: CaseStudy | null = null;
@@ -56,11 +62,6 @@
     el.style.transition = '';
     el.focus({ preventScroll: true });
   }
-
-  // an odd number of standard cards leaves the last one alone in its row; stretch it to fill
-  const standardCount = caseStudies.filter((cs) => cs.size === 'standard').length;
-  const lastId = caseStudies[caseStudies.length - 1].id;
-  const isOrphan = (cs: CaseStudy) => standardCount % 2 === 1 && cs.id === lastId && cs.size === 'standard';
 
   // phone carousel in a narrow desktop window: a mouse can't swipe, so click-and-drag scrolls it instead.
   // a real drag swallows the click so it doesn't open a case study by accident. touch keeps the
@@ -121,55 +122,54 @@
   }
 </script>
 
-<section id="projects" class="dark-panel relative z-20 pb-24 pt-16 sm:pb-32 sm:pt-20" data-nav-dark>
-  <!-- the cards start lined up in a row as slices of color, and scrolling turns them into the grid (scrollLineup) -->
-  <div use:scrollLineup>
-  <div class="mx-auto w-full max-w-6xl px-4">
+{#snippet card(cs: CaseStudy, i: number)}
+  <button
+    type="button"
+    use:grow={cs.size}
+    on:click={(e) => open(cs, e)}
+    class:is-source={active?.id === cs.id}
+    class="bento-card project-{cs.size} text-left"
+    style={`--card: ${cardColor(cs)}; --i: ${i}`}
+  >
+    <span class="project-content">
+      <span class="project-shot" data-nav-dark={cs.darkShot ? '' : undefined}>
+        <img src={cs.image} alt="" loading="lazy" draggable="false" />
+      </span>
+      <span class="project-caption"><ProjectCaption {cs} /></span>
+    </span>
+    {#if cs.size !== 'game'}
+      <span class="deal-star" style={starSpots[i % starSpots.length]} aria-hidden="true">★</span>
+    {/if}
+  </button>
+{/snippet}
 
-    <div class="fade-in mx-auto max-w-2xl text-center">
-      <span class="label-pink label-script inline-block text-[2.5rem] sm:text-[3rem]">Projects</span>
-      <h4 use:scrollAssemble class="mt-3 font-display text-3xl font-semibold text-[#f4ebf2] sm:text-4xl md:text-5xl">
-        Product design, end to end
-      </h4>
-      <p class="mt-3 font-body text-base text-[#f4ebf2]/60 sm:text-lg">
-        A few case studies from problem to shipped product & the UI/UX work that supports them!
-      </p>
+<!-- a light grey panel that rolls up over the hero, then fades into the white page (scrollFade) -->
+<section id="projects" use:scrollFade class="dark-panel panel-plum relative z-20 pb-10 pt-16 sm:pb-12 sm:pt-20">
+  <div class="fade-in mx-auto max-w-2xl px-4 text-center">
+    <span class="label-pink label-script inline-block text-[2.5rem] sm:text-[3rem]">Projects</span>
+    <h4 use:scrollAssemble class="mt-3 font-display text-3xl font-semibold text-[#1f1f1f] sm:text-4xl md:text-5xl">
+      Product design, end to end
+    </h4>
+    <p class="mt-3 font-body text-base text-[#1f1f1f]/60 sm:text-lg">View my case studies!</p>
+  </div>
+
+  <div use:dragScroll class="project-row project-group mt-9 sm:mt-12" class:is-expanded={expanded} class:is-returning={returning}>
+    {#each products as cs, i (cs.id)}
+      {@render card(cs, i)}
+    {/each}
+  </div>
+
+  <!-- one grey card for all of the games -->
+  <div class="games-card">
+    <div class="fade-in flex flex-wrap items-baseline gap-x-8 gap-y-1">
+      <h5 use:scrollAssemble class="font-display text-3xl font-semibold text-[#1f1f1f] sm:text-4xl">Games</h5>
+      <p class="font-body text-base text-[#1f1f1f]/60 sm:text-lg">UI/UX work for Unity games!</p>
     </div>
-
-    <!-- phones: two rows that swipe sideways instead of a long stack, columns sized so the next pair peeks in from the edge -->
-    <div use:dragScroll class:is-expanded={expanded} class:is-returning={returning} class="bento-scroller mt-12 grid gap-5 max-sm:-mx-4 max-sm:auto-cols-[82%] max-sm:grid-flow-col max-sm:grid-rows-2 max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-3 max-sm:mt-9 max-sm:-mb-3 sm:grid-flow-row-dense sm:grid-cols-2 lg:auto-rows-[240px] lg:grid-cols-4">
-      {#each caseStudies as cs, i (cs.id)}
-        <button
-          type="button"
-          on:click={(e) => open(cs, e)}
-          class:is-source={active?.id === cs.id}
-          class="bento-card group aspect-[4/3] text-left sm:aspect-[16/10] lg:aspect-auto {cs.size === 'featured' ? 'sm:col-span-2 lg:col-span-2 lg:row-span-2' : isOrphan(cs) ? 'sm:col-span-2 lg:col-span-4 lg:row-span-1' : 'lg:col-span-2 lg:row-span-1'}"
-          style={`--pq-accent: ${cs.accent}; --slice: ${sliceColors[i] ?? cs.accent}; --i: ${i}`}
-        >
-          <div class="bento-card-clip relative h-full w-full">
-            <img src={cs.image} alt={cs.title} class="bento-card-img absolute inset-0 h-full w-full object-cover" loading="lazy" draggable="false" />
-            <div class="bento-card-scrim-light absolute"></div>
-
-            <div class="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 sm:p-6">
-              <div class="flex flex-wrap gap-1.5">
-                {#each cs.tags.slice(0, cs.size === 'featured' ? 5 : 3) as tag}
-                  <span class="tech-tag !text-[0.68rem]">{tag}</span>
-                {/each}
-              </div>
-
-              <p class="font-display text-xl font-bold text-[#f4ebf2] sm:text-2xl">{cs.title}</p>
-              <p class="font-body text-sm text-[#f4ebf2]/75 sm:text-base">{cs.tagline}</p>
-
-              <!-- the star does one spin when the card is hovered -->
-              <span class="mt-2 inline-flex w-fit items-center gap-1.5 font-body text-sm font-semibold text-[#f4ebf2]">
-                View case study <span class="case-star" aria-hidden="true">★</span>
-              </span>
-            </div>
-          </div>
-        </button>
+    <div use:scrollOdometer class="project-group mt-5 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-7 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-4" class:is-expanded={expanded} class:is-returning={returning}>
+      {#each games as cs, i (cs.id)}
+        {@render card(cs, i)}
       {/each}
     </div>
-  </div>
   </div>
 </section>
 

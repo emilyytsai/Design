@@ -674,126 +674,351 @@ transform: scale(0.95);
 .bento-card {
   position: relative;
   border-radius: 1.5rem;
-  overflow: hidden;
-  /* the panel's own color: a lighter one shows as a thin line around the rounded edges */
-  background: #1f1f1f;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.45s ease;
+  /* cardColor in case-studies.ts */
+  background: var(--card);
+  color: #1f1f1f;
+  transition: transform 0.3s ease, opacity 0.45s ease;
 }
 
-/* mouse only: a tap leaves a sticky :hover on touch screens, and the lift would get clipped by the
-   phone carousel's scroll box */
+/* on hover the card lifts a little, like Extra's, and its star spins (.deal-star, shared with
+   Experience).
+   mouse only: a tap leaves a sticky :hover on touch screens */
 @media (hover: hover) and (pointer: fine) {
   .bento-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 45px -15px rgba(80, 40, 60, 0.35);
-  }
-
-  .bento-card:hover .bento-card-img {
-    transform: scale(1.06);
+    transform: translateY(-4px);
   }
 }
 
-/* project cards while they're slices of color (scroll-lineup.ts). in the row, a slice shows its picture
-   when it's hovered, when it's tapped on a touch screen (.is-tapped), and for a moment when they light up from
-   left to right (.is-lit), without the dark fade and text that go over it on the finished card */
-.bento-card.is-slice {
-  cursor: default;
-  -webkit-tap-highlight-color: transparent;
+/* what's on a card: the screenshot in a frame of the card's color, with nothing over it, and the
+   text below it on the color itself */
+.bento-card:focus-visible {
+  outline: 3px solid #6f80dc;
+  outline-offset: 4px;
 }
 
-.bento-card.is-slice .bento-card-clip {
-  opacity: 0;
-  transition: opacity 0.28s ease;
+.project-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.625rem;
 }
 
-.bento-card.is-slice .bento-card-clip > :not(img) {
+/* keep the corner radius in sync with SHOT_RADIUS in case-study-modal.svelte */
+.project-shot {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+/* the other games' screenshots on a game's wheel (scroll-odometer.ts) */
+.project-shot .odometer-shot {
+  position: absolute;
+  inset: 0;
   visibility: hidden;
 }
 
-.bento-card.is-row:is(.is-lit, .is-tapped) {
-  transform: translateY(-6px);
+.project-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.bento-card.is-slice.is-row:is(.is-lit, .is-tapped) .bento-card-clip {
-  opacity: 1;
+.project-caption {
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto auto 1fr;
+  padding: 1.125rem 0.75rem 0.75rem;
+  color: #1f1f1f;
+  font-family: 'Montserrat', sans-serif;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .bento-card.is-slice.is-row:hover .bento-card-clip {
-    opacity: 1;
-  }
+.project-title {
+  font-family: 'De Fonte Reduced', 'Montserrat', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
-/* the ★ after "View case study" on the project cards: one spin when the card is hovered */
-.case-star {
-  display: inline-grid;
-  place-items: center;
-  width: 1em;
-  height: 1em;
-  line-height: 1;
+.project-tagline {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .case-star {
-    transition: rotate 0.9s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .bento-card:hover .case-star {
-    rotate: 360deg;
-  }
+/* the tech stack: white pills, so they show on either card color */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
 }
 
-/* phone carousel of project cards (projects-bento.svelte): swipeable, without a visible scrollbar on touch.
-   with a mouse (a narrowed desktop window) it drags, and keeps a thin scrollbar so it's clear it scrolls */
-.bento-scroller {
-  position: relative;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+.project-tag {
+  padding: 0.2rem 0.625rem;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
-.bento-scroller::-webkit-scrollbar {
-  display: none;
+.project-tags {
+  align-self: start;
 }
 
-@media (hover: hover) and (pointer: fine) and (max-width: 639px) {
-  .bento-scroller {
-    cursor: grab;
-    padding-bottom: 0.75rem;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
-  }
-
-  .bento-scroller::-webkit-scrollbar {
-    display: block;
-    height: 6px;
-  }
-
-  .bento-scroller::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 99px;
-  }
-}
-
-.bento-scroller.is-dragging {
-  cursor: grabbing;
-  user-select: none;
-}
-
-.bento-scroller.is-dragging .bento-card {
-  pointer-events: none;
-}
-
-.bento-card-img {
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* clip the scaled image on its own layer; overflow + radius on the transformed card alone
-   antialiases the image's edge past the scrim, which shows up as a hairline on hover */
-.bento-card-clip {
+/* one line of pills: the ones that don't fit wrap out of sight */
+.project-half .project-tags,
+.project-lead .project-tags {
+  --pill: 1.5rem;
+  align-self: end;
+  height: var(--pill);
   overflow: hidden;
-  border-radius: inherit;
-  -webkit-mask-image: -webkit-radial-gradient(white, black);
-  transform: translateZ(0);
+}
+
+.project-half .project-tag,
+.project-lead .project-tag {
+  display: flex;
+  align-items: center;
+  height: var(--pill);
+  padding-block: 0;
+}
+
+/* the grey card all of the games are on: cardColor in case-studies.ts */
+.games-card {
+  margin-top: 0.75rem;
+  padding: 1.125rem;
+  border-radius: 1.5rem;
+  background: #efeff2;
+}
+
+@media (min-width: 640px) {
+  .games-card {
+    margin-top: 1.25rem;
+    padding: 2rem;
+  }
+}
+
+/* the games aren't cards of their own, just a screenshot and text. they're smaller, and on phones (two across) just show the title and tech stack */
+.bento-card.project-game {
+  background: none;
+  border-radius: 1rem;
+  overflow: visible;
+}
+
+.project-game .project-content {
+  padding: 0;
+}
+
+.project-game .project-caption {
+  padding: 0.875rem 0.125rem 0;
+}
+
+.project-game .project-shot {
+  aspect-ratio: 16 / 9;
+}
+
+.project-game .project-title {
+  font-size: 1.375rem;
+}
+
+
+@media (max-width: 639px) {
+  .project-game .project-caption {
+    padding-top: 0.625rem;
+  }
+
+  .project-game .project-title {
+    font-size: 1.0625rem;
+  }
+
+  .project-game .project-tagline {
+    display: none;
+  }
+
+  .project-game .project-tags {
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .project-game .project-tag {
+    padding-inline: 0.4375rem;
+    font-size: 0.6875rem;
+  }
+}
+
+/* the project cards: one under the other on phones, then one wide card and two rows of two */
+.project-row {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* phones: two rows that swipe sideways instead of a long stack, with the next cards peeking in from the edge.
+   the first project is as tall as both rows */
+@media (max-width: 639px) {
+  .project-row {
+    /* the second project's star, moved over so it isn't next to the third's, which is right below it here */
+    --star-left: 78%;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    margin-inline: calc(-1 * var(--panel-gap));
+    /* room above and below for the stars on the cards' edges */
+    margin-block: calc(2.25rem - 1.5rem) -1.5rem;
+    padding: 1.5rem var(--panel-gap);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .project-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-row.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .project-lead {
+    grid-row: span 2;
+  }
+
+  .project-half .project-content,
+  .project-lead .project-content {
+    padding: 0.5rem;
+  }
+
+  .project-half .project-shot {
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-lead .project-shot {
+    flex: 1;
+    aspect-ratio: auto;
+  }
+
+  .project-lead .project-shot img {
+    position: absolute;
+    inset: 0;
+    /* the busy part of SonarPath's map */
+    object-position: 74% 50%;
+  }
+
+  .project-half .project-caption {
+    padding: 0.75rem 0.5rem 0.375rem;
+  }
+
+  .project-lead .project-caption {
+    flex: none;
+    padding: 0.875rem 0.5rem 0.375rem;
+  }
+
+  .project-half .project-title {
+    font-size: 1.25rem;
+  }
+
+  .project-half .project-tagline,
+  .project-lead .project-tagline {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .project-half .project-tag,
+  .project-lead .project-tag {
+    padding-inline: 0.5rem;
+    font-size: 0.6875rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .project-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .project-lead {
+    grid-column: 1 / -1;
+  }
+
+  .project-lead .project-shot,
+  .project-half .project-shot {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-half .project-content,
+  .project-lead .project-content {
+    padding: 0.75rem;
+  }
+
+  /* as wide as the other sections, so the screenshots' heights are set to keep the cards from getting too big */
+  .project-half .project-shot {
+    height: clamp(17rem, 22vw, 23rem);
+    aspect-ratio: auto;
+  }
+
+  .project-half .project-caption {
+    padding: 1.25rem 1.25rem 0.875rem;
+  }
+
+  .project-half .project-title {
+    font-size: 1.75rem;
+  }
+
+
+  .project-half .project-tagline {
+    font-size: 1rem;
+  }
+
+  .project-half .project-tags,
+  .project-lead .project-tags {
+    --pill: 1.75rem;
+    margin-top: 0.875rem;
+  }
+
+  .project-half .project-tag,
+  .project-lead .project-tag {
+    padding-inline: 0.875rem;
+    font-size: 0.8125rem;
+  }
+
+  /* the first project's text goes beside a bigger screenshot */
+  .project-lead .project-content {
+    flex-direction: row;
+  }
+
+  .project-lead .project-shot {
+    width: 62%;
+    height: clamp(20rem, 28vw, 30rem);
+    aspect-ratio: auto;
+  }
+
+  .project-lead .project-caption {
+    padding: 1.25rem 1.125rem 0.875rem 1.75rem;
+  }
+
+  .project-lead .project-title {
+    font-size: clamp(2.25rem, 3vw, 3.25rem);
+  }
+
+  .project-lead .project-tagline {
+    margin-top: 1rem;
+    font-size: clamp(1.0625rem, 1.3vw, 1.375rem);
+  }
+
+  /* room for two lines of pills */
+  .project-lead .project-tags {
+    height: auto;
+    max-height: calc(2 * var(--pill) + 0.375rem);
+  }
 }
 
 .bento-card-scrim {
@@ -802,13 +1027,12 @@ transform: scale(0.95);
   background: linear-gradient(to top, rgba(10, 10, 12, 0.97) 5%, rgba(10, 10, 12, 0.55) 55%, rgba(10, 10, 12, 0.05) 100%);
 }
 
-/* project cards use a light scrim with dark text; the case study header keeps the dark one */
+/* the fade under the title in the case study header */
 .bento-card-scrim-light {
   inset: -1px;
   background: linear-gradient(to top, rgba(31, 31, 31, 0.92) 5%, rgba(31, 31, 31, 0.55) 55%, rgba(31, 31, 31, 0) 100%);
 }
 
-.bento-card .tech-tag,
 .cs-shell .tech-tag {
   background: rgba(244, 235, 242, 0.16);
   border-color: transparent;
@@ -1015,7 +1239,7 @@ transform: scale(0.95);
 
 /* while a case study is open, the rest of the grid hops back one card after another,
    peeking out dimmed around the panel */
-.bento-scroller.is-expanded .bento-card:not(.is-source) {
+.project-group.is-expanded .bento-card:not(.is-source) {
   opacity: 0.35;
   transform: scale(0.86);
   transition: transform 0.4s cubic-bezier(0.34, 1.7, 0.64, 1), opacity 0.3s ease;
@@ -1023,14 +1247,14 @@ transform: scale(0.95);
 }
 
 /* ...and boing back into place when it closes */
-.bento-scroller.is-returning .bento-card:not(.is-source) {
+.project-group.is-returning .bento-card:not(.is-source) {
   transition: transform 0.7s cubic-bezier(0.34, 1.9, 0.5, 1), opacity 0.35s ease;
   transition-delay: calc(var(--i, 0) * 0.05s);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bento-scroller.is-expanded .bento-card:not(.is-source),
-  .bento-scroller.is-returning .bento-card:not(.is-source) {
+  .project-group.is-expanded .bento-card:not(.is-source),
+  .project-group.is-returning .bento-card:not(.is-source) {
     transition: opacity 0.2s ease;
     transform: none;
   }
@@ -1484,14 +1708,6 @@ transform: scale(0.95);
   --nav-line: linear-gradient(90deg, #b5c1ff, #e3b3d3);
 }
 
-/* the highlight follows the section in view, not just the background behind the nav: on projects
-   it uses the light pastel gradient (periwinkle and the projects pink) even before the dark
-   panel reaches the nav */
-.side-nav.at-projects {
-  --nav-accent: linear-gradient(135deg, #b5c1ff 0%, #e3b3d3 50%, #b5c1ff 100%);
-  --nav-line: linear-gradient(90deg, #b5c1ff, #e3b3d3);
-}
-
 /* on contact, the gallery colors run the other way, starting with the dusty pink */
 .side-nav.at-contact {
   --nav-accent: linear-gradient(270deg, #8a9aee 0%, #a3a6ea 55%, #d4a6c6 100%);
@@ -1645,7 +1861,7 @@ transform: scale(0.95);
   display: none;
 }
 
-/* tripled class so it wins over the section colors (.at-projects, .on-dark, ...) */
+/* tripled class so it wins over the section colors (.at-contact, .on-dark, ...) */
 .side-nav.side-nav.is-open {
   --nav-ink: #f4ebf2;
   /* a lighter, softer take on the pastel gradient */
@@ -1959,11 +2175,11 @@ transform: scale(0.95);
   --slide-shift: 1.25em;
 }
 
-/* the case study's first link (usually the demo): filled with the project's accent so it reads as
+/* the case study's first link (usually the demo): filled with the project's color so it reads as
    the main action; the rest stay outlined */
 .cs-link.cs-link-primary {
-  background: var(--cs-accent);
-  color: var(--cs-on-accent);
+  background: var(--cs-color);
+  color: #1f1f1f;
 }
 
 /* ============================================================
@@ -2085,10 +2301,15 @@ transform: scale(0.95);
   }
 }
 
-/* the contact + footer panel: same floating shape in the site's light grey (the gallery photo
+/* the contact panel, and projects until it fades to white (scroll-fade.ts): same floating shape in the site's light grey (the gallery photo
    placeholder shade) */
 .dark-panel.panel-plum {
   background-color: #efeff2;
+}
+
+/* the project row swipes to the edges of the screen on phones, past the faded panel */
+#projects.dark-panel {
+  overflow: visible;
 }
 
 /* stars hanging off the contact panel's corners. they do one spin on hover. the image spins inside its
@@ -2391,7 +2612,7 @@ transform: scale(0.95);
 }
 
 /* a plain ★ character, like the other list stars, in a different spot on each card (starSpots in
-   experience.svelte). it does one spin when its card is hovered */
+   experience.svelte and projects-bento.svelte). it does one spin when its card is hovered */
 .deal-star {
   position: absolute;
   display: grid;
@@ -2405,12 +2626,18 @@ transform: scale(0.95);
   pointer-events: none;
 }
 
+/* the projects' are the pink of Extra's stars (.extra-bullet) */
+.bento-card .deal-star {
+  color: #e3b3d3;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .deal-star {
     transition: rotate 0.9s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
-  .deal-card:hover .deal-star {
+  .deal-card:hover .deal-star,
+  .bento-card:hover .deal-star {
     rotate: calc(var(--tilt, 12deg) + 360deg);
   }
 }

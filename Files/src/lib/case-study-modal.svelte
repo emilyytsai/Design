@@ -2,8 +2,9 @@
      then its image settles into a header while the write-up slides up underneath. closing runs it backwards -->
 <script lang="ts">
   import { onMount, onDestroy, createEventDispatcher, tick } from 'svelte';
-  import type { CaseStudy } from './case-studies';
+  import { cardColor, type CaseStudy } from './case-studies';
   import SlideLink from './slide-link.svelte';
+  import ProjectCaption from './project-caption.svelte';
   import { EASE_OUT, SPRING, POP, GLIDE, prefersReducedMotion, rectStyle, frame, viewportBox, stop, settle, squish } from './expand-motion';
 
   export let cs: CaseStudy;
@@ -14,21 +15,6 @@
     cs.links.find((l) => l.label.toLowerCase() === 'github') ??
     cs.links[0];
 
-  // link buttons fill with the project's accent on hover; pick dark or light text so the label
-  // stays readable on it (accents range from pale cream to deep blue)
-  function inkOn(hex: string) {
-    const n = parseInt(hex.replace('#', ''), 16);
-    const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
-      const v = c / 255;
-      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-    });
-    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    // whichever of white or near-black #1f1f1f (luminance ~0.014) has the higher contrast ratio
-    const onWhite = 1.05 / (luminance + 0.05);
-    const onDark = (luminance + 0.05) / (0.014 + 0.05);
-    return onDark > onWhite ? '#1f1f1f' : '#ffffff';
-  }
-
   // the bento card this opened from: where the expansion starts and where closing lands
   export let sourceEl: HTMLElement;
 
@@ -37,6 +23,9 @@
   let shell: HTMLDivElement;
   let scroller: HTMLDivElement;
   let hero: HTMLDivElement;
+  let shot: HTMLDivElement;
+  let scrim: HTMLDivElement;
+  let caption: HTMLDivElement;
   let closeBtn: HTMLButtonElement;
 
   let phase: 'expanding' | 'open' | 'closing' = 'expanding';
@@ -51,6 +40,19 @@
   const PANEL_MAX = 1080;
 
   const start = sourceEl.getBoundingClientRect();
+
+  // where the screenshot and the text sit inside the card
+  const SHOT_RADIUS = '1rem'; // same as .project-shot in app.css
+  const within = (selector: string) => {
+    const card = sourceEl.getBoundingClientRect();
+    const r = sourceEl.querySelector(selector)!.getBoundingClientRect();
+    return { top: r.top - card.top, left: r.left - card.left, width: r.width, height: r.height };
+  };
+  const startShot = within('.project-shot');
+  const startCaption = within('.project-caption');
+  // under 1 while the first project's card hasn't grown to full size yet (scroll-grow.ts). its text is that much smaller
+  const cardScale = start.width / sourceEl.offsetWidth;
+  const FULL_SHOT = { top: '0px', left: '0px', width: '100%', height: '100%', borderRadius: '0px' };
 
   // the open panel: a big rounded card floating over the dimmed page, not edge to edge.
   // keep in sync with .cs-shell.is-docked in app.css, which takes over once it's open
@@ -104,8 +106,11 @@
     const headerHeight = hero.offsetHeight;
     hero.style.height = `${start.height}px`;
 
-    const grown = settle(shell, frame(panel(), PANEL_RADIUS), { duration: DURATION, easing: SPRING });
+    const grown = settle(shell, { ...frame(panel(), PANEL_RADIUS), backgroundColor: '#1f1f1f' }, { duration: DURATION, easing: SPRING });
     settle(hero, { height: `${headerHeight}px` }, { duration: DURATION, easing: SPRING });
+    // the card's color darkens into the panel while the screenshot grows out of its frame to fill the header
+    settle(shot, FULL_SHOT, { duration: DURATION, easing: GLIDE });
+    settle(scrim, { opacity: '1' }, { duration: DURATION, easing: GLIDE });
     // a little squish as it's pressed, then it springs open
     if (!reduced) squish(shell);
 
@@ -154,8 +159,12 @@
     hero.classList.remove('is-settled');
     settle(hero, { height: `${end.height}px` }, { duration: DURATION, easing: GLIDE });
     scrollToTop(DURATION);
+    // the screenshot goes back into its frame, and the panel back to the card's color
+    Object.assign(caption.style, frame(within('.project-caption'), '0px'));
+    settle(shot, frame(within('.project-shot'), SHOT_RADIUS), { duration: DURATION, easing: GLIDE });
+    settle(scrim, { opacity: '0' }, { duration: DURATION * 0.6, easing: GLIDE });
 
-    await settle(shell, frame(end, RADIUS), { duration: DURATION, easing: GLIDE });
+    await settle(shell, { ...frame(end, RADIUS), backgroundColor: cardColor(cs) }, { duration: DURATION, easing: GLIDE });
     dispatch('closed');
   }
 
@@ -202,7 +211,7 @@
 <div
   bind:this={shell}
   class="cs-shell"
-  style={rectStyle(start) + `border-radius:${RADIUS};--cs-accent:${cs.accent};--pq-accent:${cs.accent};--cs-ink:color-mix(in srgb, ${cs.accent} 55%, #ffffff)`}
+  style={rectStyle(start) + `border-radius:${RADIUS};background-color:${cardColor(cs)};--cs-color:${cardColor(cs)};--cs-accent:${cs.accent};--pq-accent:${cs.accent};--cs-ink:color-mix(in srgb, ${cs.accent} 55%, #ffffff)`}
   role="dialog"
   aria-modal="true"
   aria-label={cs.title}
@@ -211,21 +220,20 @@
   <div bind:this={scroller} class="cs-scroll" class:is-locked={phase === 'expanding' || phase === 'closing'}>
     <!-- header: starts out as the card itself, then settles to a header -->
     <div bind:this={hero} class="cs-hero">
-      <img src={cs.image} alt={cs.title} class="absolute inset-0 h-full w-full object-cover" draggable="false" />
-      <div class="bento-card-scrim-light absolute"></div>
+      <div bind:this={shot} class="absolute overflow-hidden" style={rectStyle(startShot) + `border-radius:${SHOT_RADIUS}`}>
+        <img src={cs.image} alt={cs.title} class="h-full w-full object-cover" draggable="false" />
+        <div bind:this={scrim} class="bento-card-scrim-light absolute opacity-0"></div>
+      </div>
 
-      <!-- the card's own label, so the first frames match the grid exactly -->
-      <div data-card-text class="cs-card-text absolute bottom-0 left-0 flex flex-col gap-2 p-5 sm:p-6" style={`width:${start.width}px`}>
-        <div class="flex flex-wrap gap-1.5">
-          {#each cs.tags.slice(0, cs.size === 'featured' ? 5 : 3) as tag}
-            <span class="tech-tag !text-[0.68rem]">{tag}</span>
-          {/each}
-        </div>
-        <p class="font-display text-xl font-bold text-[#f4ebf2] sm:text-2xl">{cs.title}</p>
-        <p class="font-body text-sm text-[#f4ebf2]/75 sm:text-base">{cs.tagline}</p>
-        <span class="mt-2 inline-flex w-fit items-center gap-1.5 font-body text-sm font-semibold text-[#f4ebf2]">
-          View case study <span class="case-star" aria-hidden="true">★</span>
-        </span>
+      <!-- the card's own text, so the first frames match the grid exactly -->
+      <div
+        bind:this={caption}
+        data-card-text
+        class="cs-card-text project-{cs.size} absolute"
+        style={rectStyle(startCaption)}
+        aria-hidden="true"
+      >
+        <div class="project-caption" style={`width:${100 / cardScale}%;height:${100 / cardScale}%;scale:${cardScale};transform-origin:0 0`}><ProjectCaption {cs} /></div>
       </div>
 
       <div class="absolute inset-x-0 bottom-0">
@@ -251,9 +259,9 @@
                   rel="noopener noreferrer"
                   class="pill-btn cs-link {i === 0 ? 'cs-link-primary' : ''}"
                   icon="external"
-                  style="border-color: {cs.accent}{i === 0 ? '' : '99'}; --cs-on-accent: {inkOn(cs.accent)};"
-                  fill={i === 0 ? '#ffffff' : cs.accent}
-                  onFill={i === 0 ? '#1f1f1f' : inkOn(cs.accent)}
+                  style="border-color: {cs.accent}{i === 0 ? '' : '99'};"
+                  fill={i === 0 ? '#ffffff' : cardColor(cs)}
+                  onFill="#1f1f1f"
                 >
                   {link.label}
                 </SlideLink>

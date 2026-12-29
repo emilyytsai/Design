@@ -8,7 +8,6 @@
   import ProjectsBento from '$lib/projects-bento.svelte';
   import Contact from '$lib/contact.svelte';
   import { scrollHold } from '$lib/scroll-hold';
-  import { lineupFinishY } from '$lib/scroll-lineup';
   import Extra from '$lib/extra.svelte';
   import Marquee from '$lib/marquee.svelte';
   import Gallery from '$lib/gallery.svelte';
@@ -24,10 +23,7 @@
   // in-page links (#about, #projects, ...: the side nav, mobile menu, "Emi", View My Work) glide to
   // their section with a quick eased scroll instead of jumping. it takes longer for longer trips but
   // stays snappy (0.45s to 0.9s). it glides even with reduced motion turned on.
-  // links to projects (View My Work, the nav) instead scroll on to where its cards have finished becoming the
-  // grid, in two easy legs so both effects can be seen: first the projects panel rolls up over the hero
-  // (ROLL_MS), then the cards turn into the grid (0.9s to 1.8s, by distance)
-  const ROLL_MS = 800;
+  // links to projects (View My Work, the nav) take it slower, so the panel can be seen rolling up over the hero
   onMount(() => {
     let frame = 0;
     const cancel = () => cancelAnimationFrame(frame);
@@ -35,40 +31,17 @@
     // gentle in and out (sine), so the middle of a leg never rushes past what it's showing
     const easeInOut = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
 
-    // scrolls through each leg in turn: to y, over ms, with its easing
-    type Leg = { y: number; ms: number; ease: (t: number) => number };
-    const glide = (legs: Leg[]) => {
+    // scrolls to y, over ms, with its easing
+    const glide = (y: number, ms: number, ease: (t: number) => number) => {
       cancel();
-      const next = () => {
-        const leg = legs.shift();
-        if (!leg) return;
-        const startY = window.scrollY;
-        const distance = leg.y - startY;
-        const startTime = performance.now();
-        const step = (now: number) => {
-          const t = Math.min(1, (now - startTime) / leg.ms);
-          window.scrollTo(0, startY + distance * leg.ease(t));
-          if (t < 1) frame = requestAnimationFrame(step);
-          else next();
-        };
-        frame = requestAnimationFrame(step);
+      const startY = window.scrollY;
+      const startTime = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - startTime) / ms);
+        window.scrollTo(0, startY + (y - startY) * ease(t));
+        if (t < 1) frame = requestAnimationFrame(step);
       };
-      next();
-    };
-
-    const glideTo = (targetY: number) =>
-      glide([{ y: targetY, ms: Math.min(900, Math.max(450, Math.abs(targetY - window.scrollY) * 0.25)), ease: easeOut }]);
-
-    // to the finished project grid: the roll-up first (if the panel hasn't reached the top yet), then the cards
-    const playTo = (panelY: number, finishY: number) => {
-      const legs: Leg[] = [];
-      let from = window.scrollY;
-      if (from < panelY - 2) {
-        legs.push({ y: panelY, ms: ROLL_MS, ease: easeInOut });
-        from = panelY;
-      }
-      legs.push({ y: finishY, ms: Math.min(1800, Math.max(900, Math.abs(finishY - from) * 0.75)), ease: easeInOut });
-      glide(legs);
+      frame = requestAnimationFrame(step);
     };
 
     const onClick = (e: MouseEvent) => {
@@ -79,12 +52,10 @@
       if (!target) return;
       e.preventDefault();
       history.pushState(null, '', `#${id}`);
-      let y = id === 'about' ? 0 : target.getBoundingClientRect().top + window.scrollY;
-      const finish = id === 'projects' && target.firstElementChild ? lineupFinishY(target.firstElementChild) : null;
-      if (finish !== null) playTo(y, finish);
-      // projects without the roll-up (below lg): still a slow, gentle glide rather than the quick one
-      else if (id === 'projects') glide([{ y, ms: Math.min(1600, Math.max(1000, Math.abs(y - window.scrollY) * 0.9)), ease: easeInOut }]);
-      else glideTo(y);
+      const y = id === 'about' ? 0 : target.getBoundingClientRect().top + window.scrollY;
+      const distance = Math.abs(y - window.scrollY);
+      if (id === 'projects') glide(y, Math.min(2000, Math.max(1000, distance * 0.9)), easeInOut);
+      else glide(y, Math.min(900, Math.max(450, distance * 0.25)), easeOut);
     };
 
     // a wheel/touch/key from the person stops the glide so it never fights them
@@ -239,7 +210,7 @@
   }
 
   // side nav: collapses to dashes once scrolled, marks the section in view, and flips its text color
-  // to stay readable over the white page and the floating dark panels (projects, contact)
+  // to stay readable over the white page and the dark project screenshots
   const navLinks = [
     { id: 'about', label: 'About' },
     { id: 'projects', label: 'Projects' },
@@ -283,9 +254,9 @@
   function updateNav() {
     navCollapsed = window.scrollY > 40;
 
-    // menu button (below xl): light while it's over a dark panel (projects). the side nav (xl+)
+    // menu button (below xl): light while it's over a dark project screenshot. the side nav (xl+)
     // doesn't use this; its light copy is clipped to the panel instead (updateLightClip)
-    const probeY = 80;
+    const probeY = 38;
     const probeX = window.innerWidth - 38;
     navOnDark = Array.from(document.querySelectorAll('[data-nav-dark]')).some((panel) => {
       const r = panel.getBoundingClientRect();
@@ -437,7 +408,6 @@
   class="side-nav hero-pulse hidden xl:block font-body"
   class:is-collapsed={navCollapsed}
   class:is-open={navOpen}
-  class:at-projects={activeSection === 'projects'}
   class:at-contact={activeSection === 'contact'}
   aria-label="Primary"
   on:mouseenter={() => (navOpen = true)}
@@ -453,7 +423,6 @@
   class="side-nav side-nav-light on-dark hero-pulse hidden xl:block font-body"
   class:is-collapsed={navCollapsed}
   class:is-open={navOpen}
-  class:at-projects={activeSection === 'projects'}
   class:at-contact={activeSection === 'contact'}
   style="clip-path: {lightClip};"
   aria-hidden="true"

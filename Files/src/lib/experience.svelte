@@ -103,7 +103,6 @@
         <h4 use:scrollAssemble class="mt-3 font-display text-3xl font-semibold text-[#1f1f1f] sm:text-4xl md:text-5xl">
           Leading & building community
         </h4>
-        <p class="mt-3 font-body text-base text-[#1f1f1f]/60 sm:text-lg">My leadership and work so far!</p>
       </div>
 
       <!-- .section-divider: as wide as the projects and contact panels, so their edges line up -->

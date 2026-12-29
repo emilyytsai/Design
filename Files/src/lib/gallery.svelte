@@ -263,10 +263,6 @@
       <h4 use:scrollAssemble class="mt-3 text-center font-display text-3xl font-semibold text-[#1f1f1f] sm:text-4xl md:text-5xl">
         Snapshots of my life
       </h4>
-
-      <p class="py-2 text-center font-body text-base text-[#1f1f1f]/60 sm:text-lg">
-        A look into my leadership life + more!
-      </p>
     </div>
 
     <div class="fade-in mt-2 flex justify-center px-4">

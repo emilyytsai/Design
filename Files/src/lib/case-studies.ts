@@ -11,8 +11,9 @@ export interface CaseStudy {
 	tagline: string;
 	image: string;
 	tags: string[];
-	size: 'featured' | 'standard';
-	accent: string; // tailwind-friendly hex used for accents on the card + modal
+	size: 'lead' | 'half' | 'game'; // the wide card on top, two to a row, or the small games row
+	darkShot?: boolean; // the screenshot is dark, so the phone menu button turns white over it
+	accent: string; // tailwind-friendly hex used for accents in the modal
 	links: CaseStudyLink[];
 	problem: string;
 	research: string[];
@@ -21,6 +22,10 @@ export interface CaseStudy {
 	impact: string[];
 }
 
+// the cards' colors, kept to two the site already uses: the projects are the pink of Extra's cards
+// (.extra-card in app.css) and the games the light grey of the panels (.panel-plum)
+export const cardColor = (cs: CaseStudy) => (cs.size === 'game' ? '#efeff2' : '#efe6ec');
+
 export const caseStudies: CaseStudy[] = [
 	{
 		id: 'sonarpath',
@@ -28,7 +33,8 @@ export const caseStudies: CaseStudy[] = [
 		tagline: 'Hackathon-winning real-time sea routing that visualizes underwater noise impact',
 		image: '/project-1.png',
 		tags: ['React', 'Vite', 'TypeScript', 'ArcGIS Maps SDK', 'Gemini API'],
-		size: 'featured',
+		size: 'lead',
+		darkShot: true,
 		accent: '#a07fd4',
 		links: [
 			{ label: 'Demo', href: 'https://sonarpath.vercel.app/' },
@@ -69,7 +75,8 @@ export const caseStudies: CaseStudy[] = [
 			'FastAPI',
 			'DynamoDB'
 		],
-		size: 'featured',
+		size: 'half',
+		darkShot: true,
 		accent: '#656fb5',
 		links: [
 			{ label: 'Demo', href: 'https://finlife-dev.vercel.app/' },
@@ -95,71 +102,13 @@ export const caseStudies: CaseStudy[] = [
 		]
 	},
 	{
-		id: 'emiroll',
-		title: 'emiroll',
-		tagline: 'An interactive, digicam-inspired camera roll with some of my favorite memories',
-		image: '/project-5.png',
-		tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Motion'],
-		size: 'standard',
-		accent: '#b8bdf5',
-		links: [
-			{ label: 'Demo', href: 'https://www.emiroll.dev/' },
-			{ label: 'GitHub', href: 'https://github.com/emilyytsai/emiroll' }
-		],
-		problem:
-			'Photo galleries usually show pictures as a flat grid of thumbnails, which feels impersonal for everyday memories with friends. I wanted a space for moments from my camera roll that feels playful and interactive in a digicam form',
-		research: [
-			'Standard grid galleries make every photo look the same weight and lose the feeling of flipping through a camera after a day out.',
-			'I wanted the experience to feel simple so that users can browse one moment at a time, with an easy way to jump to the full gallery.'
-		],
-		iteration: [
-			'Designed and hand drew a pastel camera as the main interface, with the photo shown on its screen and a short caption underneath.',
-			'Turned the camera controls into real navigation, like how the D-pad arrows navigate through photos, and stickers and a charm strap to add to the aesthetic',
-			'Used Motion to animate transitions between photos so browsing feels like clicking through a real camera.'
-		],
-		solution:
-			'emiroll, a Next.js site that presents my photos through an illustrated digital camera, with captioned moments, camera-button navigation and a full gallery view.',
-		impact:	[
-			'Reimagined the traditional photo gallery as a playful digital camera, combining custom illustration, interactive navigation, and motion design.',
-  			'Brought the concept to life through end-to-end design and development.',
-			'Live at emiroll.dev'
-		]
-	},
-	{
-		id: 'hug-atelier',
-		title: 'HUG Atelier Lookbook',
-		tagline: 'An interactive digital lookbook designed to transform how customers explore jewelry',
-		image: '/project-3.png',
-		tags: ['Vanilla JavaScript', 'Tailwind CSS v4', 'Node.js'],
-		size: 'standard',
-		accent: '#E8D9C0',
-		links: [{ label: 'Demo', href: 'https://hug-atelier.vercel.app/' }],
-		problem:
-			'HUG Atelier needed a better way to showcase its freshwater pearl jewelry at pop-up events, where printed catalogs and websites fail to capture each piece’s unique beauty. It also had to keep working on weak venue wifi, and the owner had to be able to update it without a developer.',
-		research: [
-			'Pop-up venues often have unreliable Wi-Fi, and unattended tablets risk exposing personal apps, photos, and notifications to clients.',
-			"Editing: the person updating the collection isn't a developer. Smart quotes in TextEdit, or a .js file that runs when double-clicked on Windows, could silently break the whole catalog.",
-			'Messy source data: two supplier sheets disagreed on 13 fields (pearl shape, material) across the 40 live pieces and the jewelry prices came in VND.'
-		],
-		iteration: [
-			'Built a working digital catalog: an auto-rotating hero carousel, a split-screen piece view, hover zoom, and a touch-and-hold navigation for tablets.',
-			'Added tablet gestures one review round at a time: pinch-to-zoom, pull-down-to-close, swiping through photos and then on to the next piece, and a browsable grid of all jewelry pieces.',
-			"A collaborative design review refined the typography, carousel animations, button interactions, and the logo’s dynamic color-changing effect.",
-			'Consolidated the catalog into 40 named pieces, resolved conflicting supplier data, standardized VND-to-USD price conversions and rounding, and verified every price before importing the collection.'
-		],
-		solution:
-			"Launched an interactive, tablet-first digital lookbook used at HUG Atelier pop-ups, transforming pearl browsing into a hands-on shopping experience. A built-in validation tool enables code-free updates to all 40 jewelry pieces.",
-		impact: [
-			"Used live at HUG Atelier's pop-up shop, where clients browsed the collection on a tablet right at the table."
-		]
-	},
-	{
 		id: 'nodebud',
 		title: 'NodeBud',
 		tagline: 'An AI mock-interview platform, designed from wireframe to shipped design system',
 		image: '/project-2.png',
 		tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui'],
-		size: 'featured',
+		size: 'half',
+		darkShot: true,
 		accent: '#4D7BF0',
 		links: [
 			{ label: 'Demo', href: 'https://nodebud.vercel.app/' },
@@ -185,12 +134,71 @@ export const caseStudies: CaseStudy[] = [
 		]
 	},
 	{
+		id: 'hug-atelier',
+		title: 'HUG Atelier Lookbook',
+		tagline: 'An interactive digital lookbook designed to transform how customers explore jewelry',
+		image: '/project-3.png',
+		tags: ['JavaScript', 'Tailwind CSS v4', 'Node.js'],
+		size: 'half',
+		accent: '#E8D9C0',
+		links: [{ label: 'Demo', href: 'https://hug-atelier.vercel.app/' }],
+		problem:
+			'HUG Atelier needed a better way to showcase its freshwater pearl jewelry at pop-up events, where printed catalogs and websites fail to capture each piece’s unique beauty. It also had to keep working on weak venue wifi, and the owner had to be able to update it without a developer.',
+		research: [
+			'Pop-up venues often have unreliable Wi-Fi, and unattended tablets risk exposing personal apps, photos, and notifications to clients.',
+			"Editing: the person updating the collection isn't a developer. Smart quotes in TextEdit, or a .js file that runs when double-clicked on Windows, could silently break the whole catalog.",
+			'Messy source data: two supplier sheets disagreed on 13 fields (pearl shape, material) across the 40 live pieces and the jewelry prices came in VND.'
+		],
+		iteration: [
+			'Built a working digital catalog: an auto-rotating hero carousel, a split-screen piece view, hover zoom, and a touch-and-hold navigation for tablets.',
+			'Added tablet gestures one review round at a time: pinch-to-zoom, pull-down-to-close, swiping through photos and then on to the next piece, and a browsable grid of all jewelry pieces.',
+			"A collaborative design review refined the typography, carousel animations, button interactions, and the logo’s dynamic color-changing effect.",
+			'Consolidated the catalog into 40 named pieces, resolved conflicting supplier data, standardized VND-to-USD price conversions and rounding, and verified every price before importing the collection.'
+		],
+		solution:
+			"Launched an interactive, tablet-first digital lookbook used at HUG Atelier pop-ups, transforming pearl browsing into a hands-on shopping experience. A built-in validation tool enables code-free updates to all 40 jewelry pieces.",
+		impact: [
+			"Used live at HUG Atelier's pop-up shop, where clients browsed the collection on a tablet right at the table."
+		]
+	},
+	{
+		id: 'emiroll',
+		title: 'emiroll',
+		tagline: 'An interactive, digicam-inspired camera roll with some of my favorite memories',
+		image: '/project-5.png',
+		tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Motion'],
+		size: 'half',
+		accent: '#b8bdf5',
+		links: [
+			{ label: 'Demo', href: 'https://www.emiroll.dev/' },
+			{ label: 'GitHub', href: 'https://github.com/emilyytsai/emiroll' }
+		],
+		problem:
+			'Photo galleries usually show pictures as a flat grid of thumbnails, which feels impersonal for everyday memories with friends. I wanted a space for moments from my camera roll that feels playful and interactive in a digicam form',
+		research: [
+			'Standard grid galleries make every photo look the same weight and lose the feeling of flipping through a camera after a day out.',
+			'I wanted the experience to feel simple so that users can browse one moment at a time, with an easy way to jump to the full gallery.'
+		],
+		iteration: [
+			'Designed and hand drew a pastel camera as the main interface, with the photo shown on its screen and a short caption underneath.',
+			'Turned the camera controls into real navigation, like how the D-pad arrows navigate through photos, and stickers and a charm strap to add to the aesthetic',
+			'Used Motion to animate transitions between photos so browsing feels like clicking through a real camera.'
+		],
+		solution:
+			'emiroll, a Next.js site that presents my photos through an illustrated digital camera, with captioned moments, camera-button navigation and a full gallery view.',
+		impact:	[
+			'Reimagined the traditional photo gallery as a playful digital camera, combining custom illustration, interactive navigation, and motion design.',
+  			'Brought the concept to life through end-to-end design and development.',
+			'Live at emiroll.dev'
+		]
+	},
+	{
 		id: 'oddinary-farm',
 		title: 'Oddinary Farm',
 		tagline: 'A consistent and reusable UI animation system for a game shipped on Steam',
 		image: '/game-5.png',
 		tags: ['Unity', 'C#', 'GitHub'],
-		size: 'standard',
+		size: 'game',
 		accent: '#EB9F3D',
 		links: [
 			{ label: 'Steam', href: 'https://store.steampowered.com/app/3848990/Oddinary_Farm/' },
@@ -209,57 +217,12 @@ export const caseStudies: CaseStudy[] = [
 		impact: ['Shipped and listed on Steam.']
 	},
 	{
-		id: 'country-life-cafe',
-		title: 'Country Life Cafe',
-		tagline: 'Procedural difficulty scaling tuned from real playtest drop-off',
-		image: '/game-3.png',
-		tags: ['Unity', 'C#', 'GitHub'],
-		size: 'standard',
-		accent: '#85969E',
-		links: [
-			{ label: 'Demo Video', href: 'https://www.youtube.com/watch?v=Vb7xCwOkYAs' },
-			{ label: 'GitHub', href: 'https://github.com/emilyytsai/CountryLifeCafe' }
-		],
-		problem:
-			'As lead, the game needed to stay engaging across a wide range of player skill without hand-tuning every level.',
-		research: [
-			'Early builds were either too easy or spiked in difficulty; team playtests surfaced exactly where players dropped off.'
-		],
-		iteration: [
-			'Designed and implemented procedural difficulty scaling, then iterated on the curve using playtest drop-off points, alongside the core UI systems and gameplay loop.'
-		],
-		solution:
-			'A cohesive gameplay loop with UI systems and a difficulty curve that adapts to how the player is doing, backed by a managed asset pipeline for a growing team.',
-		impact: ['Led the development team from gameplay loop through asset integration.']
-	},
-	{
-		id: 'wave-rave',
-		title: 'Wave Rave',
-		tagline: 'Tuning UI and enemy pacing so encounters feel fair',
-		image: '/game-6.png',
-		tags: ['Unity', 'C#', 'GitHub'],
-		size: 'standard',
-		accent: '#9CE2FF',
-		links: [
-			{ label: 'itch.io', href: 'https://pomjellies.itch.io/wave-rave' },
-			{ label: 'GitHub', href: 'https://github.com/21ttran11/RhythmGame' }
-		],
-		problem: 'The game needed clear UI and a balanced sense of challenge from its enemy encounters.',
-		research: ['Early playthroughs showed spawn patterns that felt either too sparse or overwhelming.'],
-		iteration: [
-			'Implemented UI elements and menus, then iterated on the enemy spawning system to tune pacing.'
-		],
-		solution:
-			'Polished UI/menus paired with a tuned enemy-spawn system that keeps encounters challenging but fair.',
-		impact: ['Shipped and published on itch.io.']
-	},
-	{
 		id: 'out-of-this-world-cafe',
 		title: 'Out of This World Cafe',
-		tagline: 'A winning Hackathon game where UI clarity had to happen fast',
+		tagline: 'A Hackathon-winning game made from start to finish in 24 hours',
 		image: '/game-1.png',
 		tags: ['Unity', 'C#', 'GitHub'],
-		size: 'standard',
+		size: 'game',
 		accent: '#e9b4d9',
 		links: [
 			{ label: 'Devpost', href: 'https://devpost.com/software/out-of-this-world-cafe' },
@@ -276,5 +239,50 @@ export const caseStudies: CaseStudy[] = [
 		solution:
 			'A polished Hackathon game with cohesive UI/UX and gameplay systems, built under serious time pressure.',
 		impact: ['Won Best Game at FullyHacks 2025.']
+	},
+	{
+		id: 'wave-rave',
+		title: 'Wave Rave',
+		tagline: 'Tuning UI and enemy pacing so encounters feel fair',
+		image: '/game-6.png',
+		tags: ['Unity', 'C#', 'GitHub'],
+		size: 'game',
+		accent: '#9CE2FF',
+		links: [
+			{ label: 'itch.io', href: 'https://pomjellies.itch.io/wave-rave' },
+			{ label: 'GitHub', href: 'https://github.com/21ttran11/RhythmGame' }
+		],
+		problem: 'The game needed clear UI and a balanced sense of challenge from its enemy encounters.',
+		research: ['Early playthroughs showed spawn patterns that felt either too sparse or overwhelming.'],
+		iteration: [
+			'Implemented UI elements and menus, then iterated on the enemy spawning system to tune pacing.'
+		],
+		solution:
+			'Polished UI/menus paired with a tuned enemy-spawn system that keeps encounters challenging but fair.',
+		impact: ['Shipped and published on itch.io.']
+	},
+	{
+		id: 'country-life-cafe',
+		title: 'Country Life Cafe',
+		tagline: 'Procedural difficulty scaling tuned from real playtest drop-off',
+		image: '/game-3.png',
+		tags: ['Unity', 'C#', 'GitHub'],
+		size: 'game',
+		accent: '#85969E',
+		links: [
+			{ label: 'Demo Video', href: 'https://www.youtube.com/watch?v=Vb7xCwOkYAs' },
+			{ label: 'GitHub', href: 'https://github.com/emilyytsai/CountryLifeCafe' }
+		],
+		problem:
+			'As lead, the game needed to stay engaging across a wide range of player skill without hand-tuning every level.',
+		research: [
+			'Early builds were either too easy or spiked in difficulty; team playtests surfaced exactly where players dropped off.'
+		],
+		iteration: [
+			'Designed and implemented procedural difficulty scaling, then iterated on the curve using playtest drop-off points, alongside the core UI systems and gameplay loop.'
+		],
+		solution:
+			'A cohesive gameplay loop with UI systems and a difficulty curve that adapts to how the player is doing, backed by a managed asset pipeline for a growing team.',
+		impact: ['Led the development team from gameplay loop through asset integration.']
 	}
 ];
