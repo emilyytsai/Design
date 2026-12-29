@@ -35,24 +35,27 @@
 
   const reduced = prefersReducedMotion();
   const ms = (n: number) => (reduced ? 0 : n);
-  const RADIUS = '1.5rem';
   const PANEL_RADIUS = '2rem';
   const PANEL_MAX = 1080;
 
-  const start = sourceEl.getBoundingClientRect();
+  const isGame = cs.size === 'game';
+  const originEl = isGame ? sourceEl.querySelector<HTMLElement>('.project-shot')! : sourceEl;
+  const start = originEl.getBoundingClientRect();
 
   // where the screenshot and the text sit inside the card
   const SHOT_RADIUS = '1rem'; // same as .project-shot in app.css
+  const RADIUS = isGame ? SHOT_RADIUS : '1.5rem'; // same as .bento-card
   const within = (selector: string) => {
-    const card = sourceEl.getBoundingClientRect();
+    const card = originEl.getBoundingClientRect();
     const r = sourceEl.querySelector(selector)!.getBoundingClientRect();
     return { top: r.top - card.top, left: r.left - card.left, width: r.width, height: r.height };
   };
   const startShot = within('.project-shot');
   const startCaption = within('.project-caption');
   // under 1 while the first project's card hasn't grown to full size yet (scroll-grow.ts). its text is that much smaller
-  const cardScale = start.width / sourceEl.offsetWidth;
+  const cardScale = start.width / originEl.offsetWidth;
   const FULL_SHOT = { top: '0px', left: '0px', width: '100%', height: '100%', borderRadius: '0px' };
+  const startColor = isGame ? '#1f1f1f' : cardColor(cs);
 
   // the open panel: a big rounded card floating over the dimmed page, not edge to edge.
   // keep in sync with .cs-shell.is-docked in app.css, which takes over once it's open
@@ -109,7 +112,7 @@
     const grown = settle(shell, { ...frame(panel(), PANEL_RADIUS), backgroundColor: '#1f1f1f' }, { duration: DURATION, easing: SPRING });
     settle(hero, { height: `${headerHeight}px` }, { duration: DURATION, easing: SPRING });
     // the card's color darkens into the panel while the screenshot grows out of its frame to fill the header
-    settle(shot, FULL_SHOT, { duration: DURATION, easing: GLIDE });
+    if (!isGame) settle(shot, FULL_SHOT, { duration: DURATION, easing: GLIDE });
     settle(scrim, { opacity: '1' }, { duration: DURATION, easing: GLIDE });
     // a little squish as it's pressed, then it springs open
     if (!reduced) squish(shell);
@@ -138,7 +141,7 @@
     // one continuous motion: the panel glides back into its card while, at the same time, the
     // write-up fades, the header grows back to fill the card, and the page scrolls back to the top
     const DURATION = ms(620);
-    const end = sourceEl.getBoundingClientRect(); // measured now, in case the page moved
+    const end = originEl.getBoundingClientRect(); // measured now, in case the page moved
 
     // switch the panel from css placement back to pixels so it can animate from where it is
     if (shell.classList.contains('is-docked')) {
@@ -160,11 +163,11 @@
     settle(hero, { height: `${end.height}px` }, { duration: DURATION, easing: GLIDE });
     scrollToTop(DURATION);
     // the screenshot goes back into its frame, and the panel back to the card's color
-    Object.assign(caption.style, frame(within('.project-caption'), '0px'));
-    settle(shot, frame(within('.project-shot'), SHOT_RADIUS), { duration: DURATION, easing: GLIDE });
+    if (!isGame) Object.assign(caption.style, frame(within('.project-caption'), '0px'));
+    if (!isGame) settle(shot, frame(within('.project-shot'), SHOT_RADIUS), { duration: DURATION, easing: GLIDE });
     settle(scrim, { opacity: '0' }, { duration: DURATION * 0.6, easing: GLIDE });
 
-    await settle(shell, { ...frame(end, RADIUS), backgroundColor: cardColor(cs) }, { duration: DURATION, easing: GLIDE });
+    await settle(shell, { ...frame(end, RADIUS), backgroundColor: startColor }, { duration: DURATION, easing: GLIDE });
     dispatch('closed');
   }
 
@@ -175,6 +178,8 @@
   // keeps the page still behind the case study. it's set on <html>, since on <body> it didn't stop the page
   // and would undo position: sticky, moving the cards. the gutter keeps the scrollbar's space, so nothing shifts
   const lockPage = (on: boolean) => {
+    if (on) document.documentElement.style.setProperty('--vw', `${window.innerWidth / 100}px`);
+    else document.documentElement.style.removeProperty('--vw');
     document.documentElement.style.overflow = on ? 'hidden' : '';
     document.documentElement.style.scrollbarGutter = on ? 'stable' : '';
   };
@@ -211,7 +216,7 @@
 <div
   bind:this={shell}
   class="cs-shell"
-  style={rectStyle(start) + `border-radius:${RADIUS};background-color:${cardColor(cs)};--cs-color:${cardColor(cs)};--cs-accent:${cs.accent};--pq-accent:${cs.accent};--cs-ink:color-mix(in srgb, ${cs.accent} 55%, #ffffff)`}
+  style={rectStyle(start) + `border-radius:${RADIUS};background-color:${startColor};--cs-color:${cardColor(cs)};--cs-accent:${cs.accent};--pq-accent:${cs.accent};--cs-ink:color-mix(in srgb, ${cs.accent} 55%, #ffffff)`}
   role="dialog"
   aria-modal="true"
   aria-label={cs.title}
@@ -220,12 +225,13 @@
   <div bind:this={scroller} class="cs-scroll" class:is-locked={phase === 'expanding' || phase === 'closing'}>
     <!-- header: starts out as the card itself, then settles to a header -->
     <div bind:this={hero} class="cs-hero">
-      <div bind:this={shot} class="absolute overflow-hidden" style={rectStyle(startShot) + `border-radius:${SHOT_RADIUS}`}>
+      <div bind:this={shot} class="absolute overflow-hidden" style={isGame ? 'inset:0' : rectStyle(startShot) + `border-radius:${SHOT_RADIUS}`}>
         <img src={cs.image} alt={cs.title} class="h-full w-full object-cover" draggable="false" />
         <div bind:this={scrim} class="bento-card-scrim-light absolute opacity-0"></div>
       </div>
 
       <!-- the card's own text, so the first frames match the grid exactly -->
+      {#if !isGame}
       <div
         bind:this={caption}
         data-card-text
@@ -235,6 +241,7 @@
       >
         <div class="project-caption" style={`width:${100 / cardScale}%;height:${100 / cardScale}%;scale:${cardScale};transform-origin:0 0`}><ProjectCaption {cs} /></div>
       </div>
+      {/if}
 
       <div class="absolute inset-x-0 bottom-0">
         <div class="mx-auto w-full max-w-3xl px-5 pb-8 sm:px-8 sm:pb-12">

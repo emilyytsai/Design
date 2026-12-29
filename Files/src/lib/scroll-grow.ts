@@ -11,8 +11,8 @@
  */
 import { follow } from './scroll-follow';
 
-const SMALL = 0.8; // its size at the start (1 = full size)
-const SMALL_PHONE = 0.88;
+const SMALL = 0.9; // its size at the start (1 = full size)
+const SMALL_PHONE = 0.94;
 // where the card's top edge is when it starts and ends growing, as a share of the screen's height (0 = the top)
 const FROM = 0.95;
 const TO = 0.5;

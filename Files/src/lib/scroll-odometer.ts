@@ -1,7 +1,8 @@
 /**
  * Scroll odometer: when a row of games scrolls into view, its screenshots spin once like the wheels of an odometer,
  * one after another, past every other game's screenshot and back to their own. The games fade in as they
- * start. Once started, a spin always finishes. It plays again each time the row has been off screen.
+ * start. Once started, a spin always finishes. It only plays on the way down, and again only after
+ * scrolling back up until the games are a full screen away.
  *
  * Usage: <div class="grid ..." use:scrollOdometer> with the game cards as its direct children
  */
@@ -17,7 +18,7 @@ const ORDERS = [
   [0, 1, 3],
   [2, 0, 1]
 ];
-const EDGE = '0px 0px -8% 0px'; // how far above the bottom of the screen a screenshot has to be to start
+const EDGE = '0px 0px -12% 0px'; // how far above the bottom of the screen a screenshot has to be to start
 
 export function scrollOdometer(node: HTMLElement) {
   const items = Array.from(node.children) as HTMLElement[];
@@ -72,29 +73,50 @@ export function scrollOdometer(node: HTMLElement) {
   );
   loader.observe(node);
 
+  const hide = (wheel: (typeof wheels)[number]) => {
+    wheel.hidden = true;
+    wheel.item.style.opacity = '0';
+  };
+
   const inView = new IntersectionObserver(
     (entries) => {
       let started = 0;
       for (const entry of entries) {
         const wheel = wheels[shots.indexOf(entry.target as HTMLElement)];
-        if (!entry.isIntersecting) {
-          wheel.ready = true;
           // hidden while it's below the screen. past the top it stays, since its text may still be showing
-          if (entry.boundingClientRect.top >= entry.rootBounds!.bottom) {
-            wheel.hidden = true;
-            wheel.item.style.opacity = '0';
-          }
-        } else if (wheel.ready && entry.intersectionRatio > 0.4) spin(wheel, STAGGER * started++);
+        if (!wheel.ready) continue; // it has played
+        const { top } = entry.boundingClientRect;
+        if (top < entry.rootBounds!.top) {
+          wheel.ready = wheel.hidden = false;
+          wheel.item.style.opacity = '';
+        } else if (!entry.isIntersecting) {
+          hide(wheel); // below the screen, waiting for its turn
+        } else if (entry.intersectionRatio > 0.6) {
+          spin(wheel, STAGGER * started++);
+        }
       }
     },
-    { rootMargin: EDGE, threshold: [0, 0.45] }
+    { rootMargin: EDGE, threshold: [0, 0.65] }
   );
   shots.forEach((shot) => inView.observe(shot));
+
+  const away = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting || entry.boundingClientRect.top < entry.rootBounds!.bottom) return;
+      for (const wheel of wheels) {
+        wheel.ready = true;
+        hide(wheel);
+      }
+    },
+    { rootMargin: '0px 0px 100% 0px' }
+  );
+  away.observe(node);
 
   return {
     destroy() {
       loader.disconnect();
       inView.disconnect();
+      away.disconnect();
       for (const { item, images } of wheels) {
         item.style.opacity = '';
         images.forEach((img) => img.getAnimations().forEach((a) => a.cancel()));
