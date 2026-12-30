@@ -477,7 +477,7 @@
     <div class="dark-panel panel-plum pt-14 pb-[3.625rem] sm:pt-20 sm:pb-24 lg:pb-[4.5rem]" style="width: 100%">
       <Contact />
     </div>
-    <img src="/star-small-dots.svg" alt="" aria-hidden="true" draggable="false" class="corner-dots -left-2 -top-3 w-[2.59rem] sm:-left-4 sm:-top-5 sm:w-[3.41rem] lg:-top-[1.875rem] lg:w-[5.03rem] xl:left-11 xl:w-[5.88rem]" />
+    <img src="/star-small-dots.svg" alt="" aria-hidden="true" draggable="false" class="corner-dots -left-[0.65rem] -top-[0.9rem] w-[2.9rem] sm:-left-[1.2rem] sm:-top-[1.45rem] sm:w-[3.8rem] lg:-left-[1.3rem] lg:-top-[2.2rem] lg:w-[5.65rem] xl:left-[2.4rem] xl:w-[6.6rem]" />
     <img src="/cat-dots-contact.svg" alt="" aria-hidden="true" draggable="false" class="corner-dots bottom-0.5 sm:bottom-[3px] lg:bottom-1 right-0 w-[8.06rem] translate-x-[6.1%] translate-y-[33.49%] -scale-x-100 sm:w-[10.65rem] md:w-[11.75rem] lg:w-[15.7rem] xl:w-[18.35rem] 2xl:w-[20.1rem]" />
   </div>
 </div>

@@ -335,6 +335,7 @@
 
           <!-- light gradient background -->
           <path
+            data-no-trail
             fill="url(#portraitGradient)"
             d="
               M 250 20
