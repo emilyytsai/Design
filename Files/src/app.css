@@ -2499,7 +2499,7 @@ transform: scale(0.95);
 /* the big star: star3.png used as a mask and filled with the pink of the hero's design icon (.hero-icon-design) */
 .hero-star-1 {
   --star-tilt: 16deg;
-  background: #d49ac2;
+  background: #9dabf7;
   -webkit-mask: url('/star3.png') center / contain no-repeat;
   mask: url('/star3.png') center / contain no-repeat;
 }
@@ -2507,7 +2507,7 @@ transform: scale(0.95);
 /* second star */
 .hero-star-2 {
   animation-delay: 1.75s;
-  background: #9dabf7;
+  background: #d49ac2;
   -webkit-mask: url('/star2.png') center / contain no-repeat;
   mask: url('/star2.png') center / contain no-repeat;
 }
