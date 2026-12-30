@@ -187,7 +187,7 @@
         </span>
       </h1>
 
-      <p class="max-w-[34rem] text-balance py-2 font-body text-base leading-[1.65] text-[#1f1f1f]/70 xl:text-[1.0625rem]">
+      <p class="max-w-[34rem] text-balance py-2 font-body text-base text-[#1f1f1f]/60 sm:leading-[1.65] sm:text-[#1f1f1f]/70 xl:text-[1.0625rem]">
         Currently a Computer Science Major with Minors in Data Science and Communication Studies @ CSU Fullerton.
       </p>
 

@@ -91,8 +91,8 @@ export function gatherIn(node: HTMLElement) {
   node.classList.add('roll-in');
 
   // roll once the row is well onto the screen (above the bottom fifth, so the section has mostly
-  // faded in), measuring right then so the distances match the settled layout; reset once it's
-  // fully off screen so it rolls again next time
+  // faded in), measuring right then so the distances match the settled layout; reset only once
+  // the whole section is well below the screen, so nothing in it disappears while it can still be seen
   // the contact section fades in on its own (.fade-in, made .visible by +page.svelte), so if it
   // hasn't yet, wait for it to start fading in before rolling, or the roll plays unseen
   const section = node.closest<HTMLElement>('.fade-in');
@@ -120,15 +120,15 @@ export function gatherIn(node: HTMLElement) {
     { rootMargin: '0px 0px -20% 0px', threshold: 0.6 }
   );
   const resetter = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) {
+    if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
       waitForFade?.disconnect();
       clearTimeout(startTimer);
       node.classList.remove('is-rolled');
       measure();
     }
-  });
+  }, { rootMargin: '0px 0px 50% 0px' });
   observer.observe(node);
-  resetter.observe(node);
+  resetter.observe(section ?? node);
 
   const onResize = () => {
     if (!node.classList.contains('is-rolled')) measure();
