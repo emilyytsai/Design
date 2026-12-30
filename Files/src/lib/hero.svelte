@@ -137,7 +137,7 @@
     <!-- copy -->
     <div class="hero-pulse hero-pulse-delay-1 flex w-full flex-col items-center gap-6 text-center xl:gap-[1.625rem] lg:w-auto lg:max-w-[34rem] lg:items-start lg:text-left xl:w-3/5 xl:max-w-none">
 
-      <span class="role-badge font-body text-base xl:text-[1.0625rem] font-semibold tracking-[0.02em] text-[#1f1f1f]">
+      <span class="role-badge font-body text-[0.9375rem] leading-normal sm:text-base xl:text-[1.0625rem] font-semibold tracking-[0.02em] text-[#1f1f1f]">
         <span class="role-badge-label">Product Designer & UI/UX Designer</span>
         <span class="role-badge-heart" aria-hidden="true">(˶ᵔ ᵕ ᵔ˶) ♡</span>
       </span>
@@ -162,7 +162,7 @@
             <path class="layer-low" d="M3 16.8 12 21.8 21 16.8" />
           </svg><!-- no space here: the icon's margin alone sets the gap
           --><span class="relative inline-block whitespace-nowrap font-display font-semibold [word-spacing:0.08em]">
-            <span class="tagline-script">design</span> <span class="font-normal text-[#1f1f1f]/60">&</span> code
+            <span class="tagline-script">design</span> <span class="-mr-[0.1em] font-normal text-[#1f1f1f]/60">&</span> code
             <svg
               class="absolute -bottom-1 left-0 w-full overflow-visible"
               height="10"
@@ -187,8 +187,8 @@
         </span>
       </h1>
 
-      <p class="max-w-[34rem] text-balance py-2 font-body text-base text-[#1f1f1f]/60 sm:leading-[1.65] sm:text-[#1f1f1f]/70 xl:text-[1.0625rem]">
-        Currently a Computer Science Major with Minors in Data Science and Communication Studies @ CSU Fullerton.
+      <p class="max-w-[34rem] text-balance py-2 font-body text-[0.9375rem] leading-normal text-[#1f1f1f]/60 sm:text-base sm:leading-[1.65] sm:text-[#1f1f1f]/70 xl:text-[1.0625rem]">
+        Currently a Computer Science major with minors in Data Science and Communication Studies @ CSU Fullerton.
       </p>
 
       <div class="mt-2 flex flex-wrap items-center justify-center gap-5 lg:justify-start">

@@ -508,6 +508,12 @@ transform: scale(0.95);
   user-select: none;
 }
 
+@media (max-width: 639px) {
+  .role-badge {
+    padding: 0.4rem 1.05rem;
+  }
+}
+
 .role-badge::before {
   content: "";
   position: absolute;
@@ -543,7 +549,7 @@ transform: scale(0.95);
 /* the sides pull in around the kaomoji, which is much shorter than the label. higher % = narrower */
 .role-badge:hover::before {
   inset: 0 22%;
-  background: #f8d9e7;
+  background: #f8d9ee;
 }
 
 .role-badge:hover .role-badge-label {
@@ -1396,7 +1402,7 @@ transform: scale(0.95);
   padding: 1.1rem;
   border-radius: 999px;
   background: #ffffff;
-  border: 2.5px solid #1f1f1f;
+  border: 2px solid #1f1f1f;
   box-shadow: 4px 4px 0 0 #b8c3f8;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }

@@ -179,7 +179,7 @@
       {/each}
     </svg>
     <div class="fade-in flex flex-wrap items-baseline gap-x-8 gap-y-1">
-      <h5 use:scrollAssemble class="font-display text-3xl font-semibold text-[#1f1f1f] sm:text-4xl">Games</h5>
+      <h5 class="font-display text-3xl font-semibold text-[#1f1f1f] sm:text-4xl">Games</h5>
       <p class="font-body text-base text-[#1f1f1f]/60 sm:text-lg">UI/UX work for Unity games!</p>
     </div>
     <div use:scrollOdometer class="project-group mt-5 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-7 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-4" class:is-expanded={expanded} class:is-returning={returning}>

@@ -1,5 +1,22 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { scrollUnfold } from './scroll-unfold';
+
+  const PRELOAD_DELAY = 1500;
+  let preload = false;
+
+  onMount(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const start = () => {
+      timer = setTimeout(() => (preload = true), PRELOAD_DELAY);
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('load', start);
+    };
+  });
 
   const songs = [
     { name: 'out getting ribs by king krule', spotify: 'https://open.spotify.com/track/30JUrbIq4PsRjIvDz8freE?si=1fdd4f24d8c74651' },
@@ -110,7 +127,7 @@
                       style="border-radius: 12px"
                       frameborder="0"
                       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                      loading="lazy"
+                      loading={preload ? 'eager' : 'lazy'}
                       class="block w-full"
                     ></iframe>
                   </div>

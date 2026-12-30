@@ -493,11 +493,13 @@
 <!-- footer -->
   <!-- signature -->
   <div class="relative z-20 mt-12 flex justify-center sm:mt-16">
+    <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
     <img 
       src="/signature.png" 
       alt="Emily Tsai signature" 
       class="w-24 sm:w-30 md:w-36"
-      style="opacity: 0.8; filter: brightness(0);"
+      style="opacity: 0.8; filter: brightness(0); -webkit-tap-highlight-color: transparent;"
+      on:click={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
     />
   </div>
     <footer class="font-body relative z-20 text-center text-[#1f1f1f]/50 text-sm pt-6 pb-[calc(1.5rem+var(--panel-gap))]">
