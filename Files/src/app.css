@@ -751,6 +751,14 @@ transform: scale(0.95);
 }
 
 /* the other games' screenshots on a game's wheel (scroll-odometer.ts) */
+.odometer-tint {
+  position: absolute;
+  inset: 0;
+  background: #f6f3ff;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .project-shot .odometer-shot {
   position: absolute;
   inset: 0;
@@ -2505,7 +2513,15 @@ transform: scale(0.95);
 }
 
 .roll-in.is-rolled > * {
-  animation: icon-roll-in 1.45s cubic-bezier(0.35, 0.6, 0.35, 1) var(--roll-delay, 0ms) backwards;
+  animation:
+    icon-roll-in 1.45s cubic-bezier(0.35, 0.6, 0.35, 1) var(--roll-delay, 0ms) backwards,
+    icon-roll-blur 0.75s linear var(--roll-delay, 0ms) backwards;
+}
+
+@keyframes icon-roll-blur {
+  0% { filter: blur(3.5px); }
+  40% { filter: blur(2px); }
+  100% { filter: blur(0); }
 }
 
 @keyframes icon-roll-in {

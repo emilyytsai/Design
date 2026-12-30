@@ -18,6 +18,10 @@ const ORDERS = [
   [0, 1, 3],
   [2, 0, 1]
 ];
+const BLUR: [number, number][] = [[0, 0], [0.08, 1], [0.14, 2], [0.2, 3], [0.4, 2], [0.48, 1], [0.58, 0], [1, 0]];
+const BLUR_LARGE = [0, 2, 3, 5];
+const BLUR_SMALL = [0, 1, 2, 3];
+const PASTEL = 0.5;
 const EDGE = '0px 0px -12% 0px'; // how far above the bottom of the screen a screenshot has to be to start
 
 export function scrollOdometer(node: HTMLElement) {
@@ -35,7 +39,10 @@ export function scrollOdometer(node: HTMLElement) {
       shot.append(img);
       return img;
     });
-    return { item: items[i], images: [...copies, sources[i]], ready: true, hidden: false };
+    const tint = document.createElement('span');
+    tint.className = 'odometer-tint';
+    shot.append(tint);
+    return { item: items[i], shot, tint, images: [...copies, sources[i]], ready: true, hidden: false };
   });
 
   const spin = async (wheel: (typeof wheels)[number], delay: number) => {
@@ -50,6 +57,25 @@ export function scrollOdometer(node: HTMLElement) {
       wheel.item.style.opacity = '';
       wheel.item.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE, delay, easing: 'ease-out', fill: 'backwards' });
     }
+    const amounts = wheel.shot.offsetHeight > 120 ? BLUR_LARGE : BLUR_SMALL;
+    wheel.shot.animate(
+      BLUR.map(([offset, level]) => ({
+        offset,
+        filter: level ? `url(#spin-blur-${amounts[level]})` : 'none',
+        easing: 'step-end'
+      })),
+      { duration: DURATION, delay }
+    );
+    wheel.tint.animate(
+      [
+        { offset: 0, opacity: 0 },
+        { offset: 0.12, opacity: PASTEL },
+        { offset: 0.4, opacity: PASTEL },
+        { offset: 0.75, opacity: 0 },
+        { offset: 1, opacity: 0 }
+      ],
+      { duration: DURATION, delay }
+    );
     const last = wheel.images.length - 1;
     wheel.images.forEach((img, k) =>
       img.animate(
@@ -117,8 +143,10 @@ export function scrollOdometer(node: HTMLElement) {
       loader.disconnect();
       inView.disconnect();
       away.disconnect();
-      for (const { item, images } of wheels) {
+      for (const { item, shot, tint, images } of wheels) {
         item.style.opacity = '';
+        shot.getAnimations().forEach((a) => a.cancel());
+        tint.remove();
         images.forEach((img) => img.getAnimations().forEach((a) => a.cancel()));
         images.slice(0, -1).forEach((img) => img.remove());
       }

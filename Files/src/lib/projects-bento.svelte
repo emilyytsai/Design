@@ -170,6 +170,14 @@
 
   <!-- one grey card for all of the games -->
   <div class="games-card">
+    <svg class="absolute h-0 w-0" aria-hidden="true">
+      {#each [1, 2, 3, 5] as amount (amount)}
+        <filter id="spin-blur-{amount}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="0 {amount}" result="blur" />
+          <feComposite in="blur" in2="SourceGraphic" operator="atop" />
+        </filter>
+      {/each}
+    </svg>
     <div class="fade-in flex flex-wrap items-baseline gap-x-8 gap-y-1">
       <h5 use:scrollAssemble class="font-display text-3xl font-semibold text-[#1f1f1f] sm:text-4xl">Games</h5>
       <p class="font-body text-base text-[#1f1f1f]/60 sm:text-lg">UI/UX work for Unity games!</p>
