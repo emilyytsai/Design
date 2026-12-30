@@ -1,69 +1,6 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import SlideLink from './slide-link.svelte';
   import { follow } from './scroll-follow';
-
-  // bio, as runs of plain and bold text. split into words below for the reading guide
-  const bioSegments = [
-    { text: 'Currently a Computer Science Major with Minors in Data Science and Communication Studies @ CSU Fullerton.'}
-  ];
-
-  // each word remembers whether a space follows it, so "DoorDash" + "!" stay joined
-  const bioWords: { text: string; bold: boolean; spaceAfter: boolean }[] = [];
-  for (const { text, bold } of bioSegments) {
-    for (const part of text.split(/(\s+)/)) {
-      if (!part) continue;
-      if (/^\s+$/.test(part)) {
-        if (bioWords.length) bioWords[bioWords.length - 1].spaceAfter = true;
-      } else {
-        bioWords.push({ text: part, bold, spaceAfter: false });
-      }
-    }
-  }
-
-  // idle reading guide: a periwinkle highlight steps through the bio word by word at a relaxed
-  // reading pace; each word fades back as the next lights up, leaving a soft trail (app.css).
-  // pauses at the end before looping and only runs while the hero is on screen. it plays for
-  // reduced motion too: it only changes color, nothing moves
-  const WORD_MS = 230;
-  const LOOP_PAUSE_MS = 2600;
-  const START_DELAY_MS = 1600; // let the hero's entrance animation finish first
-
-  let bioEl: HTMLParagraphElement;
-  let readingIndex = -1;
-
-  onMount(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    let visible = true;
-
-    const step = () => {
-      if (!visible) return; // resumed by the observer
-      readingIndex += 1;
-      if (readingIndex >= bioWords.length) {
-        readingIndex = -1;
-        timer = setTimeout(step, LOOP_PAUSE_MS);
-      } else {
-        timer = setTimeout(step, WORD_MS);
-      }
-    };
-
-    const observer = new IntersectionObserver(([entry]) => {
-      const wasVisible = visible;
-      visible = entry.isIntersecting;
-      if (visible && !wasVisible) {
-        clearTimeout(timer);
-        timer = setTimeout(step, WORD_MS);
-      }
-    });
-    observer.observe(bioEl);
-
-    timer = setTimeout(step, START_DELAY_MS);
-
-    return () => {
-      clearTimeout(timer);
-      observer.disconnect();
-    };
-  });
 
   // roll up: the hero fills at least the whole screen, so the projects panel starts out of sight below it.
   // once the hero's bottom reaches the bottom of the screen it stays put (sticky), and the projects panel
@@ -208,23 +145,24 @@
       <h1 class="font-display text-4xl font-bold leading-[1.05] text-[#1f1f1f] sm:text-5xl md:text-6xl">
         <!-- mixed lettering: script capitals (and the "a"), rounded lowercase -->
         <span class="name-gradient text-[4.5rem] sm:text-[5.75rem] md:text-[7.25rem] xl:text-[8.25rem] 2xl:text-[9rem]" aria-label="Emily Tsai">
-          <span class="name-script">E</span><span class="name-round">mily</span>
+          <span class="name-script">E</span><span class="name-round">m<span class="name-i">i</span>ly</span>
           <span class="name-tsai"><span class="name-script">T</span><span class="name-round">s</span><span class="name-script">a</span><span class="name-round">i</span></span>
         </span>
         <span class="mt-3 block font-body font-medium text-[1.1875rem] leading-[1.4] tracking-[-0.015em] sm:text-[1.375rem] md:text-[1.5rem] xl:text-[1.625rem] 2xl:text-[1.875rem]">
-          <span class="font-normal text-[#1f1f1f]/60">Turning ideas into reality with</span>
+          <span class="font-display font-normal text-[#1f1f1f]/60">Turning ideas into reality</span>
           <br />
           <!-- layers (the design tools' layers panel) before "design" and </> after "code!", outside the underlined
                words. each has its own idle animation (app.css). the line is kept whole so an icon never wraps onto
                a line by itself -->
           <span class="whitespace-nowrap text-[1.1em] tracking-normal">
+          <span class="mr-[0.15em] font-display text-[0.909em] font-normal tracking-[-0.015em] text-[#1f1f1f]/60">with</span>
           <svg class="hero-word-icon hero-icon-design" viewBox="0 0 24 24" aria-hidden="true">
             <path class="layer-top" d="M12 3.5 21 8.5 12 13.5 3 8.5Z" />
             <path class="layer-mid" d="M3 12.8 12 17.8 21 12.8" />
             <path class="layer-low" d="M3 16.8 12 21.8 21 16.8" />
           </svg><!-- no space here: the icon's margin alone sets the gap
-          --><span class="relative inline-block whitespace-nowrap font-display font-semibold">
-            design & code
+          --><span class="relative inline-block whitespace-nowrap font-display font-semibold [word-spacing:0.08em]">
+            <span class="tagline-script">design</span> <span class="font-normal text-[#1f1f1f]/60">&</span> code
             <svg
               class="absolute -bottom-1 left-0 w-full overflow-visible"
               height="10"
@@ -249,16 +187,8 @@
         </span>
       </h1>
 
-      <!-- bio: each word is its own span so the idle reading guide can light it up (see script) -->
-      <p
-        class="max-w-[34rem] text-balance py-2 font-body text-base leading-[1.65] text-[#1f1f1f]/70 xl:text-[1.0625rem]"
-        bind:this={bioEl}
-      >
-        {#each bioWords as word, i}{#if word.bold}<b
-              class="bio-word text-[#1f1f1f]"
-              class:is-reading={i === readingIndex}>{word.text}</b
-            >{:else}<span class="bio-word" class:is-reading={i === readingIndex}>{word.text}</span
-            >{/if}{word.spaceAfter ? ' ' : ''}{/each}
+      <p class="max-w-[34rem] text-balance py-2 font-body text-base leading-[1.65] text-[#1f1f1f]/70 xl:text-[1.0625rem]">
+        Currently a Computer Science Major with Minors in Data Science and Communication Studies @ CSU Fullerton.
       </p>
 
       <div class="mt-2 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
@@ -310,9 +240,9 @@
               x2="100%"
               y2="100%"
             >
-              <stop class="portrait-stop portrait-stop-1" offset="0%" stop-color="#b9ccff" />
-              <stop class="portrait-stop portrait-stop-2" offset="48%" stop-color="#d3caf8" />
-              <stop class="portrait-stop portrait-stop-3" offset="100%" stop-color="#f9ddeb" />
+              <stop class="portrait-stop portrait-stop-1" offset="0%" stop-color="#d0dcff" />
+              <stop class="portrait-stop portrait-stop-2" offset="48%" stop-color="#e2dbfb" />
+              <stop class="portrait-stop portrait-stop-3" offset="100%" stop-color="#fbe7f1" />
             </linearGradient>
 
             <!-- exact same shape used to crop the photo -->

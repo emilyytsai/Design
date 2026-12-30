@@ -485,6 +485,10 @@ transform: scale(0.95);
   font-size: 0.72em;
 }
 
+.name-i {
+  margin-inline: 0.016em -0.016em;
+}
+
 @keyframes name-gradient-shift {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -647,21 +651,21 @@ transform: scale(0.95);
 }
 
 @keyframes portrait-stop-1 {
-  0%, 100% { stop-color: #b9ccff; }
-  33% { stop-color: #d3caf8; }
-  66% { stop-color: #f9ddeb; }
+  0%, 100% { stop-color: #d0dcff; }
+  33% { stop-color: #e2dbfb; }
+  66% { stop-color: #fbe7f1; }
 }
 
 @keyframes portrait-stop-2 {
-  0%, 100% { stop-color: #d3caf8; }
-  33% { stop-color: #f9ddeb; }
-  66% { stop-color: #b9ccff; }
+  0%, 100% { stop-color: #e2dbfb; }
+  33% { stop-color: #fbe7f1; }
+  66% { stop-color: #d0dcff; }
 }
 
 @keyframes portrait-stop-3 {
-  0%, 100% { stop-color: #f9ddeb; }
-  33% { stop-color: #b9ccff; }
-  66% { stop-color: #d3caf8; }
+  0%, 100% { stop-color: #fbe7f1; }
+  33% { stop-color: #d0dcff; }
+  66% { stop-color: #e2dbfb; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2036,6 +2040,17 @@ transform: scale(0.95);
   transform-origin: 50% 35%;
 }
 
+.tagline-script {
+  position: relative;
+  z-index: 1;
+  font-family: 'Pinyon Script', cursive;
+  font-size: 1.5em;
+  font-weight: 400;
+  line-height: 0;
+  letter-spacing: 0;
+  -webkit-text-stroke: 0.012em currentColor;
+}
+
 /* little icons around "design & code!" in the hero: layers before it in the site's pink and </> after it in the
    periwinkle, each tipped a little like a sticker. sized to the text, sitting on its middle. overflow is visible
    so their idle animations can move parts past the icon's box */
@@ -2128,18 +2143,6 @@ transform: scale(0.95);
 @keyframes code-slash {
   0%, 4% { rotate: 0deg; }
   18%, 100% { rotate: 180deg; }
-}
-
-/* hero bio reading guide: hero.svelte steps .is-reading through the words. the lit word snaps to
-   periwinkle and, once the guide moves on, fades slowly back to its usual color, leaving a soft
-   trail behind the current word */
-.bio-word {
-  transition: color 1.4s ease;
-}
-
-.bio-word.is-reading {
-  color: #8091f0;
-  transition: color 0.12s ease;
 }
 
 /* slide button (slide-link.svelte): layered on top of a button class (.cta-sharp, .pill-btn, ...),
