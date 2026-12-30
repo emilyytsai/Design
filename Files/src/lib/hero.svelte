@@ -181,7 +181,7 @@
             </svg>
           </span><span class="font-display font-semibold">!</span><!--
           --><svg class="hero-word-icon hero-icon-code" viewBox="0 0 24 24" aria-hidden="true">
-            <path class="code-left" d="m8 7-5 5 5 5" /><path class="code-right" d="m16 7 5 5-5 5" /><path class="code-slash" d="m13.5 4-3 16" />
+            <path class="code-left" d="m7.25 7-5 5 5 5" /><path class="code-right" d="m16.75 7 5 5-5 5" /><path class="code-slash" d="m13.5 4-3 16" />
           </svg>
           </span>
         </span>
@@ -216,7 +216,7 @@
     <!-- lg: px-12 matches the blob's -inset-12 overhang so it's counted in the layout and isn't pushed off screen -->
     <div class="hero-pulse hero-pulse-delay-2 relative flex w-full shrink-0 items-center justify-center lg:w-auto lg:px-12 xl:w-2/5 xl:px-0">
       <div
-        class="portrait group relative aspect-square w-72 sm:w-96 md:w-[26rem] lg:w-[22rem] xl:w-[27rem] 2xl:w-[30rem]"
+        class="portrait group relative aspect-square w-[14.25rem] sm:w-96 md:w-[26rem] lg:w-[22rem] xl:w-[27rem] 2xl:w-[30rem]"
         role="presentation"
         on:mouseenter={startBob}
         on:mouseleave={stopBob}
@@ -327,7 +327,7 @@
               alt=""
               aria-hidden="true"
               draggable="false"
-              class="absolute left-[-12%] top-[-26%] w-[72%] max-w-none select-none"
+              class="absolute left-[-20.6%] top-[-33%] w-[86.8%] max-w-none sm:left-[-12%] sm:top-[-26%] sm:w-[72%] select-none"
             />
           </picture>
         </div>
