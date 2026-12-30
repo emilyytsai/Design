@@ -884,11 +884,11 @@ transform: scale(0.95);
   }
 }
 
-.project-scrollbar {
+.row-scrollbar {
   display: none;
 }
 
-.project-scrollbar-track {
+.row-scrollbar-track {
   position: relative;
   display: block;
   height: 3px;
@@ -896,7 +896,7 @@ transform: scale(0.95);
   background: #efeff2;
 }
 
-.project-scrollbar-thumb {
+.row-scrollbar-thumb {
   position: absolute;
   inset-block: 0;
   left: 0;
@@ -910,12 +910,16 @@ transform: scale(0.95);
     background-color: #ffffff !important;
   }
 
-  .project-scrollbar {
+  .row-scrollbar {
     display: block;
     width: 7rem;
     margin: 1.25rem auto 0;
     padding-block: 0.625rem;
     touch-action: none;
+  }
+
+  .deal:not(.is-swipe) .row-scrollbar {
+    display: none;
   }
 }
 
@@ -2599,16 +2603,6 @@ transform: scale(0.95);
   padding: 2rem var(--panel-gap);
   overflow-y: hidden;
   overscroll-behavior-x: contain;
-}
-
-/* once the deck is open, a swipe settles on a card */
-.is-swipe.is-open .deal-row {
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--panel-gap);
-}
-
-.is-swipe .deal-card {
-  scroll-snap-align: start;
 }
 
 .deal-card {

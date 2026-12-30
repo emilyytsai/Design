@@ -98,7 +98,6 @@ export function scrollDeal(node: HTMLElement) {
         return;
       }
       for (const card of cards) card.style.willChange = '';
-      node.classList.add('is-open');
     };
     opening = requestAnimationFrame(step);
   };
@@ -120,7 +119,6 @@ export function scrollDeal(node: HTMLElement) {
 
     swipes = isTouch() && slide > 1;
     node.classList.toggle('is-swipe', swipes);
-    node.classList.toggle('is-open', swipes && opened >= 1);
     if (swipes) {
       if (dealt) clear();
       dealt = false;

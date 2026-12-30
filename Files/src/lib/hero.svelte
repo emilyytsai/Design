@@ -200,24 +200,24 @@
     <!-- copy -->
     <div class="hero-pulse hero-pulse-delay-1 flex w-full flex-col items-center gap-6 text-center xl:gap-[1.625rem] lg:w-auto lg:max-w-[34rem] lg:items-start lg:text-left xl:w-3/5 xl:max-w-none">
 
-      <span class="role-badge font-body text-base sm:text-lg xl:text-[1.1875rem] font-semibold tracking-wide text-[#1f1f1f]">
+      <span class="role-badge font-body text-base xl:text-[1.0625rem] font-semibold tracking-[0.02em] text-[#1f1f1f]">
         <span class="role-badge-label">Product Designer & UI/UX Designer</span>
         <span class="role-badge-heart" aria-hidden="true">(˶ᵔ ᵕ ᵔ˶) ♡</span>
       </span>
 
       <h1 class="font-display text-4xl font-bold leading-[1.05] text-[#1f1f1f] sm:text-5xl md:text-6xl">
         <!-- mixed lettering: script capitals (and the "a"), rounded lowercase -->
-        <span class="name-gradient text-[4.25rem] sm:text-[5rem] md:text-[6.75rem] xl:text-[7rem] 2xl:text-[8rem]" aria-label="Emily Tsai">
+        <span class="name-gradient text-[4.5rem] sm:text-[5.75rem] md:text-[7.25rem] xl:text-[8.25rem] 2xl:text-[9rem]" aria-label="Emily Tsai">
           <span class="name-script">E</span><span class="name-round">mily</span>
           <span class="name-tsai"><span class="name-script">T</span><span class="name-round">s</span><span class="name-script">a</span><span class="name-round">i</span></span>
         </span>
-        <span class="mt-4 block font-body font-normal text-[1.375rem] leading-snug sm:text-[1.75rem] md:text-[2rem] xl:text-[2.0625rem] 2xl:text-[2.375rem]">
-          <span class="text-[#1f1f1f]/60">Turning ideas into reality with</span>
+        <span class="mt-3 block font-body font-medium text-[1.1875rem] leading-[1.4] tracking-[-0.015em] sm:text-[1.375rem] md:text-[1.5rem] xl:text-[1.625rem] 2xl:text-[1.875rem]">
+          <span class="font-normal text-[#1f1f1f]/60">Turning ideas into reality with</span>
           <br />
           <!-- layers (the design tools' layers panel) before "design" and </> after "code!", outside the underlined
                words. each has its own idle animation (app.css). the line is kept whole so an icon never wraps onto
                a line by itself -->
-          <span class="whitespace-nowrap">
+          <span class="whitespace-nowrap text-[1.1em] tracking-normal">
           <svg class="hero-word-icon hero-icon-design" viewBox="0 0 24 24" aria-hidden="true">
             <path class="layer-top" d="M12 3.5 21 8.5 12 13.5 3 8.5Z" />
             <path class="layer-mid" d="M3 12.8 12 17.8 21 12.8" />
@@ -251,7 +251,7 @@
 
       <!-- bio: each word is its own span so the idle reading guide can light it up (see script) -->
       <p
-        class="max-w-xl px-2 py-4 font-body text-base leading-relaxed text-[#1f1f1f]/60 sm:text-lg xl:max-w-[39rem] xl:text-[1.1875rem]"
+        class="max-w-[34rem] text-balance py-2 font-body text-base leading-[1.65] text-[#1f1f1f]/70 xl:text-[1.0625rem]"
         bind:this={bioEl}
       >
         {#each bioWords as word, i}{#if word.bold}<b

@@ -1,5 +1,6 @@
 <!-- experience: the heading, with a deck of cards below it that slides out into a row as you scroll -->
 <script lang="ts">
+  import { rowScrollbar } from './row-scrollbar';
   import { scrollAssemble } from './scroll-assemble';
   import { scrollDeal } from './scroll-deal';
 
@@ -105,6 +106,9 @@
         </h4>
       </div>
 
+      <div use:rowScrollbar class="row-scrollbar" aria-hidden="true">
+        <span class="row-scrollbar-track"><span class="row-scrollbar-thumb"></span></span>
+      </div>
       <!-- .section-divider: as wide as the projects and contact panels, so their edges line up -->
       <ol class="deal-row section-divider mt-8 font-body sm:mt-10">
         {#each experiences as item, i (item.role + item.org)}
