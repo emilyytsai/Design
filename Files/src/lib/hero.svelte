@@ -1,6 +1,7 @@
 <script lang="ts">
   import SlideLink from './slide-link.svelte';
   import { follow } from './scroll-follow';
+  import { nameDots } from './name-dots';
 
   // roll up: the hero fills at least the whole screen, so the projects panel starts out of sight below it.
   // once the hero's bottom reaches the bottom of the screen it stays put (sticky), and the projects panel
@@ -144,7 +145,7 @@
 
       <h1 class="font-display text-4xl font-bold leading-[1.05] text-[#1f1f1f] sm:text-5xl md:text-6xl">
         <!-- mixed lettering: script capitals (and the "a"), rounded lowercase -->
-        <span class="name-gradient text-[4.5rem] sm:text-[5.75rem] md:text-[7.25rem] xl:text-[8.25rem] 2xl:text-[9rem]" aria-label="Emily Tsai">
+        <span use:nameDots class="hero-name text-[4.5rem] sm:text-[5.75rem] md:text-[7.25rem] xl:text-[8.25rem] 2xl:text-[9rem]" aria-label="Emily Tsai">
           <span class="name-script">E</span><span class="name-round">m<span class="name-i">i</span>ly</span>
           <span class="name-tsai"><span class="name-script">T</span><span class="name-round">s</span><span class="name-script">a</span><span class="name-round">i</span></span>
         </span>

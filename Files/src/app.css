@@ -424,26 +424,25 @@ transform: scale(0.95);
   background: #ffffff;
 }
 
-/* animated gradient text for the hero name, matching the photo border gradient */
-.name-gradient {
-  /* italic glyphs overhang their box; pad so background-clip: text still paints the overhang */
+/* the hero name */
+.hero-name {
+  position: relative;
   display: inline-block;
   /* vertical padding is cancelled by negative margin so the heading's spacing stays the same */
   padding: 0.1em 0.15em 0.25em 0.05em;
   margin: -0.1em 0 -0.25em;
   overflow: visible;
-  background: linear-gradient(135deg, #98aafa 0%, #f8cfe1 50%, #98aafa 100%);
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  /* solid ink until hovered, then the ink fades out to reveal the gradient clipped behind it */
   color: #1f1f1f;
-  transition: color 0.4s ease;
-  animation: name-gradient-shift 6s ease-in-out infinite;
 }
 
-.name-gradient:hover {
+.hero-name.is-dotted {
   color: transparent;
+}
+
+.name-dots {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
 }
 
 /* mixed-font name lettering ("Emily Tsai" in the hero).
@@ -487,11 +486,6 @@ transform: scale(0.95);
 
 .name-i {
   margin-inline: 0.016em -0.016em;
-}
-
-@keyframes name-gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
 }
 
 /* hero role badge: on hover the pill's sides spring in while the label slides up and out and a
