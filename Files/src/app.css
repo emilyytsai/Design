@@ -2500,16 +2500,16 @@ transform: scale(0.95);
 .hero-star-1 {
   --star-tilt: 16deg;
   background: #9dabf7;
-  -webkit-mask: url('/star3.png') center / contain no-repeat;
-  mask: url('/star3.png') center / contain no-repeat;
+  -webkit-mask: url('/star3-dots.svg') center / contain no-repeat;
+  mask: url('/star3-dots.svg') center / contain no-repeat;
 }
 
 /* second star */
 .hero-star-2 {
   animation-delay: 1.75s;
   background: #d49ac2;
-  -webkit-mask: url('/star2.png') center / contain no-repeat;
-  mask: url('/star2.png') center / contain no-repeat;
+  -webkit-mask: url('/star2-dots.svg') center / contain no-repeat;
+  mask: url('/star2-dots.svg') center / contain no-repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -492,11 +492,11 @@
       <Contact />
     </div>
     <!-- on xl the top star sits further in, clear of the side nav's dashes -->
-    <span use:tapSpin class="corner-star -left-1.5 -top-2.5 w-[2.875rem] sm:-left-4 sm:-top-8 sm:w-[4.25rem] xl:-top-11 xl:left-[3.75rem] xl:w-[6.5rem]" style="--tilt: 15deg" aria-hidden="true">
-      <img src="/star.png" alt="" draggable="false" />
+    <span use:tapSpin class="corner-star -left-2.5 -top-7 w-[5rem] sm:-left-6 sm:-top-12 sm:w-[7.5rem] xl:-top-[4.75rem] xl:left-11 xl:w-[10.5rem]" style="--tilt: 15deg" aria-hidden="true">
+      <img src="/star-dots.svg" alt="" draggable="false" />
     </span>
-    <span use:tapSpin class="corner-star -bottom-2 -right-1 w-10 opacity-60 sm:-bottom-3.5 sm:-right-3 sm:w-[3.625rem] xl:-bottom-6 xl:-right-4 xl:w-[5.625rem]" style="--tilt: -15deg" aria-hidden="true">
-      <img src="/star3.png" alt="" draggable="false" />
+    <span use:tapSpin class="corner-star -bottom-6 -right-1 w-[4.5rem] sm:-bottom-7 sm:-right-3 sm:w-[6.75rem] xl:-bottom-10 xl:-right-4 xl:w-[9.5rem]" style="--tilt: -15deg" aria-hidden="true">
+      <img src="/star3-dots.svg" alt="" draggable="false" />
     </span>
   </div>
 </div>

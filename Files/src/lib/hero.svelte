@@ -395,13 +395,13 @@
                mask so it can be tinted the site's pink (.hero-star-1 in app.css) -->
           <span
             aria-hidden="true"
-            class="hero-star hero-star-1 absolute left-[2.2%] top-[9.1%] block aspect-square w-[22.9%] select-none"
+            class="hero-star hero-star-1 absolute left-[0.5%] top-[6%] block aspect-square w-[28%] select-none"
           ></span>
           <!-- smaller filled star tucked just below and left of it; same spin, 0.25s behind. tinted periwinkle the
                same way as the big one (.hero-star-2 in app.css) -->
           <span
             aria-hidden="true"
-            class="hero-star hero-star-2 absolute left-[0.2%] top-[33.6%] block aspect-square w-[11.5%] select-none"
+            class="hero-star hero-star-2 absolute left-[-1.7%] top-[34.9%] block aspect-square w-[14.2%] select-none"
           ></span>
         </div>
 
