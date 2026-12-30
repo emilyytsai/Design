@@ -94,7 +94,7 @@
   }
 </script>
 
-<section id="experience" class="relative z-20 w-full bg-white pb-6 pt-14 sm:pt-20">
+<section id="experience" class="relative z-20 w-full bg-white pb-2 pt-10 sm:pb-6 sm:pt-20">
   <div use:scrollDeal class="deal">
     <!-- everything in here stays on screen while the cards slide out -->
     <div class="deal-pin">

@@ -195,7 +195,7 @@
 >
   <!-- lg: columns size to their content and the pair is centered so they sit closer together;
        xl+: back to the 3/5 + 2/5 split -->
-  <div class="hero-clear-nav mx-auto flex w-full max-w-6xl flex-col-reverse items-center gap-10 px-4 pt-[5.5rem] pb-14 sm:pt-24 sm:pb-20 lg:flex-row lg:justify-center lg:gap-10 lg:pt-28 xl:gap-16 xl:pt-24 xl:pb-16 2xl:max-w-7xl 2xl:gap-20">
+  <div class="hero-clear-nav mx-auto flex w-full max-w-6xl flex-col-reverse items-center gap-10 px-4 pt-[5.5rem] pb-8 sm:pt-24 sm:pb-20 lg:flex-row lg:justify-center lg:gap-10 lg:pt-28 xl:gap-16 xl:pt-24 xl:pb-16 2xl:max-w-7xl 2xl:gap-20">
 
     <!-- copy -->
     <div class="hero-pulse hero-pulse-delay-1 flex w-full flex-col items-center gap-6 text-center xl:gap-[1.625rem] lg:w-auto lg:max-w-[34rem] lg:items-start lg:text-left xl:w-3/5 xl:max-w-none">

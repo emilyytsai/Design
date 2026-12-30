@@ -184,7 +184,7 @@
 {/snippet}
 
 <!-- a light grey panel that rolls up over the hero, then fades into the white page (scrollFade) -->
-<section id="projects" use:scrollFade class="dark-panel panel-plum relative z-20 pb-10 pt-16 sm:pb-12 sm:pt-20">
+<section id="projects" use:scrollFade class="dark-panel panel-plum relative z-20 pb-4 pt-12 sm:pb-12 sm:pt-20">
   <div class="fade-in mx-auto max-w-2xl px-4 text-center">
     <span class="label-pink label-script inline-block text-[2.5rem] sm:text-[3rem]">Projects</span>
     <h4 use:scrollAssemble class="mt-3 font-display text-3xl font-semibold text-[#1f1f1f] sm:text-4xl md:text-5xl">
