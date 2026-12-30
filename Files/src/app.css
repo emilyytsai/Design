@@ -2363,29 +2363,12 @@ transform: scale(0.95);
   overflow: visible;
 }
 
-/* stars hanging off the contact panel's corners. they do one spin on hover. the image spins inside its
-   box, so the hover area stays put while it turns. --tilt is the angle it rests at */
-.corner-star {
+.corner-dots {
   position: absolute;
   z-index: 30;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.corner-star img {
-  display: block;
-  width: 100%;
-  rotate: var(--tilt, 0deg);
+  max-width: none;
+  pointer-events: none;
   user-select: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .corner-star img {
-    transition: rotate 0.9s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .corner-star:hover img {
-    rotate: calc(var(--tilt, 0deg) + 360deg);
-  }
 }
 
 /* scroll-assembled section headings (scroll-assemble.ts): letters start a little spaced out and
@@ -2482,38 +2465,6 @@ transform: scale(0.95);
 
 .roll-in.is-rolled ~ .rise-after > :nth-child(2) {
   animation-delay: 0.6s;
-}
-
-/* hero star: sits tilted on the portrait's top-left edge, then does one quick spin every 5s
-   (the spin takes the first ~0.9s of each cycle, the rest is a pause) */
-.hero-star {
-  rotate: var(--star-tilt, 12deg);
-  animation: hero-star-spin 5s cubic-bezier(0.65, 0, 0.35, 1) 1.5s infinite;
-}
-
-@keyframes hero-star-spin {
-  0% { rotate: var(--star-tilt, 12deg); }
-  18%, 100% { rotate: calc(var(--star-tilt, 12deg) + 360deg); }
-}
-
-/* the big star: star3.png used as a mask and filled with the pink of the hero's design icon (.hero-icon-design) */
-.hero-star-1 {
-  --star-tilt: 16deg;
-  background: #9dabf7;
-  -webkit-mask: url('/star3-dots.svg') center / contain no-repeat;
-  mask: url('/star3-dots.svg') center / contain no-repeat;
-}
-
-/* second star */
-.hero-star-2 {
-  animation-delay: 1.75s;
-  background: #d49ac2;
-  -webkit-mask: url('/star2-dots.svg') center / contain no-repeat;
-  mask: url('/star2-dots.svg') center / contain no-repeat;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-star { animation: none; }
 }
 
 /* experience cards (experience.svelte): a row to swipe through until scroll-deal.ts adds .is-dealt, then the

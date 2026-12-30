@@ -386,23 +386,18 @@
 />
         </svg>
 
-        <!-- stars layer: the exact same box as the blob and photo above (same insets at every size), so the
-             stars' left/top/width percentages are shares of the image itself and they stay pinned to the same
-             spot on it at any screen size or zoom. scales from the same center as the blob on hover, so the
-             stars ride out with its edge instead of just growing in place (the bob already carries them via bobLayer) -->
+        <!-- sleeping cat -->
         <div class="pointer-events-none absolute -inset-8 h-[calc(100%+4rem)] w-[calc(100%+4rem)] sm:-inset-10 sm:h-[calc(100%+5rem)] sm:w-[calc(100%+5rem)] md:-inset-12 md:h-[calc(100%+6rem)] md:w-[calc(100%+6rem)] transition duration-500 ease-out group-hover:scale-[1.03]">
-          <!-- doodle star perched on the blob's top-left edge; spins once every 5s. the image's shape is used as a
-               mask so it can be tinted the site's pink (.hero-star-1 in app.css) -->
-          <span
-            aria-hidden="true"
-            class="hero-star hero-star-1 absolute left-[0.5%] top-[6%] block aspect-square w-[28%] select-none"
-          ></span>
-          <!-- smaller filled star tucked just below and left of it; same spin, 0.25s behind. tinted periwinkle the
-               same way as the big one (.hero-star-2 in app.css) -->
-          <span
-            aria-hidden="true"
-            class="hero-star hero-star-2 absolute left-[-1.7%] top-[34.9%] block aspect-square w-[14.2%] select-none"
-          ></span>
+          <picture>
+            <source media="(min-width: 1024px)" srcset="/cat-dots.svg" />
+            <img
+              src="/cat-dots-small.svg"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+              class="absolute left-[-12%] top-[-26%] w-[72%] max-w-none select-none"
+            />
+          </picture>
         </div>
 
       </div>
