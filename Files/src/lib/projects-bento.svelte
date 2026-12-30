@@ -8,6 +8,7 @@
   import { scrollAssemble } from './scroll-assemble';
   import { scrollFade } from './scroll-fade';
   import { scrollGrow } from './scroll-grow';
+  import { videoPreview } from './video-preview';
   import { scrollOdometer } from './scroll-odometer';
 
   // the first project waits for the panel to fade. the games don't grow
@@ -133,7 +134,11 @@
   >
     <span class="project-content">
       <span class="project-shot" data-nav-dark={cs.darkShot ? '' : undefined}>
-        <img src={cs.image} alt="" loading="lazy" draggable="false" />
+        <img src={cs.image} style:object-position={cs.videoPosition} alt="" loading="lazy" draggable="false" />
+        {#if cs.video}
+          <!-- svelte-ignore a11y-media-has-caption -->
+          <video use:videoPreview={active !== null} data-backup={cs.backup} src={cs.video} style:object-position={cs.videoPosition} loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        {/if}
       </span>
       <span class="project-caption"><ProjectCaption {cs} /></span>
     </span>

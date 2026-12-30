@@ -713,6 +713,31 @@ transform: scale(0.95);
   border-radius: 1rem;
 }
 
+/* a preview video over the still image, invisible until it plays (video-preview.ts). SonarPath's is cropped from
+   the bottom, so the alert at the top shows */
+.project-shot video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.project-shot video.is-playing {
+  opacity: 1;
+}
+
+.project-lead .project-shot :is(img, video) {
+  object-position: 50% 0;
+}
+
+/* the screenshot that takes over if the video can't play */
+.project-lead .project-shot img.is-backup {
+  object-position: 50% 50%;
+}
+
 /* the other games' screenshots on a game's wheel (scroll-odometer.ts) */
 .project-shot .odometer-shot {
   position: absolute;
@@ -906,7 +931,15 @@ transform: scale(0.95);
   .project-lead .project-shot img {
     position: absolute;
     inset: 0;
-    /* the busy part of SonarPath's map */
+  }
+
+  /* the ship's path */
+  .project-lead .project-shot :is(img, video) {
+    object-position: 78% 0;
+  }
+
+  /* the busy part of SonarPath's map */
+  .project-lead .project-shot img.is-backup {
     object-position: 74% 50%;
   }
 

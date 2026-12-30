@@ -3,6 +3,7 @@
 <script lang="ts">
   import { onMount, onDestroy, createEventDispatcher, tick } from 'svelte';
   import { cardColor, type CaseStudy } from './case-studies';
+  import { previewStill } from './video-preview';
   import SlideLink from './slide-link.svelte';
   import ProjectCaption from './project-caption.svelte';
   import { EASE_OUT, SPRING, POP, GLIDE, prefersReducedMotion, rectStyle, frame, viewportBox, stop, settle, squish } from './expand-motion';
@@ -50,6 +51,8 @@
     const r = sourceEl.querySelector(selector)!.getBoundingClientRect();
     return { top: r.top - card.top, left: r.left - card.left, width: r.width, height: r.height };
   };
+  // the header picks up exactly what the card was showing, so nothing jumps
+  const still = previewStill(sourceEl.querySelector('.project-shot')!, cs.image);
   const startShot = within('.project-shot');
   const startCaption = within('.project-caption');
   // under 1 while the first project's card hasn't grown to full size yet (scroll-grow.ts). its text is that much smaller
@@ -226,7 +229,7 @@
     <!-- header: starts out as the card itself, then settles to a header -->
     <div bind:this={hero} class="cs-hero">
       <div bind:this={shot} class="absolute overflow-hidden" style={isGame ? 'inset:0' : rectStyle(startShot) + `border-radius:${SHOT_RADIUS}`}>
-        <img src={cs.image} alt={cs.title} class="h-full w-full object-cover" draggable="false" />
+        <img src={still.src} alt={cs.title} class="h-full w-full object-cover" style:object-position={still.position} draggable="false" />
         <div bind:this={scrim} class="bento-card-scrim-light absolute opacity-0"></div>
       </div>
 

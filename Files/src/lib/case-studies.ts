@@ -9,8 +9,11 @@ export interface CaseStudy {
 	id: string;
 	title: string;
 	tagline: string;
-	image: string;
+	image: string; // with a video, this is its first frame, so the video starts without a visible change
 	tags: string[];
+	video?: string; // a short silent loop that plays over the image on the card (video-preview.ts)
+	backup?: string; // a screenshot that takes over if the video can't load or play
+	videoPosition?: string; // which part of the video stays in view when the card crops it, centered by default
 	size: 'lead' | 'half' | 'game'; // the wide card on top, two to a row, or the small games row
 	darkShot?: boolean; // the screenshot is dark, so the phone menu button turns white over it
 	accent: string; // tailwind-friendly hex used for accents in the modal
@@ -30,8 +33,10 @@ export const caseStudies: CaseStudy[] = [
 	{
 		id: 'sonarpath',
 		title: 'SonarPath',
-		tagline: 'Hackathon-winning real-time sea routing that visualizes underwater noise impact',
-		image: '/project-1.png',
+		tagline: 'Hackathon-winning real-time sea routing tool that visualizes underwater noise impact',
+		image: '/previews/sonarpath.webp',
+		video: '/previews/sonarpath.mp4',
+		backup: '/project-1.webp',
 		tags: ['React', 'Vite', 'TypeScript', 'ArcGIS Maps SDK', 'Gemini API'],
 		size: 'lead',
 		darkShot: true,
@@ -64,7 +69,9 @@ export const caseStudies: CaseStudy[] = [
 		id: 'finlife',
 		title: 'FinLife',
 		tagline: 'A "what if" simulator that shows how big money decisions change your financial life',
-		image: '/project-4.png',
+		image: '/previews/finlife.webp',
+		video: '/previews/finlife.mp4',
+		backup: '/project-4.webp',
 		tags: [
 			'Next.js',
 			'React',
@@ -105,7 +112,9 @@ export const caseStudies: CaseStudy[] = [
 		id: 'nodebud',
 		title: 'NodeBud',
 		tagline: 'An AI mock-interview platform, designed from wireframe to shipped design system',
-		image: '/project-2.png',
+		image: '/previews/nodebud.webp',
+		video: '/previews/nodebud.mp4',
+		backup: '/project-2.webp',
 		tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui'],
 		size: 'half',
 		darkShot: true,
@@ -137,7 +146,10 @@ export const caseStudies: CaseStudy[] = [
 		id: 'hug-atelier',
 		title: 'HUG Atelier Lookbook',
 		tagline: 'An interactive digital lookbook designed to transform how customers explore jewelry',
-		image: '/project-3.png',
+		image: '/previews/hugatelier.webp',
+		video: '/previews/hugatelier.mp4',
+		backup: '/project-3.webp',
+		videoPosition: '50% 0', // keeps the logo at the top
 		tags: ['JavaScript', 'Tailwind CSS v4', 'Node.js'],
 		size: 'half',
 		accent: '#E8D9C0',
@@ -165,7 +177,9 @@ export const caseStudies: CaseStudy[] = [
 		id: 'emiroll',
 		title: 'emiroll',
 		tagline: 'An interactive, digicam-inspired camera roll with some of my favorite memories',
-		image: '/project-5.png',
+		image: '/previews/emiroll.webp',
+		video: '/previews/emiroll.mp4',
+		backup: '/project-5.webp',
 		tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Motion'],
 		size: 'half',
 		accent: '#b8bdf5',
@@ -196,7 +210,7 @@ export const caseStudies: CaseStudy[] = [
 		id: 'oddinary-farm',
 		title: 'Oddinary Farm',
 		tagline: 'A consistent and reusable UI animation system for a game shipped on Steam',
-		image: '/game-5.png',
+		image: '/game-5.webp',
 		tags: ['Unity', 'C#', 'GitHub'],
 		size: 'game',
 		accent: '#EB9F3D',
@@ -220,7 +234,7 @@ export const caseStudies: CaseStudy[] = [
 		id: 'out-of-this-world-cafe',
 		title: 'Out of This World Cafe',
 		tagline: 'A Hackathon-winning game made from start to finish in 24 hours',
-		image: '/game-1.png',
+		image: '/game-1.webp',
 		tags: ['Unity', 'C#', 'GitHub'],
 		size: 'game',
 		accent: '#e9b4d9',
@@ -244,7 +258,7 @@ export const caseStudies: CaseStudy[] = [
 		id: 'wave-rave',
 		title: 'Wave Rave',
 		tagline: 'Tuning UI and enemy pacing so encounters feel fair',
-		image: '/game-6.png',
+		image: '/game-6.webp',
 		tags: ['Unity', 'C#', 'GitHub'],
 		size: 'game',
 		accent: '#9CE2FF',
@@ -265,7 +279,7 @@ export const caseStudies: CaseStudy[] = [
 		id: 'country-life-cafe',
 		title: 'Country Life Cafe',
 		tagline: 'Procedural difficulty scaling tuned from real playtest drop-off',
-		image: '/game-3.png',
+		image: '/game-3.webp',
 		tags: ['Unity', 'C#', 'GitHub'],
 		size: 'game',
 		accent: '#85969E',
