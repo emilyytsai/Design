@@ -884,6 +884,41 @@ transform: scale(0.95);
   }
 }
 
+.project-scrollbar {
+  display: none;
+}
+
+.project-scrollbar-track {
+  position: relative;
+  display: block;
+  height: 3px;
+  border-radius: 999px;
+  background: #efeff2;
+}
+
+.project-scrollbar-thumb {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: inherit;
+  background: #d3d3da;
+}
+
+@media (max-width: 639px) {
+  /* wins over the color scrollFade sets on the panel */
+  #projects.dark-panel {
+    background-color: #ffffff !important;
+  }
+
+  .project-scrollbar {
+    display: block;
+    width: 7rem;
+    margin: 1.25rem auto 0;
+    padding-block: 0.625rem;
+    touch-action: none;
+  }
+}
+
 /* the project cards: one under the other on phones, then one wide card and two rows of two */
 .project-row {
   display: grid;
@@ -901,7 +936,7 @@ transform: scale(0.95);
     grid-auto-columns: 80%;
     margin-inline: calc(-1 * var(--panel-gap));
     /* room above and below for the stars on the cards' edges */
-    margin-block: calc(2.25rem - 1.5rem) -1.5rem;
+    margin-block: 0 -1.5rem;
     padding: 1.5rem var(--panel-gap);
     overflow-x: auto;
     overflow-y: hidden;

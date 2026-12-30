@@ -2,6 +2,7 @@
 <!-- the hero's cat, asleep in the contact panel's rounded corner (floor at y=0, wall at x=0; the page mirrors it).
      every dot stays on one grid at one size. things move by being redrawn: dots only switch on and off -->
 <style>
+@media (max-width:165px){svg{stroke-width:3.7}}
 g g{visibility:hidden;animation:0s step-end infinite}
 .t{animation-name:tail;animation-duration:4.8s}
 .e0,.e1,.e2{animation-duration:5s}

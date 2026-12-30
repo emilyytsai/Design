@@ -121,6 +121,41 @@
       }
     };
   }
+  function rowScrollbar(bar: HTMLElement) {
+    const row = bar.nextElementSibling as HTMLElement;
+    const thumb = bar.querySelector<HTMLElement>('.project-scrollbar-thumb')!;
+
+    const THUMB = 0.3; // the thumb's length, as a share of the bar
+
+    const update = () => {
+      const room = row.scrollWidth - row.clientWidth;
+      const progress = room > 0 ? Math.min(1, Math.max(0, row.scrollLeft / room)) : 0;
+      thumb.style.width = `${THUMB * 100}%`;
+      thumb.style.left = `${progress * (1 - THUMB) * 100}%`;
+    };
+
+    const onDrag = (e: PointerEvent) => {
+      if (e.type === 'pointerdown') bar.setPointerCapture(e.pointerId);
+      else if (!bar.hasPointerCapture(e.pointerId)) return;
+      const r = bar.getBoundingClientRect();
+      const progress = ((e.clientX - r.left) / r.width - THUMB / 2) / (1 - THUMB);
+      row.scrollLeft = progress * (row.scrollWidth - row.clientWidth);
+    };
+
+    const resized = new ResizeObserver(update);
+    resized.observe(row);
+    row.addEventListener('scroll', update, { passive: true });
+    bar.addEventListener('pointerdown', onDrag);
+    bar.addEventListener('pointermove', onDrag);
+    return {
+      destroy() {
+        resized.disconnect();
+        row.removeEventListener('scroll', update);
+        bar.removeEventListener('pointerdown', onDrag);
+        bar.removeEventListener('pointermove', onDrag);
+      }
+    };
+  }
 </script>
 
 {#snippet card(cs: CaseStudy, i: number)}
@@ -158,6 +193,9 @@
     <p class="mt-3 font-body text-base text-[#1f1f1f]/60 sm:text-lg">View my case studies!</p>
   </div>
 
+  <div use:rowScrollbar class="project-scrollbar" aria-hidden="true">
+    <span class="project-scrollbar-track"><span class="project-scrollbar-thumb"></span></span>
+  </div>
   <div use:dragScroll class="project-row project-group mt-9 sm:mt-12" class:is-expanded={expanded} class:is-returning={returning}>
     {#each products as cs, i (cs.id)}
       {@render card(cs, i)}

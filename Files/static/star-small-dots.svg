@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -42 84 80" stroke="#8496f5" stroke-width="3.2" stroke-linecap="round">
 <!-- a soft star that wiggles. like the cats, dots never move: it's redrawn in 16 drawings on one grid -->
 <style>
+@media (max-width:58px){svg{stroke-width:3.7}}
 g{visibility:hidden;animation:wiggle 3.2s step-end infinite}
 @keyframes wiggle{0%{visibility:visible}6.25%,100%{visibility:hidden}}
 </style>
