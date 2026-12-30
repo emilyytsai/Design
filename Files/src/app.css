@@ -280,23 +280,14 @@ transform: scale(0.95);
   transform: scale(0.95);
 }
 
-/* the cursor: the side nav's filled star (the same file, static/star.svg). the click point is its middle */
+/* the cursor: a periwinkle dot that's bigger over anything clickable. the click point is its middle */
 * {
   cursor: url("/cursor-dot.svg") 3 3, auto;
 }
 
-.cursor-trail {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.trail-star {
-  position: absolute;
-  color: #8496f5;
-  line-height: 1;
+:is(a[href], button, .ph-backdrop),
+:is(a[href], button) * {
+  cursor: url("/cursor-dot-large.svg") 5 5, pointer;
 }
 
 /* ============================================================
@@ -498,7 +489,6 @@ transform: scale(0.95);
   display: inline-grid;
   place-items: center;
   padding: calc(0.5rem + 2px) calc(1.25rem + 2px);
-  cursor: default;
   user-select: none;
 }
 
@@ -1226,7 +1216,7 @@ transform: scale(0.95);
 /* once the case study is fully open, the backdrop catches clicks/taps outside it to close it */
 .cs-backdrop.is-clickable {
   pointer-events: auto;
-  cursor: pointer;
+  cursor: url("/cursor-dot-large.svg") 5 5, pointer;
 }
 
 @keyframes cs-backdrop-in {
