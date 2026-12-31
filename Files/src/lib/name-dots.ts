@@ -1,5 +1,5 @@
 const HOVER = { write: 1200, erase: 800, black: 0, hold: 1600 };
-const TAP = { write: 650, erase: 450, black: 0, hold: 250 };
+const TAP = { write: 800, erase: 650, black: 0, hold: 250 };
 const IDLE = { write: 1700, erase: 1400, black: 0.35, hold: -350 };
 const SWITCH = 200;
 const BAND = 0.4;
@@ -225,7 +225,7 @@ export function nameDots(node: HTMLElement) {
 
   const hide = () => {
     if (!frame && written === 0) return;
-    motion = style === IDLE || cleared > 0 ? 'sweep' : 'erase';
+    motion = style !== HOVER || cleared > 0 ? 'sweep' : 'erase';
     run();
   };
 
