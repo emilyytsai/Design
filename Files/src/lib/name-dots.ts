@@ -1,5 +1,5 @@
 const HOVER = { write: 1200, erase: 800, black: 0, hold: 1600 };
-const IDLE = { write: 1700, erase: 1400, black: 0.35, hold: -200 };
+const IDLE = { write: 1700, erase: 1400, black: 0.35, hold: -325 };
 const SWITCH = 200;
 const BAND = 0.4;
 const SCATTER = 0.16;
