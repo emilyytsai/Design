@@ -1,6 +1,6 @@
 const HOVER = { write: 1200, erase: 800, black: 0, hold: 1600 };
-const TAP = { write: 1000, erase: 700, black: 0, hold: 400 };
-const IDLE = { write: 1700, erase: 1400, black: 0.35, hold: -325 };
+const TAP = { write: 650, erase: 450, black: 0, hold: 250 };
+const IDLE = { write: 1700, erase: 1400, black: 0.35, hold: -350 };
 const SWITCH = 200;
 const BAND = 0.4;
 const SCATTER = 0.16;
