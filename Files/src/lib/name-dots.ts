@@ -1,4 +1,5 @@
 const HOVER = { write: 1200, erase: 800, black: 0, hold: 1600 };
+const TAP = { write: 1000, erase: 700, black: 0, hold: 400 };
 const IDLE = { write: 1700, erase: 1400, black: 0.35, hold: -325 };
 const SWITCH = 200;
 const BAND = 0.4;
@@ -110,6 +111,7 @@ export function nameDots(node: HTMLElement) {
   let frame = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let hovered = false;
+  let tapped = false;
   let inView = false;
   let gone = false;
   let entered = false;
@@ -237,13 +239,17 @@ export function nameDots(node: HTMLElement) {
     show(next);
     clearTimeout(timer);
     timer = setTimeout(() => {
+      tapped = false;
       hide();
       rest(next.erase + IDLE_REST);
     }, next.write + next.hold);
   };
 
   const enter = (event: PointerEvent) => {
-    if (event.pointerType !== 'mouse') return play(HOVER);
+    if (event.pointerType !== 'mouse') {
+      tapped = true;
+      return play(TAP);
+    }
     hovered = true;
     clearTimeout(timer);
     show(HOVER);
@@ -256,6 +262,13 @@ export function nameDots(node: HTMLElement) {
     rest(HOVER.erase + IDLE_REST);
   };
 
+  const tapAway = (event: PointerEvent) => {
+    if (!tapped || node.contains(event.target as Node)) return;
+    tapped = false;
+    hide();
+    rest(TAP.erase + IDLE_REST);
+  };
+
   const view = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
     if (inView) {
@@ -264,6 +277,7 @@ export function nameDots(node: HTMLElement) {
       return;
     }
     clearTimeout(timer);
+    tapped = false;
     hide();
   });
   const entrance = node.closest('.hero-pulse')?.getAnimations() ?? [];
@@ -273,10 +287,12 @@ export function nameDots(node: HTMLElement) {
 
   node.addEventListener('pointerenter', enter);
   node.addEventListener('pointerleave', leave);
+  document.addEventListener('pointerdown', tapAway);
   return {
     destroy() {
       node.removeEventListener('pointerenter', enter);
       node.removeEventListener('pointerleave', leave);
+      document.removeEventListener('pointerdown', tapAway);
       gone = true;
       view.disconnect();
       clearTimeout(timer);
